@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Deboekit Riverside Resort — Reservasi Restoran</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          },
+          colors: {
+            cream: {
+              50: '#faf8f5',
+              100: '#f3efe8',
+              200: '#e6dfd3',
+            },
+            emeraldDeep: {
+              800: '#1b4332',
+              900: '#133124',
+              950: '#0b1e16',
+            },
+            terracotta: {
+              600: '#c25934',
+              700: '#9e4324',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #faf8f5;
+      color: #1f2937;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .table-node {
+      cursor: pointer;
+      transition: filter 0.15s ease;
+    }
+    .table-node:hover {
+      filter: brightness(0.95);
+    }
+    .table-node.dragging {
+      cursor: grabbing;
+      opacity: 0.85;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.28s ease-in-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-20 md:pb-6">
+
+  <!-- Toast Banner -->
+  <div id="toast-container" class="fixed top-4 right-4 z-[95] flex flex-col gap-2 max-w-[90vw] sm:max-w-sm pointer-events-none"></div>
+
+  <!-- ==================== PIN LOCK SCREEN ==================== -->
+  <div id="pin-lock-screen" class="fixed inset-0 z-[80] bg-emeraldDeep-950/95 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-sm bg-white rounded-3xl shadow-2xl border border-cream-200 overflow-hidden my-auto">
+      <div class="bg-emeraldDeep-900 px-6 py-5 text-center text-white">
+        <p class="text-[11px] uppercase tracking-widest text-amber-300 font-bold mb-1">Sistem Reservasi Restoran</p>
+        <h2 class="font-serif font-bold text-xl tracking-tight">Deboekit Riverside Resort</h2>
+        <div class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 text-[11px]">
+          <span id="lock-fb-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span id="lock-fb-text">Menghubungkan Firebase...</span>
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-4">
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 text-center mb-2">Pilih Peran Shift</label>
+          <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-cream-100 border border-cream-200">
+            <button type="button" id="login-role-fo" onclick="selectLoginRole('front_office')" class="py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all bg-emeraldDeep-900 text-white shadow-sm">
+              Front Office
+            </button>
+            <button type="button" id="login-role-admin" onclick="selectLoginRole('admin')" class="py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all text-slate-600 hover:text-slate-900">
+              Admin
+            </button>
+          </div>
+        </div>
+
+        <div id="pin-dots-wrapper" class="text-center space-y-1.5">
+          <div id="pin-dots-display" class="flex items-center justify-center gap-3 py-2">
+            <span class="w-3.5 h-3.5 rounded-full border-2 border-slate-300"></span>
+            <span class="w-3.5 h-3.5 rounded-full border-2 border-slate-300"></span>
+            <span class="w-3.5 h-3.5 rounded-full border-2 border-slate-300"></span>
+            <span class="w-3.5 h-3.5 rounded-full border-2 border-slate-300"></span>
+          </div>
+          <p id="pin-error-msg" class="text-xs font-bold text-rose-600 min-h-[18px]"></p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5 select-none">
+          <button type="button" onclick="pressPinDigit('1')" class="h-12 rounded-2xl bg-cream-50 hover:bg-cream-100 active:scale-95 border border-cream-200 font-extrabold text-lg text-slate-800 transition">1</button>
+          <button type="button" onclick="pressPinDigit('2')" class="h-12 rounded-2xl bg-cream-50 hover:bg-cream-100 active:scale-95 border border-cream-200 font-extrabold text-lg text-slate-800 transition">2</button>
+          <button type="button" onclick="pressPinDigit('3')" class="h-12 rounded-2xl bg-cream-50 hover:bg-cream-100 active:scale-95 border border-cream-200 font-extrabold text-lg text-slate-800 transition">3</button>
+          <button type="button" onclick="pressPinDigit('4')" class="h-12 rounded-2xl bg-cream-50 hover:bg-cream-100 active:scale-95 border border-cream-200 font-extrabold text-lg text-slate-800 transition">4</button>
+          <button type="button" onclick="pressPinDigit('5')" class="h-12 rounded-2xl bg-cream-50 hover:bg-cream-100 active:scale-95 border border-cream-200 font-extrabold text-lg text-slate-800 transition">5</button>
+          <button type="button" onclick="pressPinDigit('6')" class="h-12 rounded-2xl bg-cream-50 hover:bg-cream-100 active:scale-95 border border-cream-200 font-extrabold text-lg text-slate-800 transition">6</button>
+          <button type="button" onclick="pressPinDigit('7')" class="h-12 rounded-2xl bg-cream-50 hover:bg-cream-100 active:scale-95 border border-cream-200 font-extrabold text-lg text-slate-800 transition">7</button>
+          <button type="button" onclick="pressPinDigit('8')" class="h-12 rounded-2xl bg-cream-50 hover:bg-cream-100 active:scale-95 border border-cream-200 font-extrabold text-lg text-slate-800 transition">8</button>
+          <button type="button" onclick="pressPinDigit('9')" class="h-12 rounded-2xl bg-cream-50 hover:bg-cream-100 active:scale-95 border border-cream-200 font-extrabold text-lg text-slate-800 transition">9</button>
+          <button type="button" onclick="clearPinInput()" class="h-12 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 font-bold text-xs text-slate-600 transition">Hapus</button>
+          <button type="button" onclick="pressPinDigit('0')" class="h-12 rounded-2xl bg-cream-50 hover:bg-cream-100 active:scale-95 border border-cream-200 font-extrabold text-lg text-slate-800 transition">0</button>
+          <button type="button" onclick="backspacePinDigit()" class="h-12 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 font-bold text-xs text-slate-700 transition">←</button>
+        </div>
+
+        <button type="button" onclick="submitPinLogin()" class="w-full py-3 rounded-2xl bg-emeraldDeep-900 hover:bg-emeraldDeep-800 text-white font-bold text-sm shadow-md transition">
+          Masuk Aplikasi
+        </button>
+
+        <div class="text-center">
+          <button type="button" onclick="toggleDefaultPinHint()" class="text-[11px] font-semibold text-slate-500 hover:text-emeraldDeep-900 underline">
+            Info PIN Default Uji Coba
+          </button>
+          <div id="default-pin-hint-box" class="hidden mt-2 p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900">
+            PIN Awal — <strong>Front Office:</strong> <code class="font-mono font-bold">1234</code> • <strong>Admin:</strong> <code class="font-mono font-bold">9999</code>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOP HEADER ==================== -->
+  <header class="bg-white border-b border-cream-200 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-emeraldDeep-900 text-amber-300 flex items-center justify-center font-serif font-bold text-lg shadow-xs shrink-0">
+          D
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="font-serif text-base sm:text-lg font-bold text-emeraldDeep-950 leading-tight">Deboekit Riverside</h1>
+            <span id="fb-status-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900">
+              <span id="fb-status-dot" class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+              <span id="fb-status-label">Menyambung...</span>
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-500 hidden sm:block">Denah Full &amp; Sistem Reservasi Restoran</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <span id="active-role-badge" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-emeraldDeep-900 text-white">
+          <span id="role-badge-text">Front Office</span>
+        </span>
+
+        <button type="button" id="btn-admin-pin-modal" onclick="openPinSettingsModal()" class="hidden px-2.5 py-1.5 rounded-xl text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 transition">
+          Ubah PIN
+        </button>
+
+        <button type="button" id="btn-export-json" onclick="exportJSONData()" class="hidden px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-cream-100 hover:bg-cream-200 text-slate-800 transition">
+          Export
+        </button>
+
+        <label id="btn-import-json" class="hidden px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-cream-100 hover:bg-cream-200 text-slate-800 cursor-pointer transition">
+          Import
+          <input type="file" accept=".json" onchange="importJSONData(event)" class="hidden" />
+        </label>
+
+        <button type="button" onclick="logoutAndLockApp()" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition">
+          Ganti Shift
+        </button>
+      </div>
+    </div>
+
+    <!-- Filter Date, Time, Layout & Desktop Nav -->
+    <div class="bg-cream-50 border-t border-cream-200/80 px-3 sm:px-6 py-2">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 flex-wrap w-full sm:w-auto">
+          <input type="date" id="live-check-date" onchange="handleLiveFilterChange()" class="px-2.5 py-1.5 rounded-xl border border-cream-200 bg-white text-xs font-semibold text-slate-800 focus:outline-none focus:border-emeraldDeep-800" />
+          <input type="time" id="live-check-time" value="19:00" onchange="handleLiveFilterChange()" class="px-2.5 py-1.5 rounded-xl border border-cream-200 bg-white text-xs font-semibold text-slate-800 focus:outline-none focus:border-emeraldDeep-800" />
+
+          <div class="flex items-center gap-1 bg-white border border-cream-200 rounded-xl px-2.5 py-1">
+            <span class="text-[11px] text-slate-400 font-medium">Layout:</span>
+            <select id="layout-profile-select" onchange="handleLayoutProfileChange(this.value)" class="text-xs font-bold text-emeraldDeep-900 bg-transparent focus:outline-none">
+              <option value="harian">Harian (Reguler)</option>
+              <option value="christmas_dinner">Christmas Dinner</option>
+              <option value="new_years_eve">New Year's Eve</option>
+              <option value="private_event">Private Event</option>
+            </select>
+          </div>
+
+          <button type="button" id="btn-clone-layout" onclick="cloneCurrentLayoutToEvent()" class="hidden px-2.5 py-1.5 rounded-xl bg-emeraldDeep-900 hover:bg-emeraldDeep-800 text-white text-xs font-bold transition">
+            Salin ke Event
+          </button>
+        </div>
+
+        <nav class="hidden md:flex items-center gap-1 bg-cream-200/70 p-1 rounded-xl">
+          <button type="button" id="nav-btn-denah" onclick="navigateSection('denah')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-emeraldDeep-900 shadow-xs transition">
+            Denah &amp; Status
+          </button>
+          <button type="button" id="nav-btn-booking" onclick="navigateSection('booking')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+            Form Reservasi
+          </button>
+          <button type="button" id="nav-btn-list" onclick="navigateSection('list')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+            Daftar Booking
+          </button>
+          <button type="button" id="nav-btn-editor" onclick="navigateSection('editor')" class="hidden px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+            Table Editor
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 pt-3 sm:pt-5">
+
+    <!-- Summary Strip -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4">
+      <div class="bg-white p-3 rounded-2xl border border-cream-200 shadow-xs">
+        <p class="text-[11px] text-slate-500 font-medium">Total Unit / Meja</p>
+        <p id="stat-total-tables" class="text-lg font-extrabold text-slate-900 mt-0.5">0</p>
+      </div>
+      <div class="bg-white p-3 rounded-2xl border border-cream-200 shadow-xs">
+        <p class="text-[11px] text-emerald-700 font-medium">Tersedia (Jam Ini)</p>
+        <p id="stat-available-tables" class="text-lg font-extrabold text-emerald-700 mt-0.5">0</p>
+      </div>
+      <div class="bg-white p-3 rounded-2xl border border-cream-200 shadow-xs">
+        <p class="text-[11px] text-amber-700 font-medium">Reserved / Terisi</p>
+        <p id="stat-booked-tables" class="text-lg font-extrabold text-amber-600 mt-0.5">0</p>
+      </div>
+      <div class="bg-white p-3 rounded-2xl border border-cream-200 shadow-xs">
+        <p class="text-[11px] text-slate-500 font-medium">Booking Hari Ini</p>
+        <p id="stat-today-bookings" class="text-lg font-extrabold text-emeraldDeep-900 mt-0.5">0 <span class="text-xs font-normal text-slate-400">(0 tamu)</span></p>
+      </div>
+    </div>
+
+    <!-- ==================== SECTION 1: DENAH & TABLE EDITOR ==================== -->
+    <section id="section-denah" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="lg:col-span-8 bg-white rounded-2xl border border-cream-200 shadow-xs overflow-hidden flex flex-col">
+        <!-- Area Focus Tabs & Zoom -->
+        <div class="px-3 py-2.5 border-b border-cream-200 flex flex-wrap items-center justify-between gap-2 bg-cream-50/70">
+          <div class="flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5">
+            <button type="button" id="area-tab-ALL" onclick="setAreaViewBox('ALL')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emeraldDeep-900 text-white whitespace-nowrap">Denah Full</button>
+            <button type="button" id="area-tab-VIP" onclick="setAreaViewBox('VIP')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-cream-200 text-slate-700 whitespace-nowrap">VIP</button>
+            <button type="button" id="area-tab-Indoor" onclick="setAreaViewBox('Indoor')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-cream-200 text-slate-700 whitespace-nowrap">Indoor</button>
+            <button type="button" id="area-tab-Outdoor" onclick="setAreaViewBox('Outdoor')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-cream-200 text-slate-700 whitespace-nowrap">Outdoor</button>
+            <button type="button" id="area-tab-Rooftop" onclick="setAreaViewBox('Rooftop')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-cream-200 text-slate-700 whitespace-nowrap">Rooftop</button>
+          </div>
+
+          <div class="flex items-center gap-1">
+            <button type="button" onclick="adjustZoom(-0.15)" class="w-7 h-7 rounded-lg bg-white border border-cream-200 text-slate-700 font-bold text-sm hover:bg-cream-100">-</button>
+            <span id="zoom-label" class="text-[11px] font-bold text-slate-600 w-10 text-center">100%</span>
+            <button type="button" onclick="adjustZoom(0.15)" class="w-7 h-7 rounded-lg bg-white border border-cream-200 text-slate-700 font-bold text-sm hover:bg-cream-100">+</button>
+            <button type="button" onclick="resetZoom()" class="px-2 h-7 rounded-lg bg-white border border-cream-200 text-[11px] font-semibold text-slate-600 hover:bg-cream-100">Reset</button>
+          </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="px-3 py-1.5 bg-white border-b border-cream-100 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+          <div class="flex items-center gap-3 flex-wrap">
+            <span class="inline-flex items-center gap-1.5 font-medium text-slate-700">
+              <span class="w-3 h-3 rounded-xs bg-emerald-500 inline-block"></span> Tersedia
+            </span>
+            <span class="inline-flex items-center gap-1.5 font-medium text-slate-700">
+              <span class="w-3 h-3 rounded-xs bg-amber-400 inline-block"></span> Reserved
+            </span>
+            <span class="inline-flex items-center gap-1.5 font-medium text-slate-700">
+              <span class="w-3 h-3 rounded-xs bg-rose-500 inline-block"></span> Terisi
+            </span>
+            <span class="inline-flex items-center gap-1.5 font-medium text-slate-500">
+              <span class="w-3 h-3 rounded-xs bg-slate-400 inline-block"></span> Nonaktif
+            </span>
+          </div>
+          <span id="editor-mode-banner" class="hidden text-[11px] font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
+            MODE EDITOR — Geser meja langsung di denah
+          </span>
+        </div>
+
+        <!-- SVG Floor Plan -->
+        <div class="relative w-full overflow-auto bg-[#f4f1ea] flex items-center justify-center p-2 sm:p-3 min-h-[380px] sm:min-h-[520px]">
+          <div id="svg-zoom-inner" class="w-full transition-transform duration-150 origin-top-left">
+            <svg id="floor-plan-svg" viewBox="0 0 1120 760" class="w-full h-auto select-none rounded-xl bg-white shadow-inner border border-cream-200">
+              <g id="fixed-architecture">
+                <defs>
+                  <pattern id="smallGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                    <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#f3f4f6" stroke-width="0.8"/>
+                  </pattern>
+                </defs>
+                <rect width="1120" height="760" fill="url(#smallGrid)" />
+
+                <!-- Stairs to Rooftop -->
+                <g transform="translate(135, 18)">
+                  <rect x="0" y="0" width="95" height="62" rx="6" fill="#f5f5f4" stroke="#57534e" stroke-width="2"/>
+                  <line x1="25" y1="0" x2="25" y2="62" stroke="#78716c" stroke-width="1.5"/>
+                  <line x1="45" y1="0" x2="45" y2="62" stroke="#78716c" stroke-width="1.5"/>
+                  <line x1="65" y1="0" x2="65" y2="62" stroke="#78716c" stroke-width="1.5"/>
+                  <line x1="82" y1="0" x2="82" y2="62" stroke="#78716c" stroke-width="1.5"/>
+                  <path d="M 105 32 L 155 32 M 146 25 L 156 32 L 146 39" fill="none" stroke="#1b4332" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <text x="165" y="36" font-size="13" font-weight="700" fill="#1b4332" letter-spacing="0.5">KE ROOFTOP</text>
+                </g>
+
+                <!-- Outdoor Curved Terrace -->
+                <path d="M 445 92 L 485 92 C 585 92, 650 220, 650 390 C 650 560, 585 695, 445 695 L 445 92 Z"
+                      fill="#ede9df" stroke="#57534e" stroke-width="3"/>
+                <text x="615" y="395" font-size="15" font-weight="700" fill="#57534e" transform="rotate(90, 615, 395)" text-anchor="middle" letter-spacing="3">OUTDOOR TERRACE</text>
+
+                <!-- Main Building Shell -->
+                <rect x="45" y="92" width="400" height="603" fill="#ffffff" stroke="#1c1917" stroke-width="3.5"/>
+
+                <!-- VIP -->
+                <rect x="45" y="92" width="400" height="178" fill="#fdfbf7" stroke="#1c1917" stroke-width="3"/>
+                <text x="245" y="185" font-size="16" font-weight="700" fill="#78716c" text-anchor="middle" letter-spacing="3">AREA VIP</text>
+                <path d="M 402 270 A 28 28 0 0 1 430 242 L 430 270 Z" fill="#e7e5e4" stroke="#1c1917" stroke-width="1.5"/>
+
+                <!-- Dapur -->
+                <rect x="45" y="270" width="160" height="125" fill="#f5f5f4" stroke="#1c1917" stroke-width="2.5"/>
+                <text x="125" y="336" font-size="13" font-weight="700" fill="#57534e" text-anchor="middle" letter-spacing="1">DAPUR</text>
+                <path d="M 168 395 A 25 25 0 0 1 193 370 L 193 395 Z" fill="#e7e5e4" stroke="#1c1917" stroke-width="1.5"/>
+
+                <!-- Buffet -->
+                <rect x="218" y="282" width="34" height="105" rx="4" fill="#e7e5e4" stroke="#44403c" stroke-width="2"/>
+                <text x="235" y="335" font-size="11" font-weight="700" fill="#292524" transform="rotate(-90, 235, 335)" text-anchor="middle" letter-spacing="1.5">BUFFET</text>
+
+                <!-- Tangga -->
+                <g transform="translate(215, 455)">
+                  <rect x="0" y="0" width="96" height="105" rx="4" fill="#f5f5f4" stroke="#1c1917" stroke-width="2.2"/>
+                  <line x1="0" y1="20" x2="96" y2="20" stroke="#78716c" stroke-width="1.2"/>
+                  <line x1="0" y1="36" x2="96" y2="36" stroke="#78716c" stroke-width="1.2"/>
+                  <line x1="0" y1="52" x2="96" y2="52" stroke="#78716c" stroke-width="1.2"/>
+                  <line x1="0" y1="68" x2="96" y2="68" stroke="#78716c" stroke-width="1.2"/>
+                  <line x1="0" y1="84" x2="96" y2="84" stroke="#78716c" stroke-width="1.2"/>
+                  <text x="48" y="57" font-size="12" font-weight="700" fill="#1c1917" text-anchor="middle" letter-spacing="1">TANGGA</text>
+                </g>
+
+                <!-- WC & Gudang -->
+                <rect x="45" y="510" width="60" height="72" fill="#f5f5f4" stroke="#1c1917" stroke-width="2.2"/>
+                <text x="75" y="550" font-size="12" font-weight="700" fill="#44403c" text-anchor="middle">WC</text>
+                <rect x="105" y="510" width="60" height="72" fill="#f5f5f4" stroke="#1c1917" stroke-width="2.2"/>
+                <text x="135" y="550" font-size="12" font-weight="700" fill="#44403c" text-anchor="middle">WC</text>
+                <rect x="45" y="582" width="120" height="113" fill="#e7e5e4" stroke="#1c1917" stroke-width="2.5"/>
+                <text x="105" y="643" font-size="13" font-weight="700" fill="#44403c" text-anchor="middle" letter-spacing="1">GUDANG</text>
+
+                <!-- Entrance & Indoor Label -->
+                <path d="M 172 695 L 172 642 A 53 53 0 0 1 225 695 Z" fill="#d6d3d1" fill-opacity="0.5" stroke="#1c1917" stroke-width="2"/>
+                <text x="295" y="640" font-size="15" font-weight="700" fill="#78716c" text-anchor="middle" letter-spacing="3">AREA INDOOR</text>
+                <path d="M 445 430 L 463 442 L 445 454 M 445 454 L 463 466 L 445 478" fill="none" stroke="#1c1917" stroke-width="2"/>
+
+                <!-- Rooftop Deck -->
+                <g transform="translate(695, 55)">
+                  <path d="M -335 -5 L 20 -5 L 20 35" fill="none" stroke="#2d6a4f" stroke-width="2" stroke-dasharray="5,5"/>
+                  <rect x="0" y="35" width="390" height="605" rx="18" fill="#efeae1" stroke="#5c4033" stroke-width="4"/>
+                  <line x1="12" y1="35" x2="378" y2="35" stroke="#8b5a2b" stroke-width="7" stroke-linecap="round"/>
+                  <line x1="390" y1="48" x2="390" y2="625" stroke="#8b5a2b" stroke-width="7" stroke-linecap="round"/>
+                  <text x="195" y="22" font-size="13" font-weight="700" fill="#1b4332" text-anchor="middle" letter-spacing="1.5">ROOFTOP DECK (LANTAI ATAS)</text>
+                  <text x="373" y="340" font-size="12" font-weight="700" fill="#7c2d12" transform="rotate(90, 373, 340)" text-anchor="middle" letter-spacing="2.5">RAILING VIEW SUNGAI</text>
+                  <rect x="15" y="545" width="75" height="80" rx="6" fill="#d6d3d1" stroke="#57534e" stroke-width="2"/>
+                  <text x="52" y="589" font-size="10" font-weight="700" fill="#292524" text-anchor="middle">TANGGA NAIK</text>
+                </g>
+              </g>
+              <g id="tables-layer"></g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Side Panel -->
+      <div class="lg:col-span-4 flex flex-col gap-4">
+        <div id="editor-tool-panel" class="hidden bg-white rounded-2xl border-2 border-amber-400 shadow-xs p-4 space-y-3">
+          <div class="flex items-center justify-between border-b border-cream-200 pb-2">
+            <div>
+              <h2 class="font-bold text-sm text-slate-900">Table Editor (Admin)</h2>
+              <p class="text-[11px] text-slate-500">Tambah, geser, ubah ukuran &amp; kapasitas</p>
+            </div>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="undoLayout()" class="px-2 py-1 rounded-lg bg-cream-100 hover:bg-cream-200 text-xs font-semibold text-slate-700">Undo</button>
+              <button type="button" onclick="redoLayout()" class="px-2 py-1 rounded-lg bg-cream-100 hover:bg-cream-200 text-xs font-semibold text-slate-700">Redo</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="addNewTable('rect')" class="py-2 px-2.5 rounded-xl bg-emeraldDeep-900/10 hover:bg-emeraldDeep-900/15 text-emeraldDeep-900 text-xs font-bold">+ Meja Persegi</button>
+            <button type="button" onclick="addNewTable('circle')" class="py-2 px-2.5 rounded-xl bg-emeraldDeep-900/10 hover:bg-emeraldDeep-900/15 text-emeraldDeep-900 text-xs font-bold">+ Meja Bundar</button>
+            <button type="button" onclick="addNewTable('stool')" class="col-span-2 py-2 px-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold">+ Kursi Bar / Railing Rooftop</button>
+          </div>
+
+          <div id="selected-table-editor-form" class="border-t border-cream-200 pt-3">
+            <p class="text-xs text-slate-500">Klik unit meja di denah untuk mengedit propertinya.</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-cream-200 shadow-xs p-4">
+          <div class="flex items-center justify-between border-b border-cream-100 pb-2.5 mb-3">
+            <h2 class="font-bold text-sm text-slate-900">Detail &amp; Jadwal Meja</h2>
+            <span id="inspector-area-badge" class="px-2 py-0.5 rounded text-[11px] font-semibold bg-cream-100 text-slate-600">Pilih Meja</span>
+          </div>
+          <div id="inspector-content" class="text-xs text-slate-500 py-4 text-center">
+            Ketuk/klik meja mana saja pada denah untuk melihat status dan jadwal reservasi hari ini.
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-cream-200 shadow-xs p-4">
+          <div class="flex items-center justify-between mb-2.5">
+            <h3 class="font-bold text-sm text-slate-900">Jadwal Hari Ini</h3>
+            <button type="button" onclick="navigateSection('list')" class="text-xs font-bold text-emeraldDeep-900 hover:underline">Lihat Semua →</button>
+          </div>
+          <div id="mini-schedule-list" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: FORM RESERVASI ==================== -->
+    <section id="section-booking" class="hidden max-w-2xl mx-auto">
+      <div class="bg-white rounded-2xl border border-cream-200 shadow-xs p-4 sm:p-6">
+        <div class="flex items-center justify-between border-b border-cream-200 pb-3 mb-4">
+          <div>
+            <h2 id="booking-form-title" class="font-serif text-lg font-bold text-emeraldDeep-950">Buat Reservasi Baru</h2>
+            <p class="text-xs text-slate-500">Cek otomatis bentrok jadwal, kapasitas, &amp; gabung meja</p>
+          </div>
+          <button type="button" onclick="resetBookingForm()" class="text-xs font-semibold text-slate-500 hover:text-slate-800">Reset</button>
+        </div>
+
+        <form id="reservation-form" onsubmit="handleBookingSubmit(event)" class="space-y-4">
+          <input type="hidden" id="edit-booking-id" value="" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Nama Tamu *</label>
+              <input type="text" id="res-guest-name" required placeholder="Nama tamu" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emeraldDeep-800" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Nomor Telepon / WA *</label>
+              <input type="tel" id="res-guest-phone" required placeholder="0812xxxxxxxx" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emeraldDeep-800" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal *</label>
+              <input type="date" id="res-date" required onchange="refreshAvailableTablesInForm()" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-semibold" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Jam Datang *</label>
+              <input type="time" id="res-time" required value="19:00" onchange="refreshAvailableTablesInForm()" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-semibold" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Durasi (Jam)</label>
+              <select id="res-duration" onchange="refreshAvailableTablesInForm()" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white">
+                <option value="1">1 Jam</option>
+                <option value="2" selected>2 Jam</option>
+                <option value="3">3 Jam</option>
+                <option value="4">4 Jam</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Jumlah Tamu *</label>
+              <input type="number" id="res-pax" required min="1" max="150" value="4" onchange="refreshAvailableTablesInForm()" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-semibold" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Jenis Event</label>
+              <select id="res-event" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                <option value="Reservasi Harian">Reservasi Harian</option>
+                <option value="Christmas Dinner">Christmas Dinner</option>
+                <option value="New Year's Eve">New Year's Eve</option>
+                <option value="Private Event">Private Event</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Filter Area</label>
+              <select id="res-area-filter" onchange="refreshAvailableTablesInForm()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                <option value="ALL">Semua Area</option>
+                <option value="VIP">VIP</option>
+                <option value="Indoor">Indoor</option>
+                <option value="Outdoor">Outdoor</option>
+                <option value="Rooftop">Rooftop</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="block text-xs font-bold text-slate-700">Pilih Meja / Kursi Bar (Bisa pilih lebih dari 1) *</label>
+              <span id="selected-capacity-info" class="text-[11px] font-bold text-emeraldDeep-900">Kapasitas: 0 kursi</span>
+            </div>
+            <div id="form-table-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-52 overflow-y-auto p-2.5 rounded-xl border border-cream-200 bg-cream-50"></div>
+            <p id="capacity-warning-text" class="hidden text-xs text-amber-700 font-medium mt-1.5">
+              Total kapasitas meja terpilih masih kurang dari jumlah tamu. Pilih meja tambahan untuk menggabungkan.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Status</label>
+              <select id="res-status" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                <option value="Dikonfirmasi">Dikonfirmasi</option>
+                <option value="Sudah datang">Sudah datang</option>
+                <option value="Dibatalkan">Dibatalkan</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Catatan Khusus</label>
+              <input type="text" id="res-notes" placeholder="Contoh: Dekat railing sungai" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+          </div>
+
+          <div id="booking-conflict-alert" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 font-bold"></div>
+
+          <div class="flex items-center justify-end gap-2 pt-2 border-t border-cream-100">
+            <button type="button" onclick="navigateSection('denah')" class="px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700">Batal</button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-emeraldDeep-900 hover:bg-emeraldDeep-800 text-white text-xs font-bold shadow-xs">Simpan Reservasi</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: DAFTAR BOOKING ==================== -->
+    <section id="section-list" class="hidden">
+      <div class="bg-white rounded-2xl border border-cream-200 shadow-xs p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="font-serif text-lg font-bold text-emeraldDeep-950">Daftar Reservasi</h2>
+            <p class="text-xs text-slate-500">Pantau kedatangan tamu, edit jadwal, atau batalkan reservasi</p>
+          </div>
+          <button type="button" onclick="openNewBookingForm()" class="px-3.5 py-2 rounded-xl bg-emeraldDeep-900 hover:bg-emeraldDeep-800 text-white text-xs font-bold">
+            + Reservasi Baru
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-4">
+          <input type="text" id="search-booking-input" oninput="renderBookingList()" placeholder="Cari nama / HP / meja..." class="col-span-2 px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+          <select id="list-filter-area" onchange="renderBookingList()" class="px-2.5 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+            <option value="ALL">Semua Area</option>
+            <option value="VIP">VIP</option>
+            <option value="Indoor">Indoor</option>
+            <option value="Outdoor">Outdoor</option>
+            <option value="Rooftop">Rooftop</option>
+          </select>
+          <select id="list-filter-event" onchange="renderBookingList()" class="px-2.5 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+            <option value="ALL">Semua Event</option>
+            <option value="Reservasi Harian">Reservasi Harian</option>
+            <option value="Christmas Dinner">Christmas Dinner</option>
+            <option value="New Year's Eve">New Year's Eve</option>
+            <option value="Private Event">Private Event</option>
+          </select>
+          <select id="list-filter-status" onchange="renderBookingList()" class="px-2.5 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+            <option value="ALL">Semua Status</option>
+            <option value="Dikonfirmasi">Dikonfirmasi</option>
+            <option value="Sudah datang">Sudah datang</option>
+            <option value="Dibatalkan">Dibatalkan</option>
+          </select>
+        </div>
+
+        <div id="booking-list-container" class="space-y-2.5"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MOBILE BOTTOM NAVIGATION ==================== -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-cream-200 px-2 py-1.5 flex items-center justify-around shadow-lg">
+    <button type="button" id="mob-nav-denah" onclick="navigateSection('denah')" class="flex flex-col items-center gap-0.5 py-1 px-3 rounded-xl text-emeraldDeep-900 font-bold text-[11px]">
+      <span>Denah</span>
+    </button>
+    <button type="button" id="mob-nav-booking" onclick="openNewBookingForm()" class="flex flex-col items-center gap-0.5 py-1 px-3 rounded-xl text-slate-500 font-semibold text-[11px]">
+      <span>+ Booking</span>
+    </button>
+    <button type="button" id="mob-nav-list" onclick="navigateSection('list')" class="flex flex-col items-center gap-0.5 py-1 px-3 rounded-xl text-slate-500 font-semibold text-[11px]">
+      <span>Daftar</span>
+    </button>
+    <button type="button" id="mob-nav-editor" onclick="navigateSection('editor')" class="hidden flex flex-col items-center gap-0.5 py-1 px-3 rounded-xl text-slate-500 font-semibold text-[11px]">
+      <span>Editor</span>
+    </button>
+  </nav>
+
+  <!-- ==================== ADMIN PIN SETTINGS MODAL ==================== -->
+  <div id="pin-settings-modal" class="fixed inset-0 z-[75] hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-cream-200 overflow-hidden">
+      <div class="px-5 py-4 bg-emeraldDeep-900 text-white flex items-center justify-between">
+        <h3 class="font-bold text-sm">Pengaturan PIN Akses (Sinkron Firebase)</h3>
+        <button type="button" onclick="closePinSettingsModal()" class="p-1 rounded-lg hover:bg-white/10 text-white font-bold">&times;</button>
+      </div>
+      <form onsubmit="saveUpdatedPins(event)" class="p-5 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">PIN Baru Front Office (4–6 digit)</label>
+          <input type="text" id="setting-pin-fo" inputmode="numeric" pattern="[0-9]{4,6}" maxlength="6" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono font-bold text-base tracking-widest" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">PIN Baru Admin (4–6 digit)</label>
+          <input type="text" id="setting-pin-admin" inputmode="numeric" pattern="[0-9]{4,6}" maxlength="6" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono font-bold text-base tracking-widest" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closePinSettingsModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-emeraldDeep-900 text-white text-xs font-bold">Simpan PIN</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== FIREBASE & APP LOGIC ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, set, update, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAjvaPrDdexWZF5ODYfhCWWiqfpXbNxj4Y",
+      authDomain: "deboekit-reservasiresto.firebaseapp.com",
+      databaseURL: "https://deboekit-reservasiresto-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "deboekit-reservasiresto",
+      storageBucket: "deboekit-reservasiresto.firebasestorage.app",
+      messagingSenderId: "919923854374",
+      appId: "1:919923854374:web:6647d245ca9b0a058d6ae7"
+    };
+
+    const FB_ROOT = "deboekit_reservasi";
+    const STORAGE_KEY = "deboekit_riverside_app_v1";
+    const SESSION_ROLE_KEY = "deboekit_auth_role_session_v1";
+    const DEFAULT_PINS = { front_office: "1234", admin: "9999" };
+
+    let fbApp = null;
+    let fbDb = null;
+    let isApplyingRemoteSnapshot = false;
+    let selectedLoginRole = "front_office";
+    let enteredPinBuffer = "";
+    let formSelectedTableIds = new Set();
+    let dragInfo = null;
+
+    function createDefaultLayoutTables() {
+      const items = [
+        { id: "VIP-01", label: "VIP-01", area: "VIP", shape: "rect", x: 82, y: 128, w: 46, h: 32, rot: 0, capacity: 4, status: "active" },
+        { id: "VIP-02", label: "VIP-02", area: "VIP", shape: "rect", x: 155, y: 128, w: 46, h: 32, rot: 0, capacity: 4, status: "active" },
+        { id: "VIP-03", label: "VIP-03", area: "VIP", shape: "rect", x: 228, y: 128, w: 46, h: 32, rot: 0, capacity: 4, status: "active" },
+        { id: "VIP-04", label: "VIP-04", area: "VIP", shape: "rect", x: 301, y: 128, w: 46, h: 32, rot: 0, capacity: 4, status: "active" },
+        { id: "VIP-05", label: "VIP-05", area: "VIP", shape: "rect", x: 374, y: 128, w: 46, h: 32, rot: 0, capacity: 4, status: "active" },
+        { id: "VIP-06", label: "VIP-06", area: "VIP", shape: "rect", x: 105, y: 225, w: 82, h: 34, rot: 0, capacity: 8, status: "active" },
+        { id: "VIP-07", label: "VIP-07", area: "VIP", shape: "rect", x: 215, y: 225, w: 82, h: 34, rot: 0, capacity: 8, status: "active" },
+        { id: "VIP-08", label: "VIP-08", area: "VIP", shape: "rect", x: 325, y: 225, w: 82, h: 34, rot: 0, capacity: 8, status: "active" },
+
+        { id: "IN-01", label: "IN-01", area: "Indoor", shape: "rect", x: 305, y: 310, w: 66, h: 30, rot: 0, capacity: 6, status: "active" },
+        { id: "IN-02", label: "IN-02", area: "Indoor", shape: "rect", x: 305, y: 362, w: 66, h: 30, rot: 0, capacity: 6, status: "active" },
+        { id: "IN-03", label: "IN-03", area: "Indoor", shape: "rect", x: 405, y: 315, w: 34, h: 34, rot: 0, capacity: 2, status: "active" },
+        { id: "IN-04", label: "IN-04", area: "Indoor", shape: "rect", x: 405, y: 390, w: 34, h: 34, rot: 0, capacity: 2, status: "active" },
+        { id: "IN-05", label: "IN-05", area: "Indoor", shape: "rect", x: 405, y: 505, w: 34, h: 34, rot: 0, capacity: 2, status: "active" },
+        { id: "IN-06", label: "IN-06", area: "Indoor", shape: "rect", x: 405, y: 562, w: 34, h: 34, rot: 0, capacity: 2, status: "active" },
+        { id: "IN-07", label: "IN-07", area: "Indoor", shape: "rect", x: 405, y: 620, w: 34, h: 34, rot: 0, capacity: 2, status: "active" },
+
+        { id: "OUT-01", label: "OUT-01", area: "Outdoor", shape: "circle", x: 515, y: 205, w: 46, h: 46, rot: 0, capacity: 4, status: "active" },
+        { id: "OUT-02", label: "OUT-02", area: "Outdoor", shape: "circle", x: 530, y: 295, w: 46, h: 46, rot: 0, capacity: 4, status: "active" },
+        { id: "OUT-03", label: "OUT-03", area: "Outdoor", shape: "circle", x: 535, y: 385, w: 46, h: 46, rot: 0, capacity: 4, status: "active" },
+        { id: "OUT-04", label: "OUT-04", area: "Outdoor", shape: "circle", x: 525, y: 515, w: 46, h: 46, rot: 0, capacity: 4, status: "active" },
+        { id: "OUT-05", label: "OUT-05", area: "Outdoor", shape: "circle", x: 505, y: 605, w: 46, h: 46, rot: 0, capacity: 4, status: "active" },
+
+        { id: "RT-01", label: "RT-01", area: "Rooftop", shape: "rect", x: 765, y: 175, w: 54, h: 54, rot: 0, capacity: 4, status: "active" },
+        { id: "RT-02", label: "RT-02", area: "Rooftop", shape: "rect", x: 895, y: 175, w: 54, h: 54, rot: 0, capacity: 4, status: "active" },
+        { id: "RT-03", label: "RT-03", area: "Rooftop", shape: "rect", x: 775, y: 335, w: 54, h: 54, rot: 0, capacity: 4, status: "active" },
+        { id: "RT-04", label: "RT-04", area: "Rooftop", shape: "rect", x: 905, y: 335, w: 54, h: 54, rot: 0, capacity: 4, status: "active" },
+        { id: "RT-05", label: "RT-05", area: "Rooftop", shape: "rect", x: 880, y: 510, w: 56, h: 56, rot: 0, capacity: 4, status: "active" },
+
+        { id: "BAR-01", label: "BAR-01", area: "Rooftop", shape: "stool", x: 1045, y: 135, w: 30, h: 30, rot: 0, capacity: 2, status: "active" },
+        { id: "BAR-02", label: "BAR-02", area: "Rooftop", shape: "stool", x: 1045, y: 185, w: 30, h: 30, rot: 0, capacity: 2, status: "active" },
+        { id: "BAR-03", label: "BAR-03", area: "Rooftop", shape: "stool", x: 1045, y: 235, w: 30, h: 30, rot: 0, capacity: 2, status: "active" },
+        { id: "BAR-04", label: "BAR-04", area: "Rooftop", shape: "stool", x: 1045, y: 285, w: 30, h: 30, rot: 0, capacity: 2, status: "active" },
+        { id: "BAR-05", label: "BAR-05", area: "Rooftop", shape: "stool", x: 1045, y: 335, w: 30, h: 30, rot: 0, capacity: 2, status: "active" },
+        { id: "BAR-06", label: "BAR-06", area: "Rooftop", shape: "stool", x: 1045, y: 385, w: 30, h: 30, rot: 0, capacity: 2, status: "active" },
+        { id: "BAR-07", label: "BAR-07", area: "Rooftop", shape: "stool", x: 1045, y: 435, w: 30, h: 30, rot: 0, capacity: 2, status: "active" },
+        { id: "BAR-08", label: "BAR-08", area: "Rooftop", shape: "stool", x: 1045, y: 485, w: 30, h: 30, rot: 0, capacity: 2, status: "active" },
+        { id: "BAR-09", label: "BAR-09", area: "Rooftop", shape: "stool", x: 1045, y: 535, w: 30, h: 30, rot: 0, capacity: 2, status: "active" },
+        { id: "BAR-10", label: "BAR-10", area: "Rooftop", shape: "stool", x: 1045, y: 585, w: 30, h: 30, rot: 0, capacity: 2, status: "active" }
+      ];
+      const obj = {};
+      items.forEach(t => { obj[t.id] = t; });
+      return obj;
+    }
+
+    function createInitialState() {
+      const today = new Date().toISOString().split("T")[0];
+      return {
+        currentRole: "front_office",
+        pins: { ...DEFAULT_PINS },
+        activeSection: "denah",
+        activeLayoutProfile: "harian",
+        layouts: {
+          harian: createDefaultLayoutTables(),
+          christmas_dinner: createDefaultLayoutTables(),
+          new_years_eve: createDefaultLayoutTables(),
+          private_event: createDefaultLayoutTables()
+        },
+        reservations: {
+          "RES-SAMPLE-1": {
+            id: "RES-SAMPLE-1",
+            guestName: "Bpk. Rizky Pratama",
+            guestPhone: "081234567890",
+            date: today,
+            time: "19:00",
+            duration: 2,
+            pax: 4,
+            event: "Reservasi Harian",
+            tableIds: ["RT-01"],
+            status: "Dikonfirmasi",
+            notes: "Area rooftop view sungai"
+          }
+        },
+        selectedTableId: null,
+        undoStack: [],
+        redoStack: [],
+        zoom: 1
+      };
+    }
+
+    let appState = createInitialState();
+
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          appState = JSON.parse(raw);
+          if (!appState.pins || !appState.pins.front_office || !appState.pins.admin) {
+            appState.pins = { ...DEFAULT_PINS };
+          }
+        } else {
+          appState = createInitialState();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        }
+      } catch (_) {
+        appState = createInitialState();
+      }
+    }
+
+    function saveAppState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+    }
+
+    // ==================== FIREBASE SYNC ====================
+    function initFirebaseRealtimeSync() {
+      try {
+        fbApp = initializeApp(firebaseConfig);
+        fbDb = getDatabase(fbApp);
+
+        onValue(ref(fbDb, ".info/connected"), (snap) => {
+          const online = snap.val() === true;
+          const badge = document.getElementById("fb-status-badge");
+          const dot = document.getElementById("fb-status-dot");
+          const label = document.getElementById("fb-status-label");
+          const lockDot = document.getElementById("lock-fb-dot");
+          const lockText = document.getElementById("lock-fb-text");
+
+          if (online) {
+            badge.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-900";
+            dot.className = "w-1.5 h-1.5 rounded-full bg-emerald-600";
+            label.textContent = "Live Firebase";
+            lockDot.className = "w-2 h-2 rounded-full bg-emerald-400";
+            lockText.textContent = "Firebase Terhubung";
+          } else {
+            badge.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-700";
+            dot.className = "w-1.5 h-1.5 rounded-full bg-slate-500";
+            label.textContent = "Mode Offline";
+            lockDot.className = "w-2 h-2 rounded-full bg-amber-400";
+            lockText.textContent = "Offline (Cadangan Lokal)";
+          }
+        });
+
+        const pinsRef = ref(fbDb, `${FB_ROOT}/config/pins`);
+        onValue(pinsRef, (snap) => {
+          const val = snap.val();
+          if (!val || !val.front_office || !val.admin) {
+            set(pinsRef, appState.pins).catch(() => {});
+            return;
+          }
+          appState.pins = { front_office: String(val.front_office), admin: String(val.admin) };
+          saveAppState();
+        });
+
+        const layoutsRef = ref(fbDb, `${FB_ROOT}/layouts`);
+        onValue(layoutsRef, (snap) => {
+          const val = snap.val();
+          if (!val) {
+            set(layoutsRef, appState.layouts).catch(() => {});
+            return;
+          }
+          isApplyingRemoteSnapshot = true;
+          appState.layouts = val;
+          saveAppState();
+          renderAll();
+          isApplyingRemoteSnapshot = false;
+        });
+
+        const resRef = ref(fbDb, `${FB_ROOT}/reservations`);
+        onValue(resRef, (snap) => {
+          const val = snap.val();
+          isApplyingRemoteSnapshot = true;
+          appState.reservations = val || {};
+          saveAppState();
+          renderAll();
+          isApplyingRemoteSnapshot = false;
+        });
+      } catch (err) {
+        console.warn("Firebase init fallback:", err);
+      }
+    }
+
+    function syncLayoutsToFirebase() {
+      if (!fbDb || isApplyingRemoteSnapshot) return;
+      set(ref(fbDb, `${FB_ROOT}/layouts`), appState.layouts).catch(() => {});
+    }
+
+    function syncReservationsToFirebase() {
+      if (!fbDb || isApplyingRemoteSnapshot) return;
+      set(ref(fbDb, `${FB_ROOT}/reservations`), appState.reservations).catch(() => {});
+    }
+
+    function syncPinsToFirebase() {
+      if (!fbDb) return;
+      set(ref(fbDb, `${FB_ROOT}/config/pins`), appState.pins).catch(() => {});
+    }
+
+    // ==================== PIN GATE ====================
+    function selectLoginRole(role) {
+      selectedLoginRole = role;
+      enteredPinBuffer = "";
+      document.getElementById("pin-error-msg").textContent = "";
+      const foBtn = document.getElementById("login-role-fo");
+      const adBtn = document.getElementById("login-role-admin");
+      if (role === "front_office") {
+        foBtn.className = "py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all bg-emeraldDeep-900 text-white shadow-sm";
+        adBtn.className = "py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all text-slate-600 hover:text-slate-900";
+      } else {
+        adBtn.className = "py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all bg-terracotta-600 text-white shadow-sm";
+        foBtn.className = "py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all text-slate-600 hover:text-slate-900";
+      }
+      renderPinDots();
+    }
+
+    function renderPinDots() {
+      const box = document.getElementById("pin-dots-display");
+      const len = Math.max(4, enteredPinBuffer.length);
+      let html = "";
+      for (let i = 0; i < len; i++) {
+        const filled = i < enteredPinBuffer.length;
+        html += `<span class="w-3.5 h-3.5 rounded-full border-2 transition-all ${
+          filled ? "border-emeraldDeep-900 bg-emeraldDeep-900 scale-110" : "border-slate-300"
+        }"></span>`;
+      }
+      box.innerHTML = html;
+    }
+
+    function pressPinDigit(d) {
+      if (enteredPinBuffer.length >= 6) return;
+      enteredPinBuffer += String(d);
+      document.getElementById("pin-error-msg").textContent = "";
+      renderPinDots();
+      const target = String((appState.pins || DEFAULT_PINS)[selectedLoginRole]);
+      if (enteredPinBuffer.length === target.length && enteredPinBuffer === target) {
+        submitPinLogin();
+      }
+    }
+
+    function backspacePinDigit() {
+      enteredPinBuffer = enteredPinBuffer.slice(0, -1);
+      document.getElementById("pin-error-msg").textContent = "";
+      renderPinDots();
+    }
+
+    function clearPinInput() {
+      enteredPinBuffer = "";
+      document.getElementById("pin-error-msg").textContent = "";
+      renderPinDots();
+    }
+
+    function toggleDefaultPinHint() {
+      document.getElementById("default-pin-hint-box").classList.toggle("hidden");
+    }
+
+    function submitPinLogin() {
+      const expected = String((appState.pins || DEFAULT_PINS)[selectedLoginRole]);
+      if (enteredPinBuffer !== expected) {
+        document.getElementById("pin-error-msg").textContent = "PIN salah. Silakan coba lagi.";
+        const wrap = document.getElementById("pin-dots-wrapper");
+        wrap.classList.remove("animate-shake");
+        void wrap.offsetWidth;
+        wrap.classList.add("animate-shake");
+        enteredPinBuffer = "";
+        renderPinDots();
+        return;
+      }
+      appState.currentRole = selectedLoginRole;
+      sessionStorage.setItem(SESSION_ROLE_KEY, selectedLoginRole);
+      enteredPinBuffer = "";
+      renderPinDots();
+      document.getElementById("pin-lock-screen").classList.add("hidden");
+      applyRoleUI();
+      if (selectedLoginRole !== "admin" && appState.activeSection === "editor") {
+        navigateSection("denah");
+      }
+      showToast(`Masuk sebagai ${selectedLoginRole === "admin" ? "Admin" : "Front Office"}`, "success");
+    }
+
+    function logoutAndLockApp() {
+      sessionStorage.removeItem(SESSION_ROLE_KEY);
+      enteredPinBuffer = "";
+      document.getElementById("pin-error-msg").textContent = "";
+      selectLoginRole(appState.currentRole || "front_office");
+      document.getElementById("pin-lock-screen").classList.remove("hidden");
+    }
+
+    function checkSessionAuthentication() {
+      const saved = sessionStorage.getItem(SESSION_ROLE_KEY);
+      if (saved === "admin" || saved === "front_office") {
+        appState.currentRole = saved;
+        document.getElementById("pin-lock-screen").classList.add("hidden");
+      } else {
+        selectLoginRole("front_office");
+        document.getElementById("pin-lock-screen").classList.remove("hidden");
+      }
+    }
+
+    function applyRoleUI() {
+      const isAdmin = appState.currentRole === "admin";
+      const badge = document.getElementById("active-role-badge");
+      badge.className = isAdmin
+        ? "inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-terracotta-600 text-white"
+        : "inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-emeraldDeep-900 text-white";
+      badge.innerHTML = `<span id="role-badge-text">${isAdmin ? "Admin" : "Front Office"}</span>`;
+
+      document.getElementById("nav-btn-editor").classList.toggle("hidden", !isAdmin);
+      document.getElementById("mob-nav-editor").classList.toggle("hidden", !isAdmin);
+      document.getElementById("btn-clone-layout").classList.toggle("hidden", !isAdmin);
+      document.getElementById("btn-admin-pin-modal").classList.toggle("hidden", !isAdmin);
+      document.getElementById("btn-export-json").classList.toggle("hidden", !isAdmin);
+      document.getElementById("btn-import-json").classList.toggle("hidden", !isAdmin);
+    }
+
+    function openPinSettingsModal() {
+      if (appState.currentRole !== "admin") return;
+      document.getElementById("setting-pin-fo").value = appState.pins.front_office || "1234";
+      document.getElementById("setting-pin-admin").value = appState.pins.admin || "9999";
+      document.getElementById("pin-settings-modal").classList.remove("hidden");
+    }
+
+    function closePinSettingsModal() {
+      document.getElementById("pin-settings-modal").classList.add("hidden");
+    }
+
+    function saveUpdatedPins(e) {
+      e.preventDefault();
+      if (appState.currentRole !== "admin") return;
+      const fo = document.getElementById("setting-pin-fo").value.trim();
+      const ad = document.getElementById("setting-pin-admin").value.trim();
+      if (!/^\d{4,6}$/.test(fo) || !/^\d{4,6}$/.test(ad)) {
+        showToast("PIN harus 4–6 digit angka", "error");
+        return;
+      }
+      appState.pins = { front_office: fo, admin: ad };
+      saveAppState();
+      syncPinsToFirebase();
+      closePinSettingsModal();
+      showToast("PIN berhasil diperbarui!", "success");
+    }
+
+    // ==================== SCHEDULE & FLOOR PLAN ====================
+    function toMinutes(t) {
+      const [h, m] = String(t || "00:00").split(":").map(Number);
+      return h * 60 + m;
+    }
+
+    function overlaps(sA, dA, sB, dB) {
+      const a0 = toMinutes(sA);
+      const a1 = a0 + Number(dA || 2) * 60;
+      const b0 = toMinutes(sB);
+      const b1 = b0 + Number(dB || 2) * 60;
+      return a0 < b1 && b0 < a1;
+    }
+
+    function getTableStatus(tableId, dateStr, timeStr) {
+      const tbl = (appState.layouts[appState.activeLayoutProfile] || {})[tableId];
+      if (!tbl || tbl.status === "inactive") return { code: "inactive", booking: null };
+      for (const r of Object.values(appState.reservations || {})) {
+        if (r.status === "Dibatalkan" || r.date !== dateStr) continue;
+        const ids = Array.isArray(r.tableIds) ? r.tableIds : [r.tableId];
+        if (ids.includes(tableId) && overlaps(timeStr, 1, r.time, r.duration || 2)) {
+          return { code: r.status === "Sudah datang" ? "occupied" : "reserved", booking: r };
+        }
+      }
+      return { code: "available", booking: null };
+    }
+
+    function renderFloorPlan() {
+      const layer = document.getElementById("tables-layer");
+      const tables = appState.layouts[appState.activeLayoutProfile] || {};
+      const dateVal = document.getElementById("live-check-date").value;
+      const timeVal = document.getElementById("live-check-time").value;
+      const isEditor = appState.activeSection === "editor" && appState.currentRole === "admin";
+
+      let html = "";
+      Object.values(tables).forEach((t) => {
+        const st = getTableStatus(t.id, dateVal, timeVal);
+        let fill = "#10b981", stroke = "#065f46";
+        if (st.code === "reserved") { fill = "#f59e0b"; stroke = "#92400e"; }
+        else if (st.code === "occupied") { fill = "#ef4444"; stroke = "#991b1b"; }
+        else if (st.code === "inactive") { fill = "#9ca3af"; stroke = "#4b5563"; }
+
+        const selected = appState.selectedTableId === t.id;
+        const cx = t.x + t.w / 2;
+        const cy = t.y + t.h / 2;
+
+        html += `<g class="table-node" transform="rotate(${t.rot || 0}, ${cx}, ${cy})" onmousedown="startDragTable(event, '${t.id}')" ontouchstart="startDragTable(event, '${t.id}')" onclick="selectTable('${t.id}')">`;
+        if (t.shape === "circle" || t.shape === "stool") {
+          const r = Math.min(t.w, t.h) / 2;
+          html += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${selected ? "#1d4ed8" : stroke}" stroke-width="${selected ? 3.5 : 1.8}" />`;
+        } else {
+          html += `<rect x="${t.x}" y="${t.y}" width="${t.w}" height="${t.h}" rx="6" fill="${fill}" stroke="${selected ? "#1d4ed8" : stroke}" stroke-width="${selected ? 3.5 : 1.8}" />`;
+        }
+        html += `<text x="${cx}" y="${cy - 1}" font-size="${t.shape === "stool" ? "8.5" : "10"}" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">${t.label}</text>`;
+        html += `<text x="${cx}" y="${cy + 9}" font-size="7.5" font-weight="600" fill="#ffffff" fill-opacity="0.92" text-anchor="middle" dominant-baseline="middle">${t.capacity}p</text>`;
+        html += `</g>`;
+      });
+
+      layer.innerHTML = html;
+      document.getElementById("editor-mode-banner").classList.toggle("hidden", !isEditor);
+      document.getElementById("editor-tool-panel").classList.toggle("hidden", !isEditor);
+    }
+
+    function selectTable(id) {
+      appState.selectedTableId = id;
+      renderFloorPlan();
+      renderInspector();
+      if (appState.activeSection === "editor") renderEditorForm();
+    }
+
+    function renderInspector() {
+      const tbl = (appState.layouts[appState.activeLayoutProfile] || {})[appState.selectedTableId];
+      const badge = document.getElementById("inspector-area-badge");
+      const box = document.getElementById("inspector-content");
+      if (!tbl) {
+        badge.textContent = "Pilih Meja";
+        box.innerHTML = `<p class="text-xs text-slate-500 py-4 text-center">Ketuk/klik meja mana saja pada denah untuk melihat detail &amp; jadwal.</p>`;
+        return;
+      }
+
+      const dateVal = document.getElementById("live-check-date").value;
+      const timeVal = document.getElementById("live-check-time").value;
+      const st = getTableStatus(tbl.id, dateVal, timeVal);
+      badge.textContent = `${tbl.area} • ${tbl.capacity} Kursi`;
+
+      const dayList = Object.values(appState.reservations || {})
+        .filter(r => r.date === dateVal && r.status !== "Dibatalkan" && (r.tableIds || []).includes(tbl.id))
+        .sort((a, b) => a.time.localeCompare(b.time));
+
+      const statusText = st.code === "occupied"
+        ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800">Terisi</span>`
+        : st.code === "reserved"
+        ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">Reserved</span>`
+        : st.code === "inactive"
+        ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 text-slate-700">Nonaktif</span>`
+        : `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">Tersedia (${timeVal})</span>`;
+
+      box.innerHTML = `
+        <div class="text-left space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-slate-900">${tbl.label}</h3>
+            ${statusText}
+          </div>
+          <p class="text-xs text-slate-500">Area: <strong>${tbl.area}</strong> • Kapasitas: <strong>${tbl.capacity} orang</strong></p>
+          <div class="space-y-1.5">
+            ${dayList.length ? dayList.map(r => `
+              <div class="p-2 rounded-lg bg-cream-50 border border-cream-200 flex items-center justify-between">
+                <div>
+                  <p class="font-bold text-xs text-slate-800">${r.time} (${r.duration}j) — ${r.guestName}</p>
+                  <p class="text-[11px] text-slate-500">${r.pax} tamu • ${r.status}</p>
+                </div>
+                ${r.status === "Dikonfirmasi" ? `<button type="button" onclick="quickCheckIn('${r.id}')" class="px-2 py-1 rounded bg-emerald-600 text-white text-[10px] font-bold">Check-In</button>` : ""}
+              </div>
+            `).join("") : `<p class="text-[11px] text-slate-400 italic">Belum ada booking pada ${dateVal}.</p>`}
+          </div>
+          <button type="button" onclick="bookThisTable('${tbl.id}')" class="w-full py-2.5 rounded-xl bg-emeraldDeep-900 hover:bg-emeraldDeep-800 text-white text-xs font-bold">
+            + Pesan ${tbl.label}
+          </button>
+        </div>
+      `;
+    }
+
+    // ==================== TABLE EDITOR ====================
+    function startDragTable(e, id) {
+      if (appState.activeSection !== "editor" || appState.currentRole !== "admin") return;
+      e.preventDefault();
+      selectTable(id);
+      const svg = document.getElementById("floor-plan-svg");
+      const pt = svg.createSVGPoint();
+      pt.x = e.touches ? e.touches[0].clientX : e.clientX;
+      pt.y = e.touches ? e.touches[0].clientY : e.clientY;
+      const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+      const tbl = appState.layouts[appState.activeLayoutProfile][id];
+      pushUndo();
+      dragInfo = { id, dx: p.x - tbl.x, dy: p.y - tbl.y };
+    }
+
+    window.addEventListener("mousemove", (e) => {
+      if (!dragInfo) return;
+      e.preventDefault();
+      const svg = document.getElementById("floor-plan-svg");
+      const pt = svg.createSVGPoint();
+      pt.x = e.touches ? e.touches[0].clientX : e.clientX;
+      pt.y = e.touches ? e.touches[0].clientY : e.clientY;
+      const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+      const tbl = appState.layouts[appState.activeLayoutProfile][dragInfo.id];
+      if (!tbl) return;
+      tbl.x = Math.max(20, Math.min(1080, Math.round(p.x - dragInfo.dx)));
+      tbl.y = Math.max(20, Math.min(720, Math.round(p.y - dragInfo.dy)));
+      renderFloorPlan();
+    }, { passive: false });
+
+    window.addEventListener("touchmove", (e) => {
+      if (!dragInfo) return;
+      e.preventDefault();
+      const svg = document.getElementById("floor-plan-svg");
+      const pt = svg.createSVGPoint();
+      pt.x = e.touches[0].clientX;
+      pt.y = e.touches[0].clientY;
+      const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+      const tbl = appState.layouts[appState.activeLayoutProfile][dragInfo.id];
+      if (!tbl) return;
+      tbl.x = Math.max(20, Math.min(1080, Math.round(p.x - dragInfo.dx)));
+      tbl.y = Math.max(20, Math.min(720, Math.round(p.y - dragInfo.dy)));
+      renderFloorPlan();
+    }, { passive: false });
+
+    window.addEventListener("mouseup", async () => {
+      if (!dragInfo) return;
+      dragInfo = null;
+      saveAppState();
+      syncLayoutsToFirebase();
+      renderEditorForm();
+    });
+
+    window.addEventListener("touchend", async () => {
+      if (!dragInfo) return;
+      dragInfo = null;
+      saveAppState();
+      syncLayoutsToFirebase();
+      renderEditorForm();
+    });
+
+    function pushUndo() {
+      appState.undoStack.push(JSON.stringify(appState.layouts[appState.activeLayoutProfile]));
+      if (appState.undoStack.length > 25) appState.undoStack.shift();
+      appState.redoStack = [];
+    }
+
+    function undoLayout() {
+      if (!appState.undoStack.length) return;
+      appState.redoStack.push(JSON.stringify(appState.layouts[appState.activeLayoutProfile]));
+      appState.layouts[appState.activeLayoutProfile] = JSON.parse(appState.undoStack.pop());
+      saveAppState();
+      syncLayoutsToFirebase();
+      renderAll();
+      renderEditorForm();
+    }
+
+    function redoLayout() {
+      if (!appState.redoStack.length) return;
+      appState.undoStack.push(JSON.stringify(appState.layouts[appState.activeLayoutProfile]));
+      appState.layouts[appState.activeLayoutProfile] = JSON.parse(appState.redoStack.pop());
+      saveAppState();
+      syncLayoutsToFirebase();
+      renderAll();
+      renderEditorForm();
+    }
+
+    function addNewTable(shape) {
+      if (appState.currentRole !== "admin") return;
+      pushUndo();
+      const map = appState.layouts[appState.activeLayoutProfile] || {};
+      const n = Object.keys(map).length + 1;
+      const id = `UNIT-${n}-${Date.now().toString().slice(-3)}`;
+      const isStool = shape === "stool";
+      map[id] = {
+        id,
+        label: isStool ? `BAR-${n}` : `M-${n}`,
+        area: isStool ? "Rooftop" : "Indoor",
+        shape,
+        x: isStool ? 980 : 280,
+        y: isStool ? 220 : 410,
+        w: isStool ? 30 : 48,
+        h: isStool ? 30 : 40,
+        rot: 0,
+        capacity: isStool ? 2 : 4,
+        status: "active"
+      };
+      appState.selectedTableId = id;
+      saveAppState();
+      syncLayoutsToFirebase();
+      renderAll();
+      renderEditorForm();
+      showToast(`Unit ${map[id].label} ditambahkan`, "success");
+    }
+
+    function renderEditorForm() {
+      const wrap = document.getElementById("selected-table-editor-form");
+      const t = (appState.layouts[appState.activeLayoutProfile] || {})[appState.selectedTableId];
+      if (!t) {
+        wrap.innerHTML = `<p class="text-xs text-slate-500">Klik unit meja di denah untuk mengedit propertinya.</p>`;
+        return;
+      }
+      wrap.innerHTML = `
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-emeraldDeep-900">Edit: ${t.label}</span>
+            <button type="button" onclick="deleteSelectedTable('${t.id}')" class="text-xs font-bold text-rose-600 hover:underline">Hapus</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600">Label</label>
+              <input type="text" value="${t.label}" onchange="updateTableProp('${t.id}','label',this.value)" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600">Kapasitas</label>
+              <input type="number" min="1" max="30" value="${t.capacity}" onchange="updateTableProp('${t.id}','capacity',Number(this.value))" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-bold" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600">Area</label>
+              <select onchange="updateTableProp('${t.id}','area',this.value)" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs bg-white">
+                <option value="VIP" ${t.area === "VIP" ? "selected" : ""}>VIP</option>
+                <option value="Indoor" ${t.area === "Indoor" ? "selected" : ""}>Indoor</option>
+                <option value="Outdoor" ${t.area === "Outdoor" ? "selected" : ""}>Outdoor</option>
+                <option value="Rooftop" ${t.area === "Rooftop" ? "selected" : ""}>Rooftop</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600">Bentuk</label>
+              <select onchange="updateTableProp('${t.id}','shape',this.value)" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs bg-white">
+                <option value="rect" ${t.shape === "rect" ? "selected" : ""}>Persegi</option>
+                <option value="circle" ${t.shape === "circle" ? "selected" : ""}>Bundar</option>
+                <option value="stool" ${t.shape === "stool" ? "selected" : ""}>Bar Stool</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600">Lebar</label>
+              <input type="number" min="20" max="160" value="${t.w}" onchange="updateTableProp('${t.id}','w',Number(this.value))" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600">Tinggi</label>
+              <input type="number" min="20" max="160" value="${t.h}" onchange="updateTableProp('${t.id}','h',Number(this.value))" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600">Putar (°)</label>
+              <input type="number" step="15" value="${t.rot || 0}" onchange="updateTableProp('${t.id}','rot',Number(this.value))" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs" />
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateTableProp(id, k, v) {
+      pushUndo();
+      appState.layouts[appState.activeLayoutProfile][id][k] = v;
+      saveAppState();
+      syncLayoutsToFirebase();
+      renderAll();
+      renderEditorForm();
+    }
+
+    function deleteSelectedTable(id) {
+      if (!confirm("Hapus unit ini?")) return;
+      pushUndo();
+      delete appState.layouts[appState.activeLayoutProfile][id];
+      appState.selectedTableId = null;
+      saveAppState();
+      syncLayoutsToFirebase();
+      renderAll();
+      renderEditorForm();
+    }
+
+    function handleLayoutProfileChange(val) {
+      appState.activeLayoutProfile = val;
+      appState.selectedTableId = null;
+      saveAppState();
+      renderAll();
+    }
+
+    function cloneCurrentLayoutToEvent() {
+      const target = prompt("Salin ke profil mana? (christmas_dinner / new_years_eve / private_event)", "christmas_dinner");
+      if (!target || !appState.layouts[target]) return;
+      appState.layouts[target] = JSON.parse(JSON.stringify(appState.layouts[appState.activeLayoutProfile]));
+      appState.activeLayoutProfile = target;
+      document.getElementById("layout-profile-select").value = target;
+      saveAppState();
+      syncLayoutsToFirebase();
+      renderAll();
+      showToast(`Layout disalin ke ${target}`, "success");
+    }
+
+    // ==================== RESERVATIONS ====================
+    function openNewBookingForm() {
+      resetBookingForm();
+      navigateSection("booking");
+    }
+
+    function bookThisTable(id) {
+      resetBookingForm();
+      document.getElementById("res-date").value = document.getElementById("live-check-date").value;
+      document.getElementById("res-time").value = document.getElementById("live-check-time").value;
+      formSelectedTableIds.add(id);
+      navigateSection("booking");
+      refreshAvailableTablesInForm();
+    }
+
+    function resetBookingForm() {
+      document.getElementById("edit-booking-id").value = "";
+      document.getElementById("booking-form-title").textContent = "Buat Reservasi Baru";
+      document.getElementById("reservation-form").reset();
+      document.getElementById("res-date").value = document.getElementById("live-check-date").value;
+      document.getElementById("res-time").value = document.getElementById("live-check-time").value;
+      document.getElementById("booking-conflict-alert").classList.add("hidden");
+      formSelectedTableIds.clear();
+      refreshAvailableTablesInForm();
+    }
+
+    function refreshAvailableTablesInForm() {
+      const dateVal = document.getElementById("res-date").value;
+      const timeVal = document.getElementById("res-time").value;
+      const durVal = Number(document.getElementById("res-duration").value || 2);
+      const paxVal = Number(document.getElementById("res-pax").value || 1);
+      const areaF = document.getElementById("res-area-filter").value;
+      const editId = document.getElementById("edit-booking-id").value;
+
+      const tables = Object.values(appState.layouts[appState.activeLayoutProfile] || {});
+      const grid = document.getElementById("form-table-grid");
+      let totalCap = 0, html = "";
+
+      tables.forEach((t) => {
+        if (areaF !== "ALL" && t.area !== areaF) return;
+        let conflict = null;
+        if (t.status === "inactive") {
+          conflict = { guestName: "Nonaktif" };
+        } else {
+          for (const r of Object.values(appState.reservations || {})) {
+            if (r.id === editId || r.status === "Dibatalkan" || r.date !== dateVal) continue;
+            if ((r.tableIds || []).includes(t.id) && overlaps(timeVal, durVal, r.time, r.duration || 2)) {
+              conflict = r;
+              break;
+            }
+          }
+        }
+        const checked = formSelectedTableIds.has(t.id);
+        if (checked) totalCap += Number(t.capacity || 0);
+        const disabled = Boolean(conflict);
+        html += `
+          <div onclick="${disabled ? "" : `toggleFormTable('${t.id}')`}" class="p-2 rounded-xl border text-left transition ${
+            disabled ? "bg-rose-50 border-rose-200 opacity-60 cursor-not-allowed"
+            : checked ? "bg-emeraldDeep-900/10 border-emeraldDeep-900 ring-1 ring-emeraldDeep-900 cursor-pointer"
+            : "bg-white border-cream-200 hover:border-emeraldDeep-800 cursor-pointer"
+          }">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-xs text-slate-900">${t.label}</span>
+              <span class="text-[10px] font-semibold px-1.5 rounded bg-cream-100 text-slate-600">${t.area}</span>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-0.5">${t.capacity} kursi • ${disabled ? `Bentrok (${conflict.guestName})` : checked ? "Dipilih ✓" : "Kosong"}</p>
+          </div>
+        `;
+      });
+
+      grid.innerHTML = html || `<p class="col-span-3 text-xs text-slate-400 text-center py-4">Tidak ada meja.</p>`;
+      document.getElementById("selected-capacity-info").textContent = `Kapasitas: ${totalCap} kursi`;
+      document.getElementById("capacity-warning-text").classList.toggle("hidden", totalCap === 0 || totalCap >= paxVal);
+    }
+
+    function toggleFormTable(id) {
+      if (formSelectedTableIds.has(id)) formSelectedTableIds.delete(id);
+      else formSelectedTableIds.add(id);
+      refreshAvailableTablesInForm();
+    }
+
+    function handleBookingSubmit(e) {
+      e.preventDefault();
+      const alertBox = document.getElementById("booking-conflict-alert");
+      alertBox.classList.add("hidden");
+
+      if (!formSelectedTableIds.size) {
+        alertBox.textContent = "Pilih minimal 1 meja atau kursi bar.";
+        alertBox.classList.remove("hidden");
+        return;
+      }
+
+      const editId = document.getElementById("edit-booking-id").value;
+      const date = document.getElementById("res-date").value;
+      const time = document.getElementById("res-time").value;
+      const duration = Number(document.getElementById("res-duration").value || 2);
+      const selectedIds = Array.from(formSelectedTableIds);
+
+      for (const r of Object.values(appState.reservations || {})) {
+        if (r.id === editId || r.status === "Dibatalkan" || r.date !== date) continue;
+        const hit = (r.tableIds || []).filter(id => selectedIds.includes(id));
+        if (hit.length && overlaps(time, duration, r.time, r.duration || 2)) {
+          alertBox.textContent = `Bentrok jadwal pada meja ${hit.join(", ")} (${r.guestName} pukul ${r.time}).`;
+          alertBox.classList.remove("hidden");
+          return;
+        }
+      }
+
+      const id = editId || `RES-${Date.now()}`;
+      appState.reservations[id] = {
+        id,
+        guestName: document.getElementById("res-guest-name").value.trim(),
+        guestPhone: document.getElementById("res-guest-phone").value.trim(),
+        date,
+        time,
+        duration,
+        pax: Number(document.getElementById("res-pax").value),
+        event: document.getElementById("res-event").value,
+        tableIds: selectedIds,
+        status: document.getElementById("res-status").value,
+        notes: document.getElementById("res-notes").value.trim()
+      };
+
+      saveAppState();
+      syncReservationsToFirebase();
+      document.getElementById("live-check-date").value = date;
+      document.getElementById("live-check-time").value = time;
+      showToast(editId ? "Reservasi diperbarui!" : "Reservasi tersimpan!", "success");
+      navigateSection("denah");
+    }
+
+    function editBooking(id) {
+      const r = appState.reservations[id];
+      if (!r) return;
+      document.getElementById("edit-booking-id").value = r.id;
+      document.getElementById("booking-form-title").textContent = `Edit Reservasi — ${r.guestName}`;
+      document.getElementById("res-guest-name").value = r.guestName;
+      document.getElementById("res-guest-phone").value = r.guestPhone;
+      document.getElementById("res-date").value = r.date;
+      document.getElementById("res-time").value = r.time;
+      document.getElementById("res-duration").value = r.duration || 2;
+      document.getElementById("res-pax").value = r.pax;
+      document.getElementById("res-event").value = r.event || "Reservasi Harian";
+      document.getElementById("res-status").value = r.status;
+      document.getElementById("res-notes").value = r.notes || "";
+      formSelectedTableIds = new Set(r.tableIds || []);
+      navigateSection("booking");
+      refreshAvailableTablesInForm();
+    }
+
+    function quickCheckIn(id) {
+      if (!appState.reservations[id]) return;
+      appState.reservations[id].status = "Sudah datang";
+      saveAppState();
+      syncReservationsToFirebase();
+      showToast("Tamu sudah datang (Check-In)", "success");
+    }
+
+    function cancelBooking(id) {
+      if (!confirm("Batalkan reservasi ini?")) return;
+      appState.reservations[id].status = "Dibatalkan";
+      saveAppState();
+      syncReservationsToFirebase();
+      showToast("Reservasi dibatalkan", "info");
+    }
+
+    function renderBookingList() {
+      const box = document.getElementById("booking-list-container");
+      const q = document.getElementById("search-booking-input").value.toLowerCase();
+      const areaF = document.getElementById("list-filter-area").value;
+      const eventF = document.getElementById("list-filter-event").value;
+      const statusF = document.getElementById("list-filter-status").value;
+      const dateF = document.getElementById("live-check-date").value;
+      const tables = appState.layouts[appState.activeLayoutProfile] || {};
+
+      const rows = Object.values(appState.reservations || {})
+        .filter(r => r.date === dateF)
+        .filter(r => statusF === "ALL" || r.status === statusF)
+        .filter(r => eventF === "ALL" || r.event === eventF)
+        .filter(r => areaF === "ALL" || (r.tableIds || []).some(id => tables[id]?.area === areaF))
+        .filter(r => !q || r.guestName.toLowerCase().includes(q) || r.guestPhone.toLowerCase().includes(q) || (r.tableIds || []).join(",").toLowerCase().includes(q))
+        .sort((a, b) => a.time.localeCompare(b.time));
+
+      if (!rows.length) {
+        box.innerHTML = `<p class="text-xs text-slate-400 text-center py-8">Tidak ada reservasi pada ${dateF}.</p>`;
+        return;
+      }
+
+      box.innerHTML = rows.map(r => {
+        const badge = r.status === "Sudah datang" ? "bg-rose-100 text-rose-800"
+          : r.status === "Dibatalkan" ? "bg-slate-200 text-slate-600"
+          : "bg-amber-100 text-amber-800";
+        return `
+          <div class="p-3.5 rounded-xl border border-cream-200 bg-cream-50/50 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-bold text-sm text-slate-900">${r.time} (${r.duration}j)</span>
+                <span class="font-bold text-sm text-emeraldDeep-900">• ${r.guestName}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badge}">${r.status}</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1">Meja: <strong>${(r.tableIds || []).join(", ")}</strong> • ${r.pax} Tamu • ${r.event} • ${r.guestPhone}</p>
+              ${r.notes ? `<p class="text-[11px] text-slate-500 italic mt-0.5">${r.notes}</p>` : ""}
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${r.status === "Dikonfirmasi" ? `<button type="button" onclick="quickCheckIn('${r.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold">Check-In</button>` : ""}
+              <button type="button" onclick="editBooking('${r.id}')" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-slate-700">Edit</button>
+              ${r.status !== "Dibatalkan" ? `<button type="button" onclick="cancelBooking('${r.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-700">Batal</button>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderStatsAndMini() {
+      const tables = Object.values(appState.layouts[appState.activeLayoutProfile] || {});
+      const dateVal = document.getElementById("live-check-date").value;
+      const timeVal = document.getElementById("live-check-time").value;
+
+      let avail = 0, booked = 0;
+      tables.forEach(t => {
+        const c = getTableStatus(t.id, dateVal, timeVal).code;
+        if (c === "available") avail++;
+        else if (c === "reserved" || c === "occupied") booked++;
+      });
+
+      const todayRows = Object.values(appState.reservations || {})
+        .filter(r => r.date === dateVal && r.status !== "Dibatalkan")
+        .sort((a, b) => a.time.localeCompare(b.time));
+      const paxSum = todayRows.reduce((s, r) => s + Number(r.pax || 0), 0);
+
+      document.getElementById("stat-total-tables").textContent = tables.length;
+      document.getElementById("stat-available-tables").textContent = avail;
+      document.getElementById("stat-booked-tables").textContent = booked;
+      document.getElementById("stat-today-bookings").innerHTML = `${todayRows.length} <span class="text-xs font-normal text-slate-400">(${paxSum} tamu)</span>`;
+
+      document.getElementById("mini-schedule-list").innerHTML = todayRows.length
+        ? todayRows.slice(0, 6).map(r => `
+            <div class="p-2 rounded-xl border border-cream-200 bg-cream-50 flex items-center justify-between text-xs">
+              <div>
+                <p class="font-bold text-slate-800">${r.time} • ${r.guestName}</p>
+                <p class="text-[11px] text-slate-500">Meja ${(r.tableIds || []).join(", ")} (${r.pax}p)</p>
+              </div>
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold ${r.status === "Sudah datang" ? "bg-rose-100 text-rose-700" : "bg-amber-100 text-amber-800"}">
+                ${r.status === "Sudah datang" ? "Terisi" : "Booked"}
+              </span>
+            </div>
+          `).join("")
+        : `<p class="text-xs text-slate-400 text-center py-3">Belum ada reservasi pada ${dateVal}.</p>`;
+    }
+
+    // ==================== NAVIGATION, EXPORT/IMPORT & HELPERS ====================
+    function navigateSection(sec) {
+      if (sec === "editor" && appState.currentRole !== "admin") {
+        showToast("Akses Table Editor hanya untuk Admin", "error");
+        return;
+      }
+      appState.activeSection = sec;
+      saveAppState();
+
+      const showDenah = sec === "denah" || sec === "editor";
+      document.getElementById("section-denah").classList.toggle("hidden", !showDenah);
+      document.getElementById("section-booking").classList.toggle("hidden", sec !== "booking");
+      document.getElementById("section-list").classList.toggle("hidden", sec !== "list");
+
+      ["denah", "booking", "list", "editor"].forEach(k => {
+        const d = document.getElementById(`nav-btn-${k}`);
+        const m = document.getElementById(`mob-nav-${k}`);
+        if (d) d.className = sec === k ? "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-emeraldDeep-900 shadow-xs transition" : "px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition";
+        if (m) m.className = sec === k ? "flex flex-col items-center gap-0.5 py-1 px-3 rounded-xl text-emeraldDeep-900 font-bold text-[11px]" : "flex flex-col items-center gap-0.5 py-1 px-3 rounded-xl text-slate-500 font-semibold text-[11px]";
+      });
+
+      if (sec === "booking") refreshAvailableTablesInForm();
+      if (sec === "list") renderBookingList();
+      if (sec === "editor") renderEditorForm();
+      renderFloorPlan();
+    }
+
+    function setAreaViewBox(area) {
+      const boxes = {
+        ALL: "0 0 1120 760",
+        VIP: "25 75 440 220",
+        Indoor: "25 255 445 460",
+        Outdoor: "420 75 260 640",
+        Rooftop: "675 40 430 660"
+      };
+      document.getElementById("floor-plan-svg").setAttribute("viewBox", boxes[area] || boxes.ALL);
+      ["ALL", "VIP", "Indoor", "Outdoor", "Rooftop"].forEach(k => {
+        document.getElementById(`area-tab-${k}`).className = k === area
+          ? "px-2.5 py-1 rounded-lg text-xs font-bold bg-emeraldDeep-900 text-white whitespace-nowrap"
+          : "px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-cream-200 text-slate-700 whitespace-nowrap";
+      });
+    }
+
+    function adjustZoom(delta) {
+      appState.zoom = Math.max(0.75, Math.min(2.2, Number(((appState.zoom || 1) + delta).toFixed(2))));
+      document.getElementById("svg-zoom-inner").style.transform = `scale(${appState.zoom})`;
+      document.getElementById("zoom-label").textContent = `${Math.round(appState.zoom * 100)}%`;
+    }
+
+    function resetZoom() {
+      appState.zoom = 1;
+      setAreaViewBox("ALL");
+      document.getElementById("svg-zoom-inner").style.transform = "scale(1)";
+      document.getElementById("zoom-label").textContent = "100%";
+    }
+
+    function handleLiveFilterChange() {
+      renderAll();
+    }
+
+    function exportJSONData() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `deboekit-reservasi-${new Date().toISOString().split("T")[0]}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importJSONData(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed.layouts) appState.layouts = parsed.layouts;
+          if (parsed.reservations) appState.reservations = parsed.reservations;
+          if (parsed.pins) appState.pins = parsed.pins;
+          saveAppState();
+          syncLayoutsToFirebase();
+          syncReservationsToFirebase();
+          syncPinsToFirebase();
+          renderAll();
+          showToast("Data JSON berhasil diimpor!", "success");
+        } catch (_) {
+          showToast("File JSON tidak valid", "error");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function showToast(msg, type = "info") {
+      const c = document.getElementById("toast-container");
+      const div = document.createElement("div");
+      const bg = type === "error" ? "bg-rose-700" : type === "success" ? "bg-emeraldDeep-900" : "bg-slate-900";
+      div.className = `${bg} text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-lg`;
+      div.textContent = msg;
+      c.appendChild(div);
+      setTimeout(() => div.remove(), 2800);
+    }
+
+    function renderAll() {
+      renderFloorPlan();
+      renderInspector();
+      renderStatsAndMini();
+      if (appState.activeSection === "list") renderBookingList();
+    }
+
+    Object.assign(window, {
+      selectLoginRole, pressPinDigit, backspacePinDigit, clearPinInput, toggleDefaultPinHint,
+      submitPinLogin, logoutAndLockApp, openPinSettingsModal, closePinSettingsModal, saveUpdatedPins,
+      navigateSection, setAreaViewBox, adjustZoom, resetZoom, handleLiveFilterChange,
+      handleLayoutProfileChange, cloneCurrentLayoutToEvent, selectTable, startDragTable,
+      undoLayout, redoLayout, addNewTable, updateTableProp, deleteSelectedTable,
+      openNewBookingForm, bookThisTable, resetBookingForm, refreshAvailableTablesInForm,
+      toggleFormTable, handleBookingSubmit, editBooking, quickCheckIn, cancelBooking,
+      renderBookingList, exportJSONData, importJSONData
+    });
+
+    window.addEventListener("keydown", (e) => {
+      const lock = document.getElementById("pin-lock-screen");
+      if (!lock || lock.classList.contains("hidden")) return;
+      if (e.key >= "0" && e.key <= "9") pressPinDigit(e.key);
+      else if (e.key === "Backspace") backspacePinDigit();
+      else if (e.key === "Enter") submitPinLogin();
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadAppState();
+      checkSessionAuthentication();
+      const today = new Date().toISOString().split("T")[0];
+      document.getElementById("live-check-date").value = today;
+      document.getElementById("res-date").value = today;
+      document.getElementById("layout-profile-select").value = appState.activeLayoutProfile || "harian";
+      applyRoleUI();
+      renderAll();
+      navigateSection(appState.activeSection || "denah");
+      initFirebaseRealtimeSync();
+    });
+  </script>
+</body>
+</html>
