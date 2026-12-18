@@ -17,72 +17,41 @@
             serif: ['"Playfair Display"', 'serif'],
           },
           colors: {
-            cream: {
-              50: '#faf8f5',
-              100: '#f3efe8',
-              200: '#e6dfd3',
-            },
-            emeraldDeep: {
-              800: '#1b4332',
-              900: '#133124',
-              950: '#0b1e16',
-            },
-            terracotta: {
-              600: '#c25934',
-              700: '#9e4324',
-            }
+            cream: { 50: '#faf8f5', 100: '#f3efe8', 200: '#e6dfd3' },
+            emeraldDeep: { 800: '#1b4332', 900: '#133124', 950: '#0b1e16' },
+            terracotta: { 600: '#c25934', 700: '#9e4324' }
           }
         }
       }
     }
   </script>
   <style>
-    body {
-      background-color: #faf8f5;
-      color: #1f2937;
-      -webkit-tap-highlight-color: transparent;
-    }
+    body { background-color: #faf8f5; color: #1f2937; -webkit-tap-highlight-color: transparent; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .table-node {
-      cursor: pointer;
-      transition: filter 0.15s ease;
-    }
-    .table-node:hover {
-      filter: brightness(0.95);
-    }
+    .table-node, .scene-node { cursor: pointer; transition: filter 0.15s ease; touch-action: none; }
+    .table-node:hover, .scene-node:hover { filter: brightness(0.96); }
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
       25% { transform: translateX(-6px); }
       75% { transform: translateX(6px); }
     }
-    .animate-shake {
-      animation: shake 0.28s ease-in-out;
-    }
+    .animate-shake { animation: shake 0.28s ease-in-out; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col pb-24 md:pb-8">
 
-  <!-- Toast Container -->
   <div id="toast-container" class="fixed top-4 right-4 z-[95] flex flex-col gap-2 max-w-[90vw] sm:max-w-sm pointer-events-none"></div>
 
-  <!-- ==================== PIN LOCK SCREEN ==================== -->
+  <!-- PIN LOCK SCREEN -->
   <div id="pin-lock-screen" class="fixed inset-0 z-[80] bg-emeraldDeep-950/95 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
     <div class="w-full max-w-sm bg-white rounded-3xl shadow-2xl border border-cream-200 overflow-hidden my-auto">
       <div class="bg-[#0d120f] px-6 py-5 text-center text-white border-b border-emerald-900/40">
-        <!-- Logo de BOEKIT -->
         <div class="mx-auto w-28 h-24 rounded-2xl bg-black border border-emerald-800/60 flex items-center justify-center overflow-hidden shadow-md mb-2.5 p-1.5">
           <img src="./logo-deboekit.png" alt="de BOEKIT Riverside Resort" crossorigin="anonymous"
                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                class="w-full h-full object-contain" />
           <div style="display:none" class="w-full h-full flex-col items-center justify-center text-center leading-none">
-            <svg viewBox="0 0 80 56" class="w-14 h-10 mb-0.5">
-              <circle cx="40" cy="24" r="20" fill="#0d120f" stroke="#1e824c" stroke-width="2.5"/>
-              <circle cx="47" cy="18" r="6" fill="#f5b027"/>
-              <path d="M22 33 Q38 25 58 31 L56 38 Q38 34 24 40 Z" fill="#1e824c"/>
-              <line x1="30" y1="15" x2="30" y2="30" stroke="#1e824c" stroke-width="2.5"/>
-              <circle cx="30" cy="16" r="5" fill="#1e824c"/>
-            </svg>
             <span class="text-[9px] font-bold text-[#f5b027] tracking-wider">de <span class="text-[#27ae60] font-serif text-xs">BOEKIT</span></span>
           </div>
         </div>
@@ -97,48 +66,35 @@
         <div>
           <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 text-center mb-2">Pilih Peran Shift</label>
           <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-cream-100 border border-cream-200">
-            <button type="button" id="login-role-fo" onclick="selectLoginRole('front_office')" class="py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all bg-emeraldDeep-900 text-white shadow-sm">
-              Front Office
-            </button>
-            <button type="button" id="login-role-admin" onclick="selectLoginRole('admin')" class="py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all text-slate-600 hover:text-slate-900">
-              Admin
-            </button>
+            <button type="button" id="login-role-fo" onclick="selectLoginRole('front_office')" class="py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all bg-emeraldDeep-900 text-white shadow-sm">Front Office</button>
+            <button type="button" id="login-role-admin" onclick="selectLoginRole('admin')" class="py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all text-slate-600 hover:text-slate-900">Admin</button>
           </div>
         </div>
 
         <div id="pin-dots-wrapper" class="text-center space-y-1.5">
-          <div id="pin-dots-display" class="flex items-center justify-center gap-3 py-2">
-            <span class="w-3.5 h-3.5 rounded-full border-2 border-slate-300"></span>
-            <span class="w-3.5 h-3.5 rounded-full border-2 border-slate-300"></span>
-            <span class="w-3.5 h-3.5 rounded-full border-2 border-slate-300"></span>
-            <span class="w-3.5 h-3.5 rounded-full border-2 border-slate-300"></span>
-          </div>
+          <div id="pin-dots-display" class="flex items-center justify-center gap-3 py-2"></div>
           <p id="pin-error-msg" class="text-xs font-bold text-rose-600 min-h-[18px]"></p>
         </div>
 
         <div class="grid grid-cols-3 gap-2.5 select-none">
-          <button type="button" onclick="pressPinDigit('1')" class="h-12 rounded-2xl bg-cream-50 hover:bg-cream-100 active:scale-95 border border-cream-200 font-extrabold text-lg text-slate-800 transition">1</button>
-          <button type="button" onclick="pressPinDigit('2')" class="h-12 rounded-2xl bg-cream-50 hover:bg-cream-100 active:scale-95 border border-cream-200 font-extrabold text-lg text-slate-800 transition">2</button>
-          <button type="button" onclick="pressPinDigit('3')" class="h-12 rounded-2xl bg-cream-50 hover:bg-cream-100 active:scale-95 border border-cream-200 font-extrabold text-lg text-slate-800 transition">3</button>
-          <button type="button" onclick="pressPinDigit('4')" class="h-12 rounded-2xl bg-cream-50 hover:bg-cream-100 active:scale-95 border border-cream-200 font-extrabold text-lg text-slate-800 transition">4</button>
-          <button type="button" onclick="pressPinDigit('5')" class="h-12 rounded-2xl bg-cream-50 hover:bg-cream-100 active:scale-95 border border-cream-200 font-extrabold text-lg text-slate-800 transition">5</button>
-          <button type="button" onclick="pressPinDigit('6')" class="h-12 rounded-2xl bg-cream-50 hover:bg-cream-100 active:scale-95 border border-cream-200 font-extrabold text-lg text-slate-800 transition">6</button>
-          <button type="button" onclick="pressPinDigit('7')" class="h-12 rounded-2xl bg-cream-50 hover:bg-cream-100 active:scale-95 border border-cream-200 font-extrabold text-lg text-slate-800 transition">7</button>
-          <button type="button" onclick="pressPinDigit('8')" class="h-12 rounded-2xl bg-cream-50 hover:bg-cream-100 active:scale-95 border border-cream-200 font-extrabold text-lg text-slate-800 transition">8</button>
-          <button type="button" onclick="pressPinDigit('9')" class="h-12 rounded-2xl bg-cream-50 hover:bg-cream-100 active:scale-95 border border-cream-200 font-extrabold text-lg text-slate-800 transition">9</button>
-          <button type="button" onclick="clearPinInput()" class="h-12 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 font-bold text-xs text-slate-600 transition">Hapus</button>
-          <button type="button" onclick="pressPinDigit('0')" class="h-12 rounded-2xl bg-cream-50 hover:bg-cream-100 active:scale-95 border border-cream-200 font-extrabold text-lg text-slate-800 transition">0</button>
-          <button type="button" onclick="backspacePinDigit()" class="h-12 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 font-bold text-xs text-slate-700 transition">←</button>
+          <button type="button" onclick="pressPinDigit('1')" class="h-12 rounded-2xl bg-cream-50 hover:bg-cream-100 active:scale-95 border border-cream-200 font-extrabold text-lg text-slate-800">1</button>
+          <button type="button" onclick="pressPinDigit('2')" class="h-12 rounded-2xl bg-cream-50 hover:bg-cream-100 active:scale-95 border border-cream-200 font-extrabold text-lg text-slate-800">2</button>
+          <button type="button" onclick="pressPinDigit('3')" class="h-12 rounded-2xl bg-cream-50 hover:bg-cream-100 active:scale-95 border border-cream-200 font-extrabold text-lg text-slate-800">3</button>
+          <button type="button" onclick="pressPinDigit('4')" class="h-12 rounded-2xl bg-cream-50 hover:bg-cream-100 active:scale-95 border border-cream-200 font-extrabold text-lg text-slate-800">4</button>
+          <button type="button" onclick="pressPinDigit('5')" class="h-12 rounded-2xl bg-cream-50 hover:bg-cream-100 active:scale-95 border border-cream-200 font-extrabold text-lg text-slate-800">5</button>
+          <button type="button" onclick="pressPinDigit('6')" class="h-12 rounded-2xl bg-cream-50 hover:bg-cream-100 active:scale-95 border border-cream-200 font-extrabold text-lg text-slate-800">6</button>
+          <button type="button" onclick="pressPinDigit('7')" class="h-12 rounded-2xl bg-cream-50 hover:bg-cream-100 active:scale-95 border border-cream-200 font-extrabold text-lg text-slate-800">7</button>
+          <button type="button" onclick="pressPinDigit('8')" class="h-12 rounded-2xl bg-cream-50 hover:bg-cream-100 active:scale-95 border border-cream-200 font-extrabold text-lg text-slate-800">8</button>
+          <button type="button" onclick="pressPinDigit('9')" class="h-12 rounded-2xl bg-cream-50 hover:bg-cream-100 active:scale-95 border border-cream-200 font-extrabold text-lg text-slate-800">9</button>
+          <button type="button" onclick="clearPinInput()" class="h-12 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 font-bold text-xs text-slate-600">Hapus</button>
+          <button type="button" onclick="pressPinDigit('0')" class="h-12 rounded-2xl bg-cream-50 hover:bg-cream-100 active:scale-95 border border-cream-200 font-extrabold text-lg text-slate-800">0</button>
+          <button type="button" onclick="backspacePinDigit()" class="h-12 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 font-bold text-xs text-slate-700">←</button>
         </div>
 
-        <button type="button" onclick="submitPinLogin()" class="w-full py-3 rounded-2xl bg-emeraldDeep-900 hover:bg-emeraldDeep-800 text-white font-bold text-sm shadow-md transition">
-          Masuk Aplikasi
-        </button>
+        <button type="button" onclick="submitPinLogin()" class="w-full py-3 rounded-2xl bg-emeraldDeep-900 hover:bg-emeraldDeep-800 text-white font-bold text-sm shadow-md">Masuk Aplikasi</button>
 
         <div class="text-center">
-          <button type="button" onclick="toggleDefaultPinHint()" class="text-[11px] font-semibold text-slate-500 hover:text-emeraldDeep-900 underline">
-            Info PIN Default Uji Coba
-          </button>
+          <button type="button" onclick="toggleDefaultPinHint()" class="text-[11px] font-semibold text-slate-500 hover:text-emeraldDeep-900 underline">Info PIN Default Uji Coba</button>
           <div id="default-pin-hint-box" class="hidden mt-2 p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900">
             PIN Awal — <strong>Front Office:</strong> <code class="font-mono font-bold">1234</code> • <strong>Admin:</strong> <code class="font-mono font-bold">9999</code>
           </div>
@@ -147,13 +103,12 @@
     </div>
   </div>
 
-  <!-- ==================== TOP HEADER ==================== -->
+  <!-- TOP HEADER -->
   <header class="bg-white border-b border-cream-200 sticky top-0 z-30 shadow-xs">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
-      <!-- Brand + Logo de BOEKIT -->
       <div class="flex items-center gap-2.5">
         <div class="w-11 h-11 rounded-xl bg-[#0d120f] border border-emerald-800/50 flex items-center justify-center overflow-hidden shadow-xs shrink-0 p-1">
-          <img id="brand-logo-img" src="./logo-deboekit.png" alt="de BOEKIT" crossorigin="anonymous"
+          <img src="./logo-deboekit.png" alt="de BOEKIT" crossorigin="anonymous"
                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                class="w-full h-full object-contain" />
           <div style="display:none" class="w-full h-full flex-col items-center justify-center leading-none">
@@ -169,46 +124,28 @@
               <span id="fb-status-label">Menyambung...</span>
             </span>
           </div>
-          <!-- Active Shareable App Link -->
           <div class="flex items-center gap-2 mt-0.5">
-            <a id="active-app-link" href="https://deboekitresto.vercel.app" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-emerald-700 hover:underline truncate max-w-[190px] sm:max-w-none">
-              deboekitresto.vercel.app
-            </a>
-            <button type="button" onclick="copyAppLink()" class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-cream-100 hover:bg-cream-200 text-slate-700">
-              Salin Link
-            </button>
+            <a id="active-app-link" href="https://deboekitresto.vercel.app" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-emerald-700 hover:underline truncate max-w-[190px] sm:max-w-none">deboekitresto.vercel.app</a>
+            <button type="button" onclick="copyAppLink()" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-cream-100 hover:bg-cream-200 text-slate-700">Salin Link</button>
           </div>
         </div>
       </div>
 
-      <!-- Right Controls -->
       <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
         <span id="active-role-badge" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-emeraldDeep-900 text-white">
           <span id="role-badge-text">Front Office</span>
         </span>
-
-        <!-- Optional Quick Layout Edit Toggle (Accessible directly when needed) -->
-        <button type="button" id="btn-quick-edit-layout" onclick="toggleQuickLayoutEdit()" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 transition">
-          Edit Layout: OFF
-        </button>
-
-        <button type="button" id="btn-admin-pin-modal" onclick="openPinSettingsModal()" class="hidden px-2.5 py-1.5 rounded-xl text-xs font-bold bg-cream-100 hover:bg-cream-200 text-slate-800 transition">
-          PIN
-        </button>
-
-        <button type="button" onclick="logoutAndLockApp()" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition">
-          Ganti Shift
-        </button>
+        <button type="button" id="btn-quick-edit-layout" onclick="toggleQuickLayoutEdit()" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 transition">Edit Layout: OFF</button>
+        <button type="button" id="btn-admin-pin-modal" onclick="openPinSettingsModal()" class="hidden px-2.5 py-1.5 rounded-xl text-xs font-bold bg-cream-100 hover:bg-cream-200 text-slate-800 transition">PIN</button>
+        <button type="button" onclick="logoutAndLockApp()" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition">Ganti Shift</button>
       </div>
     </div>
 
-    <!-- Filter Date, Time, Layout & Nav -->
     <div class="bg-cream-50 border-t border-cream-200/80 px-3 sm:px-6 py-2">
       <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2 flex-wrap w-full sm:w-auto">
           <input type="date" id="live-check-date" onchange="handleLiveFilterChange()" class="px-2.5 py-1.5 rounded-xl border border-cream-200 bg-white text-xs font-semibold text-slate-800" />
           <input type="time" id="live-check-time" value="19:00" onchange="handleLiveFilterChange()" class="px-2.5 py-1.5 rounded-xl border border-cream-200 bg-white text-xs font-semibold text-slate-800" />
-
           <div class="flex items-center gap-1 bg-white border border-cream-200 rounded-xl px-2.5 py-1">
             <span class="text-[11px] text-slate-400 font-medium">Layout:</span>
             <select id="layout-profile-select" onchange="handleLayoutProfileChange(this.value)" class="text-xs font-bold text-emeraldDeep-900 bg-transparent focus:outline-none">
@@ -218,31 +155,20 @@
               <option value="private_event">Private Event</option>
             </select>
           </div>
-
-          <button type="button" id="btn-clone-layout" onclick="cloneCurrentLayoutToEvent()" class="hidden px-2.5 py-1.5 rounded-xl bg-emeraldDeep-900 text-white text-xs font-bold">
-            Salin ke Event
-          </button>
+          <button type="button" id="btn-clone-layout" onclick="cloneCurrentLayoutToEvent()" class="hidden px-2.5 py-1.5 rounded-xl bg-emeraldDeep-900 text-white text-xs font-bold">Salin ke Event</button>
         </div>
 
         <nav class="hidden md:flex items-center gap-1 bg-cream-200/70 p-1 rounded-xl">
-          <button type="button" id="nav-btn-denah" onclick="navigateSection('denah')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-emeraldDeep-900 shadow-xs transition">
-            Denah &amp; Status
-          </button>
-          <button type="button" id="nav-btn-booking" onclick="navigateSection('booking')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
-            Form Reservasi
-          </button>
-          <button type="button" id="nav-btn-list" onclick="navigateSection('list')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
-            Daftar &amp; Report WA
-          </button>
+          <button type="button" id="nav-btn-denah" onclick="navigateSection('denah')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-emeraldDeep-900 shadow-xs">Denah &amp; Status</button>
+          <button type="button" id="nav-btn-booking" onclick="navigateSection('booking')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900">Form Reservasi</button>
+          <button type="button" id="nav-btn-list" onclick="navigateSection('list')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900">Daftar &amp; Report WA</button>
         </nav>
       </div>
     </div>
   </header>
 
-  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <!-- MAIN WORKSPACE -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 pt-3 sm:pt-5">
-
-    <!-- Summary Strip -->
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4">
       <div class="bg-white p-3 rounded-2xl border border-cream-200 shadow-xs">
         <p class="text-[11px] text-slate-500 font-medium">Total Unit / Meja</p>
@@ -262,10 +188,9 @@
       </div>
     </div>
 
-    <!-- ==================== SECTION 1: DENAH & OPTIONAL LAYOUT EDITOR ==================== -->
+    <!-- SECTION 1: DENAH -->
     <section id="section-denah" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
       <div class="lg:col-span-8 bg-white rounded-2xl border border-cream-200 shadow-xs overflow-hidden flex flex-col">
-        <!-- Area Focus Tabs, Share SS Denah & Zoom -->
         <div class="px-3 py-2.5 border-b border-cream-200 flex flex-wrap items-center justify-between gap-2 bg-cream-50/70">
           <div class="flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5">
             <button type="button" id="area-tab-ALL" onclick="setAreaViewBox('ALL')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emeraldDeep-900 text-white whitespace-nowrap">Denah Full</button>
@@ -274,12 +199,8 @@
             <button type="button" id="area-tab-Outdoor" onclick="setAreaViewBox('Outdoor')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-cream-200 text-slate-700 whitespace-nowrap">Outdoor</button>
             <button type="button" id="area-tab-Rooftop" onclick="setAreaViewBox('Rooftop')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-cream-200 text-slate-700 whitespace-nowrap">Rooftop</button>
           </div>
-
           <div class="flex items-center gap-1.5 flex-wrap">
-            <!-- Quick Share Full Map Screenshot to WA -->
-            <button type="button" onclick="shareFullMapScreenshotToWA()" class="px-2.5 h-7 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold shadow-xs transition">
-              SS Denah → WA
-            </button>
+            <button type="button" onclick="shareFullMapScreenshotToWA()" class="px-2.5 h-7 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold shadow-xs">SS Denah → WA</button>
             <button type="button" onclick="adjustZoom(-0.15)" class="w-7 h-7 rounded-lg bg-white border border-cream-200 text-slate-700 font-bold text-sm hover:bg-cream-100">-</button>
             <span id="zoom-label" class="text-[11px] font-bold text-slate-600 w-10 text-center">100%</span>
             <button type="button" onclick="adjustZoom(0.15)" class="w-7 h-7 rounded-lg bg-white border border-cream-200 text-slate-700 font-bold text-sm hover:bg-cream-100">+</button>
@@ -287,126 +208,44 @@
           </div>
         </div>
 
-        <!-- Legend -->
         <div class="px-3 py-1.5 bg-white border-b border-cream-100 flex flex-wrap items-center justify-between gap-2 text-[11px]">
           <div class="flex items-center gap-3 flex-wrap">
-            <span class="inline-flex items-center gap-1.5 font-medium text-slate-700">
-              <span class="w-3 h-3 rounded-xs bg-emerald-500 inline-block"></span> Tersedia
-            </span>
-            <span class="inline-flex items-center gap-1.5 font-medium text-slate-700">
-              <span class="w-3 h-3 rounded-xs bg-amber-400 inline-block"></span> Reserved
-            </span>
-            <span class="inline-flex items-center gap-1.5 font-medium text-slate-700">
-              <span class="w-3 h-3 rounded-xs bg-rose-500 inline-block"></span> Terisi
-            </span>
-            <span class="inline-flex items-center gap-1.5 font-medium text-slate-500">
-              <span class="w-3 h-3 rounded-xs bg-slate-400 inline-block"></span> Nonaktif
-            </span>
+            <span class="inline-flex items-center gap-1.5 font-medium text-slate-700"><span class="w-3 h-3 rounded-xs bg-emerald-500 inline-block"></span> Tersedia</span>
+            <span class="inline-flex items-center gap-1.5 font-medium text-slate-700"><span class="w-3 h-3 rounded-xs bg-amber-400 inline-block"></span> Reserved</span>
+            <span class="inline-flex items-center gap-1.5 font-medium text-slate-700"><span class="w-3 h-3 rounded-xs bg-rose-500 inline-block"></span> Terisi</span>
+            <span class="inline-flex items-center gap-1.5 font-medium text-slate-500"><span class="w-3 h-3 rounded-xs bg-slate-400 inline-block"></span> Nonaktif</span>
           </div>
-          <span id="editor-mode-banner" class="hidden text-[11px] font-bold text-amber-900 bg-amber-100 px-2.5 py-0.5 rounded-full border border-amber-300">
-            EDIT LAYOUT AKTIF — Geser meja di denah, otomatis tersimpan
-          </span>
+          <span id="editor-mode-banner" class="hidden text-[11px] font-bold text-amber-900 bg-amber-100 px-2.5 py-0.5 rounded-full border border-amber-300">EDIT LAYOUT AKTIF — Geser elemen/meja (yang tidak di-lock), otomatis tersimpan</span>
         </div>
 
-        <!-- SVG Floor Plan -->
         <div class="relative w-full overflow-auto bg-[#f4f1ea] flex items-center justify-center p-2 sm:p-3 min-h-[380px] sm:min-h-[520px]">
           <div id="svg-zoom-inner" class="w-full transition-transform duration-150 origin-top-left">
             <svg id="floor-plan-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 760" class="w-full h-auto select-none rounded-xl bg-white shadow-inner border border-cream-200">
-              <g id="fixed-architecture">
-                <defs>
-                  <pattern id="smallGrid" width="20" height="20" patternUnits="userSpaceOnUse">
-                    <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#f3f4f6" stroke-width="0.8"/>
-                  </pattern>
-                </defs>
-                <rect width="1120" height="760" fill="url(#smallGrid)" />
-
-                <!-- Stairs to Rooftop -->
-                <g transform="translate(135, 18)">
-                  <rect x="0" y="0" width="95" height="62" rx="6" fill="#f5f5f4" stroke="#57534e" stroke-width="2"/>
-                  <line x1="25" y1="0" x2="25" y2="62" stroke="#78716c" stroke-width="1.5"/>
-                  <line x1="45" y1="0" x2="45" y2="62" stroke="#78716c" stroke-width="1.5"/>
-                  <line x1="65" y1="0" x2="65" y2="62" stroke="#78716c" stroke-width="1.5"/>
-                  <line x1="82" y1="0" x2="82" y2="62" stroke="#78716c" stroke-width="1.5"/>
-                  <path d="M 105 32 L 155 32 M 146 25 L 156 32 L 146 39" fill="none" stroke="#1b4332" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  <text x="165" y="36" font-family="sans-serif" font-size="13" font-weight="700" fill="#1b4332" letter-spacing="0.5">KE ROOFTOP</text>
-                </g>
-
-                <!-- Outdoor Curved Terrace -->
-                <path d="M 445 92 L 485 92 C 585 92, 650 220, 650 390 C 650 560, 585 695, 445 695 L 445 92 Z"
-                      fill="#ede9df" stroke="#57534e" stroke-width="3"/>
-                <text x="615" y="395" font-family="sans-serif" font-size="15" font-weight="700" fill="#57534e" transform="rotate(90, 615, 395)" text-anchor="middle" letter-spacing="3">OUTDOOR TERRACE</text>
-
-                <!-- Main Building Shell -->
-                <rect x="45" y="92" width="400" height="603" fill="#ffffff" stroke="#1c1917" stroke-width="3.5"/>
-
-                <!-- VIP -->
-                <rect x="45" y="92" width="400" height="178" fill="#fdfbf7" stroke="#1c1917" stroke-width="3"/>
-                <text x="245" y="185" font-family="sans-serif" font-size="16" font-weight="700" fill="#78716c" text-anchor="middle" letter-spacing="3">AREA VIP</text>
-                <path d="M 402 270 A 28 28 0 0 1 430 242 L 430 270 Z" fill="#e7e5e4" stroke="#1c1917" stroke-width="1.5"/>
-
-                <!-- Dapur -->
-                <rect x="45" y="270" width="160" height="125" fill="#f5f5f4" stroke="#1c1917" stroke-width="2.5"/>
-                <text x="125" y="336" font-family="sans-serif" font-size="13" font-weight="700" fill="#57534e" text-anchor="middle" letter-spacing="1">DAPUR</text>
-                <path d="M 168 395 A 25 25 0 0 1 193 370 L 193 395 Z" fill="#e7e5e4" stroke="#1c1917" stroke-width="1.5"/>
-
-                <!-- Buffet -->
-                <rect x="218" y="282" width="34" height="105" rx="4" fill="#e7e5e4" stroke="#44403c" stroke-width="2"/>
-                <text x="235" y="335" font-family="sans-serif" font-size="11" font-weight="700" fill="#292524" transform="rotate(-90, 235, 335)" text-anchor="middle" letter-spacing="1.5">BUFFET</text>
-
-                <!-- Tangga -->
-                <g transform="translate(215, 455)">
-                  <rect x="0" y="0" width="96" height="105" rx="4" fill="#f5f5f4" stroke="#1c1917" stroke-width="2.2"/>
-                  <line x1="0" y1="20" x2="96" y2="20" stroke="#78716c" stroke-width="1.2"/>
-                  <line x1="0" y1="36" x2="96" y2="36" stroke="#78716c" stroke-width="1.2"/>
-                  <line x1="0" y1="52" x2="96" y2="52" stroke="#78716c" stroke-width="1.2"/>
-                  <line x1="0" y1="68" x2="96" y2="68" stroke="#78716c" stroke-width="1.2"/>
-                  <line x1="0" y1="84" x2="96" y2="84" stroke="#78716c" stroke-width="1.2"/>
-                  <text x="48" y="57" font-family="sans-serif" font-size="12" font-weight="700" fill="#1c1917" text-anchor="middle" letter-spacing="1">TANGGA</text>
-                </g>
-
-                <!-- WC & Gudang -->
-                <rect x="45" y="510" width="60" height="72" fill="#f5f5f4" stroke="#1c1917" stroke-width="2.2"/>
-                <text x="75" y="550" font-family="sans-serif" font-size="12" font-weight="700" fill="#44403c" text-anchor="middle">WC</text>
-                <rect x="105" y="510" width="60" height="72" fill="#f5f5f4" stroke="#1c1917" stroke-width="2.2"/>
-                <text x="135" y="550" font-family="sans-serif" font-size="12" font-weight="700" fill="#44403c" text-anchor="middle">WC</text>
-                <rect x="45" y="582" width="120" height="113" fill="#e7e5e4" stroke="#1c1917" stroke-width="2.5"/>
-                <text x="105" y="643" font-family="sans-serif" font-size="13" font-weight="700" fill="#44403c" text-anchor="middle" letter-spacing="1">GUDANG</text>
-
-                <!-- Entrance & Indoor Label -->
-                <path d="M 172 695 L 172 642 A 53 53 0 0 1 225 695 Z" fill="#d6d3d1" fill-opacity="0.5" stroke="#1c1917" stroke-width="2"/>
-                <text x="295" y="640" font-family="sans-serif" font-size="15" font-weight="700" fill="#78716c" text-anchor="middle" letter-spacing="3">AREA INDOOR</text>
-                <path d="M 445 430 L 463 442 L 445 454 M 445 454 L 463 466 L 445 478" fill="none" stroke="#1c1917" stroke-width="2"/>
-
-                <!-- Rooftop Deck -->
-                <g transform="translate(695, 55)">
-                  <path d="M -335 -5 L 20 -5 L 20 35" fill="none" stroke="#2d6a4f" stroke-width="2" stroke-dasharray="5,5"/>
-                  <rect x="0" y="35" width="390" height="605" rx="18" fill="#efeae1" stroke="#5c4033" stroke-width="4"/>
-                  <line x1="12" y1="35" x2="378" y2="35" stroke="#8b5a2b" stroke-width="7" stroke-linecap="round"/>
-                  <line x1="390" y1="48" x2="390" y2="625" stroke="#8b5a2b" stroke-width="7" stroke-linecap="round"/>
-                  <text x="195" y="22" font-family="sans-serif" font-size="13" font-weight="700" fill="#1b4332" text-anchor="middle" letter-spacing="1.5">ROOFTOP DECK (LANTAI ATAS)</text>
-                  <text x="373" y="340" font-family="sans-serif" font-size="12" font-weight="700" fill="#7c2d12" transform="rotate(90, 373, 340)" text-anchor="middle" letter-spacing="2.5">RAILING VIEW SUNGAI</text>
-                  <rect x="15" y="545" width="75" height="80" rx="6" fill="#d6d3d1" stroke="#57534e" stroke-width="2"/>
-                  <text x="52" y="589" font-family="sans-serif" font-size="10" font-weight="700" fill="#292524" text-anchor="middle">TANGGA NAIK</text>
-                </g>
-              </g>
+              <defs>
+                <pattern id="smallGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#f3f4f6" stroke-width="0.8"/>
+                </pattern>
+              </defs>
+              <rect width="1120" height="760" fill="url(#smallGrid)" />
+              <g id="scene-layer"></g>
               <g id="tables-layer"></g>
             </svg>
           </div>
         </div>
       </div>
 
-      <!-- Right Side Panel -->
       <div class="lg:col-span-4 flex flex-col gap-4">
-        <!-- OPTIONAL LAYOUT EDITOR PANEL -->
+        <!-- LAYOUT & SCENE EDITOR PANEL -->
         <div id="editor-tool-panel" class="hidden bg-white rounded-2xl border-2 border-amber-400 shadow-xs p-4 space-y-3">
-          <div class="flex items-center justify-between border-b border-cream-200 pb-2">
+          <div class="flex items-center justify-between border-b border-cream-200 pb-2 gap-1">
             <div>
-              <h2 class="font-bold text-sm text-slate-900">Edit Layout Denah</h2>
-              <p class="text-[11px] text-slate-500">Geser meja di denah, tambah unit, atau ubah ukuran</p>
+              <h2 class="font-bold text-sm text-slate-900">Edit Layout &amp; Flow</h2>
+              <p class="text-[11px] text-slate-500">Meja, ruangan, tangga, &amp; teks flow acara</p>
             </div>
-            <div class="flex items-center gap-1">
+            <div class="flex items-center gap-1 flex-wrap justify-end">
               <button type="button" onclick="undoLayout()" class="px-2 py-1 rounded-lg bg-cream-100 hover:bg-cream-200 text-xs font-semibold text-slate-700">Undo</button>
               <button type="button" onclick="redoLayout()" class="px-2 py-1 rounded-lg bg-cream-100 hover:bg-cream-200 text-xs font-semibold text-slate-700">Redo</button>
+              <button type="button" onclick="resetCurrentProfileLayout()" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold">Reset</button>
               <button type="button" onclick="toggleQuickLayoutEdit(false)" class="px-2 py-1 rounded-lg bg-emeraldDeep-900 text-white text-xs font-bold">Selesai</button>
             </div>
           </div>
@@ -414,26 +253,24 @@
           <div class="grid grid-cols-2 gap-2">
             <button type="button" onclick="addNewTable('rect')" class="py-2 px-2.5 rounded-xl bg-emeraldDeep-900/10 hover:bg-emeraldDeep-900/15 text-emeraldDeep-900 text-xs font-bold">+ Meja Persegi</button>
             <button type="button" onclick="addNewTable('circle')" class="py-2 px-2.5 rounded-xl bg-emeraldDeep-900/10 hover:bg-emeraldDeep-900/15 text-emeraldDeep-900 text-xs font-bold">+ Meja Bundar</button>
-            <button type="button" onclick="addNewTable('stool')" class="col-span-2 py-2 px-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold">+ Kursi Bar / Railing Rooftop</button>
+            <button type="button" onclick="addNewSceneElement('room')" class="py-2 px-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 text-xs font-bold">+ Ruangan</button>
+            <button type="button" onclick="addNewSceneElement('stairs')" class="py-2 px-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-900 border border-stone-300 text-xs font-bold">+ Tangga</button>
+            <button type="button" onclick="addNewSceneElement('text')" class="col-span-2 py-2 px-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold">+ Teks Flow Acara / Label</button>
           </div>
 
-          <div id="selected-table-editor-form" class="border-t border-cream-200 pt-3">
-            <p class="text-xs text-slate-500">Klik salah satu meja di denah untuk mengedit label, kapasitas, ukuran, atau menghapusnya.</p>
+          <div id="selected-editor-form" class="border-t border-cream-200 pt-3">
+            <p class="text-xs text-slate-500">Klik meja, ruangan, tangga, atau teks di denah untuk mengedit ukuran, warna, putar, bentuk, atau lock posisi.</p>
           </div>
         </div>
 
-        <!-- SELECTED TABLE INSPECTOR -->
         <div class="bg-white rounded-2xl border border-cream-200 shadow-xs p-4">
           <div class="flex items-center justify-between border-b border-cream-100 pb-2.5 mb-3">
             <h2 class="font-bold text-sm text-slate-900">Detail &amp; Jadwal Meja</h2>
             <span id="inspector-area-badge" class="px-2 py-0.5 rounded text-[11px] font-semibold bg-cream-100 text-slate-600">Pilih Meja</span>
           </div>
-          <div id="inspector-content" class="text-xs text-slate-500 py-4 text-center">
-            Ketuk/klik meja mana saja pada denah untuk melihat status, pembayaran, dan share ke WhatsApp.
-          </div>
+          <div id="inspector-content" class="text-xs text-slate-500 py-4 text-center">Ketuk/klik meja pada denah untuk melihat status, pembayaran, dan share ke WhatsApp.</div>
         </div>
 
-        <!-- MINI UPCOMING BOOKINGS -->
         <div class="bg-white rounded-2xl border border-cream-200 shadow-xs p-4">
           <div class="flex items-center justify-between mb-2.5">
             <h3 class="font-bold text-sm text-slate-900">Jadwal Hari Ini</h3>
@@ -444,7 +281,7 @@
       </div>
     </section>
 
-    <!-- ==================== SECTION 2: FORM RESERVASI ==================== -->
+    <!-- SECTION 2: FORM RESERVASI -->
     <section id="section-booking" class="hidden max-w-2xl mx-auto">
       <div class="bg-white rounded-2xl border border-cream-200 shadow-xs p-4 sm:p-6">
         <div class="flex items-center justify-between border-b border-cream-200 pb-3 mb-4">
@@ -457,7 +294,6 @@
 
         <form id="reservation-form" onsubmit="handleBookingSubmit(event)" class="space-y-4">
           <input type="hidden" id="edit-booking-id" value="" />
-
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">Nama Tamu *</label>
@@ -515,7 +351,6 @@
             </div>
           </div>
 
-          <!-- METODE & STATUS PEMBAYARAN -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3 rounded-2xl bg-cream-50 border border-cream-200">
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">Metode Pembayaran</label>
@@ -547,9 +382,7 @@
               <span id="selected-capacity-info" class="text-[11px] font-bold text-emeraldDeep-900">Kapasitas: 0 kursi</span>
             </div>
             <div id="form-table-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-52 overflow-y-auto p-2.5 rounded-xl border border-cream-200 bg-cream-50"></div>
-            <p id="capacity-warning-text" class="hidden text-xs text-amber-700 font-medium mt-1.5">
-              Total kapasitas meja terpilih masih kurang dari jumlah tamu. Pilih meja tambahan untuk menggabungkan.
-            </p>
+            <p id="capacity-warning-text" class="hidden text-xs text-amber-700 font-medium mt-1.5">Total kapasitas meja terpilih masih kurang dari jumlah tamu.</p>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -577,7 +410,7 @@
       </div>
     </section>
 
-    <!-- ==================== SECTION 3: DAFTAR BOOKING & REPORT WHATSAPP ==================== -->
+    <!-- SECTION 3: DAFTAR & REPORT WA -->
     <section id="section-list" class="hidden">
       <div class="bg-white rounded-2xl border border-cream-200 shadow-xs p-4 sm:p-5">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
@@ -586,16 +419,9 @@
             <p class="text-xs text-slate-500">Bagikan laporan satuan atau keseluruhan ke WhatsApp (teks &amp; screenshot denah)</p>
           </div>
           <div class="flex items-center gap-2 flex-wrap">
-            <!-- BULK REPORT TO WHATSAPP -->
-            <button type="button" onclick="shareBulkReportTextToWA()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs">
-              Report Teks Semua → WA
-            </button>
-            <button type="button" onclick="shareFullMapScreenshotToWA()" class="px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-xs">
-              SS Denah Semua → WA
-            </button>
-            <button type="button" onclick="openNewBookingForm()" class="px-3.5 py-2 rounded-xl bg-emeraldDeep-900 hover:bg-emeraldDeep-800 text-white text-xs font-bold">
-              + Reservasi Baru
-            </button>
+            <button type="button" onclick="shareBulkReportTextToWA()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs">Report Teks Semua → WA</button>
+            <button type="button" onclick="shareFullMapScreenshotToWA()" class="px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-xs">SS Denah Semua → WA</button>
+            <button type="button" onclick="openNewBookingForm()" class="px-3.5 py-2 rounded-xl bg-emeraldDeep-900 hover:bg-emeraldDeep-800 text-white text-xs font-bold">+ Reservasi Baru</button>
           </div>
         </div>
 
@@ -628,23 +454,15 @@
     </section>
   </main>
 
-  <!-- ==================== MOBILE BOTTOM NAVIGATION ==================== -->
+  <!-- MOBILE NAV -->
   <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-cream-200 px-2 py-1.5 flex items-center justify-around shadow-lg">
-    <button type="button" id="mob-nav-denah" onclick="navigateSection('denah')" class="flex flex-col items-center gap-0.5 py-1 px-3 rounded-xl text-emeraldDeep-900 font-bold text-[11px]">
-      <span>Denah</span>
-    </button>
-    <button type="button" id="mob-nav-booking" onclick="openNewBookingForm()" class="flex flex-col items-center gap-0.5 py-1 px-3 rounded-xl text-slate-500 font-semibold text-[11px]">
-      <span>+ Booking</span>
-    </button>
-    <button type="button" id="mob-nav-list" onclick="navigateSection('list')" class="flex flex-col items-center gap-0.5 py-1 px-3 rounded-xl text-slate-500 font-semibold text-[11px]">
-      <span>Daftar &amp; WA</span>
-    </button>
-    <button type="button" onclick="toggleQuickLayoutEdit()" class="flex flex-col items-center gap-0.5 py-1 px-3 rounded-xl text-amber-800 font-semibold text-[11px]">
-      <span>Edit Layout</span>
-    </button>
+    <button type="button" id="mob-nav-denah" onclick="navigateSection('denah')" class="flex flex-col items-center gap-0.5 py-1 px-3 rounded-xl text-emeraldDeep-900 font-bold text-[11px]"><span>Denah</span></button>
+    <button type="button" id="mob-nav-booking" onclick="openNewBookingForm()" class="flex flex-col items-center gap-0.5 py-1 px-3 rounded-xl text-slate-500 font-semibold text-[11px]"><span>+ Booking</span></button>
+    <button type="button" id="mob-nav-list" onclick="navigateSection('list')" class="flex flex-col items-center gap-0.5 py-1 px-3 rounded-xl text-slate-500 font-semibold text-[11px]"><span>Daftar &amp; WA</span></button>
+    <button type="button" onclick="toggleQuickLayoutEdit()" class="flex flex-col items-center gap-0.5 py-1 px-3 rounded-xl text-amber-800 font-semibold text-[11px]"><span>Edit Layout</span></button>
   </nav>
 
-  <!-- ==================== ADMIN PIN SETTINGS MODAL ==================== -->
+  <!-- PIN SETTINGS MODAL -->
   <div id="pin-settings-modal" class="fixed inset-0 z-[75] hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-cream-200 overflow-hidden">
       <div class="px-5 py-4 bg-emeraldDeep-900 text-white flex items-center justify-between">
@@ -668,7 +486,6 @@
     </div>
   </div>
 
-  <!-- ==================== FIREBASE & APP LOGIC ==================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
@@ -684,61 +501,69 @@
     };
 
     const FB_ROOT = "deboekit_reservasi";
-    const STORAGE_KEY = "deboekit_riverside_app_v2";
+    const STORAGE_KEY = "deboekit_riverside_app_v3";
     const SESSION_ROLE_KEY = "deboekit_auth_role_session_v1";
     const DEFAULT_PINS = { front_office: "1234", admin: "9999" };
 
-    let fbApp = null;
-    let fbDb = null;
-    let isApplyingRemoteSnapshot = false;
-    let selectedLoginRole = "front_office";
-    let enteredPinBuffer = "";
+    let fbApp = null, fbDb = null, isApplyingRemoteSnapshot = false;
+    let selectedLoginRole = "front_office", enteredPinBuffer = "";
     let formSelectedTableIds = new Set();
-    let dragInfo = null;
-    let isQuickLayoutEditMode = false;
-    let highlightedTableIdsForSS = [];
+    let dragInfo = null, suppressNextClick = false;
+    let isQuickLayoutEditMode = false, highlightedTableIdsForSS = [];
+
+    function createDefaultSceneElements() {
+      const items = [
+        { id: "SCN-SHELL", kind: "room", label: "MAIN BUILDING", x: 45, y: 92, w: 400, h: 603, rot: 0, fill: "#ffffff", stroke: "#1c1917", textColor: "#9ca3af", fontSize: 12, shape: "rect", locked: true },
+        { id: "SCN-VIP", kind: "room", label: "AREA VIP", x: 45, y: 92, w: 400, h: 178, rot: 0, fill: "#fdfbf7", stroke: "#1c1917", textColor: "#78716c", fontSize: 16, shape: "rect", locked: false },
+        { id: "SCN-DAPUR", kind: "room", label: "DAPUR", x: 45, y: 270, w: 160, h: 125, rot: 0, fill: "#f5f5f4", stroke: "#1c1917", textColor: "#57534e", fontSize: 13, shape: "rect", locked: false },
+        { id: "SCN-BUFFET", kind: "room", label: "BUFFET", x: 218, y: 282, w: 34, h: 105, rot: 0, fill: "#e7e5e4", stroke: "#44403c", textColor: "#292524", fontSize: 11, shape: "round", locked: false },
+        { id: "SCN-WC1", kind: "room", label: "WC", x: 45, y: 510, w: 60, h: 72, rot: 0, fill: "#f5f5f4", stroke: "#1c1917", textColor: "#44403c", fontSize: 12, shape: "rect", locked: false },
+        { id: "SCN-WC2", kind: "room", label: "WC", x: 105, y: 510, w: 60, h: 72, rot: 0, fill: "#f5f5f4", stroke: "#1c1917", textColor: "#44403c", fontSize: 12, shape: "rect", locked: false },
+        { id: "SCN-GUDANG", kind: "room", label: "GUDANG", x: 45, y: 582, w: 120, h: 113, rot: 0, fill: "#e7e5e4", stroke: "#1c1917", textColor: "#44403c", fontSize: 13, shape: "rect", locked: false },
+        { id: "SCN-OUTDOOR", kind: "room", label: "OUTDOOR TERRACE", x: 445, y: 92, w: 205, h: 603, rot: 0, fill: "#ede9df", stroke: "#57534e", textColor: "#57534e", fontSize: 14, shape: "round", locked: false },
+        { id: "SCN-ROOFTOP", kind: "room", label: "ROOFTOP DECK", x: 695, y: 90, w: 390, h: 605, rot: 0, fill: "#efeae1", stroke: "#5c4033", textColor: "#1b4332", fontSize: 14, shape: "round", locked: false },
+        { id: "SCN-STAIRS-TOP", kind: "stairs", label: "KE ROOFTOP", x: 135, y: 18, w: 95, h: 62, rot: 0, fill: "#f5f5f4", stroke: "#57534e", textColor: "#1b4332", fontSize: 11, shape: "stairs", locked: false },
+        { id: "SCN-STAIRS-MID", kind: "stairs", label: "TANGGA", x: 215, y: 455, w: 96, h: 105, rot: 0, fill: "#f5f5f4", stroke: "#1c1917", textColor: "#1c1917", fontSize: 12, shape: "stairs", locked: false },
+        { id: "SCN-STAIRS-RT", kind: "stairs", label: "TANGGA NAIK", x: 710, y: 600, w: 75, h: 80, rot: 0, fill: "#d6d3d1", stroke: "#57534e", textColor: "#292524", fontSize: 10, shape: "stairs", locked: false },
+        { id: "SCN-TXT-INDOOR", kind: "text", label: "AREA INDOOR", x: 230, y: 625, w: 140, h: 28, rot: 0, fill: "transparent", stroke: "transparent", textColor: "#78716c", fontSize: 15, shape: "text", locked: false },
+        { id: "SCN-TXT-FLOW", kind: "text", label: "FLOW: 18:30 Open Gate • 19:00 Dinner • 20:30 Live Music", x: 695, y: 48, w: 390, h: 28, rot: 0, fill: "#fef3c7", stroke: "#d97706", textColor: "#78350f", fontSize: 12, shape: "text", locked: false }
+      ];
+      const obj = {};
+      items.forEach(i => { obj[i.id] = i; });
+      return obj;
+    }
 
     function createDefaultLayoutTables() {
       const items = [
-        { id: "VIP-01", label: "VIP-01", area: "VIP", shape: "rect", x: 82, y: 128, w: 46, h: 32, rot: 0, capacity: 4, status: "active" },
-        { id: "VIP-02", label: "VIP-02", area: "VIP", shape: "rect", x: 155, y: 128, w: 46, h: 32, rot: 0, capacity: 4, status: "active" },
-        { id: "VIP-03", label: "VIP-03", area: "VIP", shape: "rect", x: 228, y: 128, w: 46, h: 32, rot: 0, capacity: 4, status: "active" },
-        { id: "VIP-04", label: "VIP-04", area: "VIP", shape: "rect", x: 301, y: 128, w: 46, h: 32, rot: 0, capacity: 4, status: "active" },
-        { id: "VIP-05", label: "VIP-05", area: "VIP", shape: "rect", x: 374, y: 128, w: 46, h: 32, rot: 0, capacity: 4, status: "active" },
-        { id: "VIP-06", label: "VIP-06", area: "VIP", shape: "rect", x: 105, y: 225, w: 82, h: 34, rot: 0, capacity: 8, status: "active" },
-        { id: "VIP-07", label: "VIP-07", area: "VIP", shape: "rect", x: 215, y: 225, w: 82, h: 34, rot: 0, capacity: 8, status: "active" },
-        { id: "VIP-08", label: "VIP-08", area: "VIP", shape: "rect", x: 325, y: 225, w: 82, h: 34, rot: 0, capacity: 8, status: "active" },
-
-        { id: "IN-01", label: "IN-01", area: "Indoor", shape: "rect", x: 305, y: 310, w: 66, h: 30, rot: 0, capacity: 6, status: "active" },
-        { id: "IN-02", label: "IN-02", area: "Indoor", shape: "rect", x: 305, y: 362, w: 66, h: 30, rot: 0, capacity: 6, status: "active" },
-        { id: "IN-03", label: "IN-03", area: "Indoor", shape: "rect", x: 405, y: 315, w: 34, h: 34, rot: 0, capacity: 2, status: "active" },
-        { id: "IN-04", label: "IN-04", area: "Indoor", shape: "rect", x: 405, y: 390, w: 34, h: 34, rot: 0, capacity: 2, status: "active" },
-        { id: "IN-05", label: "IN-05", area: "Indoor", shape: "rect", x: 405, y: 505, w: 34, h: 34, rot: 0, capacity: 2, status: "active" },
-        { id: "IN-06", label: "IN-06", area: "Indoor", shape: "rect", x: 405, y: 562, w: 34, h: 34, rot: 0, capacity: 2, status: "active" },
-        { id: "IN-07", label: "IN-07", area: "Indoor", shape: "rect", x: 405, y: 620, w: 34, h: 34, rot: 0, capacity: 2, status: "active" },
-
-        { id: "OUT-01", label: "OUT-01", area: "Outdoor", shape: "circle", x: 515, y: 205, w: 46, h: 46, rot: 0, capacity: 4, status: "active" },
-        { id: "OUT-02", label: "OUT-02", area: "Outdoor", shape: "circle", x: 530, y: 295, w: 46, h: 46, rot: 0, capacity: 4, status: "active" },
-        { id: "OUT-03", label: "OUT-03", area: "Outdoor", shape: "circle", x: 535, y: 385, w: 46, h: 46, rot: 0, capacity: 4, status: "active" },
-        { id: "OUT-04", label: "OUT-04", area: "Outdoor", shape: "circle", x: 525, y: 515, w: 46, h: 46, rot: 0, capacity: 4, status: "active" },
-        { id: "OUT-05", label: "OUT-05", area: "Outdoor", shape: "circle", x: 505, y: 605, w: 46, h: 46, rot: 0, capacity: 4, status: "active" },
-
-        { id: "RT-01", label: "RT-01", area: "Rooftop", shape: "rect", x: 765, y: 175, w: 54, h: 54, rot: 0, capacity: 4, status: "active" },
-        { id: "RT-02", label: "RT-02", area: "Rooftop", shape: "rect", x: 895, y: 175, w: 54, h: 54, rot: 0, capacity: 4, status: "active" },
-        { id: "RT-03", label: "RT-03", area: "Rooftop", shape: "rect", x: 775, y: 335, w: 54, h: 54, rot: 0, capacity: 4, status: "active" },
-        { id: "RT-04", label: "RT-04", area: "Rooftop", shape: "rect", x: 905, y: 335, w: 54, h: 54, rot: 0, capacity: 4, status: "active" },
-        { id: "RT-05", label: "RT-05", area: "Rooftop", shape: "rect", x: 880, y: 510, w: 56, h: 56, rot: 0, capacity: 4, status: "active" },
-
-        { id: "BAR-01", label: "BAR-01", area: "Rooftop", shape: "stool", x: 1045, y: 135, w: 30, h: 30, rot: 0, capacity: 2, status: "active" },
-        { id: "BAR-02", label: "BAR-02", area: "Rooftop", shape: "stool", x: 1045, y: 185, w: 30, h: 30, rot: 0, capacity: 2, status: "active" },
-        { id: "BAR-03", label: "BAR-03", area: "Rooftop", shape: "stool", x: 1045, y: 235, w: 30, h: 30, rot: 0, capacity: 2, status: "active" },
-        { id: "BAR-04", label: "BAR-04", area: "Rooftop", shape: "stool", x: 1045, y: 285, w: 30, h: 30, rot: 0, capacity: 2, status: "active" },
-        { id: "BAR-05", label: "BAR-05", area: "Rooftop", shape: "stool", x: 1045, y: 335, w: 30, h: 30, rot: 0, capacity: 2, status: "active" },
-        { id: "BAR-06", label: "BAR-06", area: "Rooftop", shape: "stool", x: 1045, y: 385, w: 30, h: 30, rot: 0, capacity: 2, status: "active" },
-        { id: "BAR-07", label: "BAR-07", area: "Rooftop", shape: "stool", x: 1045, y: 435, w: 30, h: 30, rot: 0, capacity: 2, status: "active" },
-        { id: "BAR-08", label: "BAR-08", area: "Rooftop", shape: "stool", x: 1045, y: 485, w: 30, h: 30, rot: 0, capacity: 2, status: "active" },
-        { id: "BAR-09", label: "BAR-09", area: "Rooftop", shape: "stool", x: 1045, y: 535, w: 30, h: 30, rot: 0, capacity: 2, status: "active" },
-        { id: "BAR-10", label: "BAR-10", area: "Rooftop", shape: "stool", x: 1045, y: 585, w: 30, h: 30, rot: 0, capacity: 2, status: "active" }
+        { id: "VIP-01", label: "VIP-01", area: "VIP", shape: "rect", x: 82, y: 128, w: 46, h: 32, rot: 0, capacity: 4, status: "active", locked: false, fill: "", stroke: "" },
+        { id: "VIP-02", label: "VIP-02", area: "VIP", shape: "rect", x: 155, y: 128, w: 46, h: 32, rot: 0, capacity: 4, status: "active", locked: false, fill: "", stroke: "" },
+        { id: "VIP-03", label: "VIP-03", area: "VIP", shape: "rect", x: 228, y: 128, w: 46, h: 32, rot: 0, capacity: 4, status: "active", locked: false, fill: "", stroke: "" },
+        { id: "VIP-04", label: "VIP-04", area: "VIP", shape: "rect", x: 301, y: 128, w: 46, h: 32, rot: 0, capacity: 4, status: "active", locked: false, fill: "", stroke: "" },
+        { id: "VIP-05", label: "VIP-05", area: "VIP", shape: "rect", x: 374, y: 128, w: 46, h: 32, rot: 0, capacity: 4, status: "active", locked: false, fill: "", stroke: "" },
+        { id: "VIP-06", label: "VIP-06", area: "VIP", shape: "rect", x: 105, y: 225, w: 82, h: 34, rot: 0, capacity: 8, status: "active", locked: false, fill: "", stroke: "" },
+        { id: "VIP-07", label: "VIP-07", area: "VIP", shape: "rect", x: 215, y: 225, w: 82, h: 34, rot: 0, capacity: 8, status: "active", locked: false, fill: "", stroke: "" },
+        { id: "VIP-08", label: "VIP-08", area: "VIP", shape: "rect", x: 325, y: 225, w: 82, h: 34, rot: 0, capacity: 8, status: "active", locked: false, fill: "", stroke: "" },
+        { id: "IN-01", label: "IN-01", area: "Indoor", shape: "rect", x: 305, y: 310, w: 66, h: 30, rot: 0, capacity: 6, status: "active", locked: false, fill: "", stroke: "" },
+        { id: "IN-02", label: "IN-02", area: "Indoor", shape: "rect", x: 305, y: 362, w: 66, h: 30, rot: 0, capacity: 6, status: "active", locked: false, fill: "", stroke: "" },
+        { id: "IN-03", label: "IN-03", area: "Indoor", shape: "rect", x: 405, y: 315, w: 34, h: 34, rot: 0, capacity: 2, status: "active", locked: false, fill: "", stroke: "" },
+        { id: "IN-04", label: "IN-04", area: "Indoor", shape: "rect", x: 405, y: 390, w: 34, h: 34, rot: 0, capacity: 2, status: "active", locked: false, fill: "", stroke: "" },
+        { id: "IN-05", label: "IN-05", area: "Indoor", shape: "rect", x: 405, y: 505, w: 34, h: 34, rot: 0, capacity: 2, status: "active", locked: false, fill: "", stroke: "" },
+        { id: "IN-06", label: "IN-06", area: "Indoor", shape: "rect", x: 405, y: 562, w: 34, h: 34, rot: 0, capacity: 2, status: "active", locked: false, fill: "", stroke: "" },
+        { id: "IN-07", label: "IN-07", area: "Indoor", shape: "rect", x: 405, y: 620, w: 34, h: 34, rot: 0, capacity: 2, status: "active", locked: false, fill: "", stroke: "" },
+        { id: "OUT-01", label: "OUT-01", area: "Outdoor", shape: "circle", x: 515, y: 205, w: 46, h: 46, rot: 0, capacity: 4, status: "active", locked: false, fill: "", stroke: "" },
+        { id: "OUT-02", label: "OUT-02", area: "Outdoor", shape: "circle", x: 530, y: 295, w: 46, h: 46, rot: 0, capacity: 4, status: "active", locked: false, fill: "", stroke: "" },
+        { id: "OUT-03", label: "OUT-03", area: "Outdoor", shape: "circle", x: 535, y: 385, w: 46, h: 46, rot: 0, capacity: 4, status: "active", locked: false, fill: "", stroke: "" },
+        { id: "OUT-04", label: "OUT-04", area: "Outdoor", shape: "circle", x: 525, y: 515, w: 46, h: 46, rot: 0, capacity: 4, status: "active", locked: false, fill: "", stroke: "" },
+        { id: "OUT-05", label: "OUT-05", area: "Outdoor", shape: "circle", x: 505, y: 605, w: 46, h: 46, rot: 0, capacity: 4, status: "active", locked: false, fill: "", stroke: "" },
+        { id: "RT-01", label: "RT-01", area: "Rooftop", shape: "rect", x: 765, y: 175, w: 54, h: 54, rot: 0, capacity: 4, status: "active", locked: false, fill: "", stroke: "" },
+        { id: "RT-02", label: "RT-02", area: "Rooftop", shape: "rect", x: 895, y: 175, w: 54, h: 54, rot: 0, capacity: 4, status: "active", locked: false, fill: "", stroke: "" },
+        { id: "RT-03", label: "RT-03", area: "Rooftop", shape: "rect", x: 775, y: 335, w: 54, h: 54, rot: 0, capacity: 4, status: "active", locked: false, fill: "", stroke: "" },
+        { id: "RT-04", label: "RT-04", area: "Rooftop", shape: "rect", x: 905, y: 335, w: 54, h: 54, rot: 0, capacity: 4, status: "active", locked: false, fill: "", stroke: "" },
+        { id: "RT-05", label: "RT-05", area: "Rooftop", shape: "rect", x: 880, y: 510, w: 56, h: 56, rot: 0, capacity: 4, status: "active", locked: false, fill: "", stroke: "" },
+        ...Array.from({ length: 10 }, (_, i) => {
+          const n = String(i + 1).padStart(2, "0");
+          return { id: `BAR-${n}`, label: `BAR-${n}`, area: "Rooftop", shape: "stool", x: 1045, y: 135 + i * 50, w: 30, h: 30, rot: 0, capacity: 2, status: "active", locked: false, fill: "", stroke: "" };
+        })
       ];
       const obj = {};
       items.forEach(t => { obj[t.id] = t; });
@@ -747,83 +572,80 @@
 
     function createInitialState() {
       const today = new Date().toISOString().split("T")[0];
+      const profiles = ["harian", "christmas_dinner", "new_years_eve", "private_event"];
+      const layouts = {}, scenes = {};
+      profiles.forEach(p => { layouts[p] = createDefaultLayoutTables(); scenes[p] = createDefaultSceneElements(); });
       return {
         currentRole: "front_office",
         pins: { ...DEFAULT_PINS },
         activeSection: "denah",
         activeLayoutProfile: "harian",
-        layouts: {
-          harian: createDefaultLayoutTables(),
-          christmas_dinner: createDefaultLayoutTables(),
-          new_years_eve: createDefaultLayoutTables(),
-          private_event: createDefaultLayoutTables()
-        },
+        layouts,
+        scenes,
         reservations: {
           "RES-SAMPLE-1": {
-            id: "RES-SAMPLE-1",
-            guestName: "Bpk. Rizky Pratama",
-            guestPhone: "081234567890",
-            date: today,
-            time: "19:00",
-            duration: 2,
-            pax: 4,
-            event: "Reservasi Harian",
-            tableIds: ["RT-01"],
-            paymentMethod: "QRIS",
-            paymentStatus: "DP / Sebagian",
-            paymentAmount: 250000,
-            status: "Dikonfirmasi",
-            notes: "Area rooftop view sungai"
+            id: "RES-SAMPLE-1", guestName: "Bpk. Rizky Pratama", guestPhone: "081234567890",
+            date: today, time: "19:00", duration: 2, pax: 4, event: "Reservasi Harian",
+            tableIds: ["RT-01"], paymentMethod: "QRIS", paymentStatus: "DP / Sebagian",
+            paymentAmount: 250000, status: "Dikonfirmasi", notes: "Area rooftop view sungai"
           }
         },
         selectedTableId: null,
-        undoStack: [],
-        redoStack: [],
-        zoom: 1
+        selectedSceneId: null,
+        undoStack: [], redoStack: [], zoom: 1
       };
     }
 
     let appState = createInitialState();
 
+    function mergeLayoutsWithDefaults(remoteLayouts) {
+      const base = createInitialState().layouts;
+      if (!remoteLayouts || typeof remoteLayouts !== "object") return base;
+      Object.keys(base).forEach(k => { if (remoteLayouts[k]) base[k] = remoteLayouts[k]; });
+      return base;
+    }
+
+    function mergeScenesWithDefaults(remoteScenes) {
+      const base = createInitialState().scenes;
+      if (!remoteScenes || typeof remoteScenes !== "object") return base;
+      Object.keys(base).forEach(k => { if (remoteScenes[k]) base[k] = remoteScenes[k]; });
+      return base;
+    }
+
     function loadAppState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
-          appState = JSON.parse(raw);
-          if (!appState.pins || !appState.pins.front_office || !appState.pins.admin) {
-            appState.pins = { ...DEFAULT_PINS };
-          }
+          const parsed = JSON.parse(raw);
+          appState = { ...createInitialState(), ...parsed };
+          appState.layouts = mergeLayoutsWithDefaults(parsed.layouts);
+          appState.scenes = mergeScenesWithDefaults(parsed.scenes);
+          if (!appState.pins?.front_office || !appState.pins?.admin) appState.pins = { ...DEFAULT_PINS };
         } else {
           appState = createInitialState();
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+          saveAppState();
         }
       } catch (_) {
         appState = createInitialState();
       }
     }
 
-    function saveAppState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-    }
+    function saveAppState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); }
 
-    // ==================== ACTIVE APP LINK HELPER ====================
     function setupActiveAppLink() {
       const linkEl = document.getElementById("active-app-link");
-      const currentOrigin = window.location.origin;
-      const activeUrl = currentOrigin && currentOrigin.startsWith("http") && !currentOrigin.includes("localhost")
-        ? currentOrigin
-        : "https://deboekitresto.vercel.app";
-      linkEl.href = activeUrl;
-      linkEl.textContent = activeUrl.replace(/^https?:\/\//, "");
+      const origin = window.location.origin;
+      const url = origin && origin.startsWith("http") && !origin.includes("localhost") ? origin : "https://deboekitresto.vercel.app";
+      linkEl.href = url;
+      linkEl.textContent = url.replace(/^https?:\/\//, "");
     }
 
     function copyAppLink() {
-      const url = document.getElementById("active-app-link").href;
-      navigator.clipboard?.writeText(url);
-      showToast(`Link disalin: ${url}`, "success");
+      navigator.clipboard?.writeText(document.getElementById("active-app-link").href);
+      showToast("Link disalin!", "success");
     }
 
-    // ==================== FIREBASE SYNC ====================
+    // FIREBASE
     function initFirebaseRealtimeSync() {
       try {
         fbApp = initializeApp(firebaseConfig);
@@ -836,7 +658,6 @@
           const label = document.getElementById("fb-status-label");
           const lockDot = document.getElementById("lock-fb-dot");
           const lockText = document.getElementById("lock-fb-text");
-
           if (online) {
             badge.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-900";
             dot.className = "w-1.5 h-1.5 rounded-full bg-emerald-600";
@@ -855,10 +676,7 @@
         const pinsRef = ref(fbDb, `${FB_ROOT}/config/pins`);
         onValue(pinsRef, (snap) => {
           const val = snap.val();
-          if (!val || !val.front_office || !val.admin) {
-            set(pinsRef, appState.pins).catch(() => {});
-            return;
-          }
+          if (!val?.front_office || !val?.admin) { set(pinsRef, appState.pins).catch(() => {}); return; }
           appState.pins = { front_office: String(val.front_office), admin: String(val.admin) };
           saveAppState();
         });
@@ -866,14 +684,22 @@
         const layoutsRef = ref(fbDb, `${FB_ROOT}/layouts`);
         onValue(layoutsRef, (snap) => {
           const val = snap.val();
-          if (!val) {
-            set(layoutsRef, appState.layouts).catch(() => {});
-            return;
-          }
+          if (!val) { set(layoutsRef, appState.layouts).catch(() => {}); return; }
           isApplyingRemoteSnapshot = true;
-          appState.layouts = val;
+          appState.layouts = mergeLayoutsWithDefaults(val);
           saveAppState();
-          renderAll();
+          if (!dragInfo) renderAll();
+          isApplyingRemoteSnapshot = false;
+        });
+
+        const scenesRef = ref(fbDb, `${FB_ROOT}/scenes`);
+        onValue(scenesRef, (snap) => {
+          const val = snap.val();
+          if (!val) { set(scenesRef, appState.scenes).catch(() => {}); return; }
+          isApplyingRemoteSnapshot = true;
+          appState.scenes = mergeScenesWithDefaults(val);
+          saveAppState();
+          if (!dragInfo) renderAll();
           isApplyingRemoteSnapshot = false;
         });
 
@@ -883,7 +709,7 @@
           isApplyingRemoteSnapshot = true;
           appState.reservations = val || {};
           saveAppState();
-          renderAll();
+          if (!dragInfo) renderAll();
           isApplyingRemoteSnapshot = false;
         });
       } catch (err) {
@@ -891,187 +717,100 @@
       }
     }
 
-    function syncLayoutsToFirebase() {
-      if (!fbDb || isApplyingRemoteSnapshot) return;
-      set(ref(fbDb, `${FB_ROOT}/layouts`), appState.layouts).catch(() => {});
-    }
+    function syncLayoutsToFirebase() { if (fbDb && !isApplyingRemoteSnapshot) set(ref(fbDb, `${FB_ROOT}/layouts`), appState.layouts).catch(() => {}); }
+    function syncScenesToFirebase() { if (fbDb && !isApplyingRemoteSnapshot) set(ref(fbDb, `${FB_ROOT}/scenes`), appState.scenes).catch(() => {}); }
+    function syncReservationsToFirebase() { if (fbDb && !isApplyingRemoteSnapshot) set(ref(fbDb, `${FB_ROOT}/reservations`), appState.reservations).catch(() => {}); }
+    function syncPinsToFirebase() { if (fbDb) set(ref(fbDb, `${FB_ROOT}/config/pins`), appState.pins).catch(() => {}); }
 
-    function syncReservationsToFirebase() {
-      if (!fbDb || isApplyingRemoteSnapshot) return;
-      set(ref(fbDb, `${FB_ROOT}/reservations`), appState.reservations).catch(() => {});
-    }
-
-    function syncPinsToFirebase() {
-      if (!fbDb) return;
-      set(ref(fbDb, `${FB_ROOT}/config/pins`), appState.pins).catch(() => {});
-    }
-
-    // ==================== PIN GATE ====================
+    // PIN GATE
     function selectLoginRole(role) {
-      selectedLoginRole = role;
-      enteredPinBuffer = "";
+      selectedLoginRole = role; enteredPinBuffer = "";
       document.getElementById("pin-error-msg").textContent = "";
-      const foBtn = document.getElementById("login-role-fo");
-      const adBtn = document.getElementById("login-role-admin");
-      if (role === "front_office") {
-        foBtn.className = "py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all bg-emeraldDeep-900 text-white shadow-sm";
-        adBtn.className = "py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all text-slate-600 hover:text-slate-900";
-      } else {
-        adBtn.className = "py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all bg-terracotta-600 text-white shadow-sm";
-        foBtn.className = "py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all text-slate-600 hover:text-slate-900";
-      }
+      const fo = document.getElementById("login-role-fo"), ad = document.getElementById("login-role-admin");
+      fo.className = role === "front_office" ? "py-2.5 px-3 rounded-xl text-xs font-extrabold bg-emeraldDeep-900 text-white shadow-sm" : "py-2.5 px-3 rounded-xl text-xs font-extrabold text-slate-600";
+      ad.className = role === "admin" ? "py-2.5 px-3 rounded-xl text-xs font-extrabold bg-terracotta-600 text-white shadow-sm" : "py-2.5 px-3 rounded-xl text-xs font-extrabold text-slate-600";
       renderPinDots();
     }
-
     function renderPinDots() {
       const box = document.getElementById("pin-dots-display");
       const len = Math.max(4, enteredPinBuffer.length);
-      let html = "";
-      for (let i = 0; i < len; i++) {
-        const filled = i < enteredPinBuffer.length;
-        html += `<span class="w-3.5 h-3.5 rounded-full border-2 transition-all ${
-          filled ? "border-emeraldDeep-900 bg-emeraldDeep-900 scale-110" : "border-slate-300"
-        }"></span>`;
-      }
-      box.innerHTML = html;
+      box.innerHTML = Array.from({ length: len }, (_, i) => `<span class="w-3.5 h-3.5 rounded-full border-2 ${i < enteredPinBuffer.length ? "border-emeraldDeep-900 bg-emeraldDeep-900 scale-110" : "border-slate-300"}"></span>`).join("");
     }
-
     function pressPinDigit(d) {
       if (enteredPinBuffer.length >= 6) return;
       enteredPinBuffer += String(d);
       document.getElementById("pin-error-msg").textContent = "";
       renderPinDots();
       const target = String((appState.pins || DEFAULT_PINS)[selectedLoginRole]);
-      if (enteredPinBuffer.length === target.length && enteredPinBuffer === target) {
-        submitPinLogin();
-      }
+      if (enteredPinBuffer.length === target.length && enteredPinBuffer === target) submitPinLogin();
     }
-
-    function backspacePinDigit() {
-      enteredPinBuffer = enteredPinBuffer.slice(0, -1);
-      document.getElementById("pin-error-msg").textContent = "";
-      renderPinDots();
-    }
-
-    function clearPinInput() {
-      enteredPinBuffer = "";
-      document.getElementById("pin-error-msg").textContent = "";
-      renderPinDots();
-    }
-
-    function toggleDefaultPinHint() {
-      document.getElementById("default-pin-hint-box").classList.toggle("hidden");
-    }
-
+    function backspacePinDigit() { enteredPinBuffer = enteredPinBuffer.slice(0, -1); renderPinDots(); }
+    function clearPinInput() { enteredPinBuffer = ""; renderPinDots(); }
+    function toggleDefaultPinHint() { document.getElementById("default-pin-hint-box").classList.toggle("hidden"); }
     function submitPinLogin() {
       const expected = String((appState.pins || DEFAULT_PINS)[selectedLoginRole]);
       if (enteredPinBuffer !== expected) {
-        document.getElementById("pin-error-msg").textContent = "PIN salah. Silakan coba lagi.";
+        document.getElementById("pin-error-msg").textContent = "PIN salah.";
         const wrap = document.getElementById("pin-dots-wrapper");
-        wrap.classList.remove("animate-shake");
-        void wrap.offsetWidth;
-        wrap.classList.add("animate-shake");
-        enteredPinBuffer = "";
-        renderPinDots();
-        return;
+        wrap.classList.remove("animate-shake"); void wrap.offsetWidth; wrap.classList.add("animate-shake");
+        enteredPinBuffer = ""; renderPinDots(); return;
       }
       appState.currentRole = selectedLoginRole;
       sessionStorage.setItem(SESSION_ROLE_KEY, selectedLoginRole);
-      enteredPinBuffer = "";
-      renderPinDots();
+      enteredPinBuffer = ""; renderPinDots();
       document.getElementById("pin-lock-screen").classList.add("hidden");
       applyRoleUI();
       showToast(`Masuk sebagai ${selectedLoginRole === "admin" ? "Admin" : "Front Office"}`, "success");
     }
-
-    function logoutAndLockApp() {
-      sessionStorage.removeItem(SESSION_ROLE_KEY);
-      enteredPinBuffer = "";
-      document.getElementById("pin-error-msg").textContent = "";
-      selectLoginRole(appState.currentRole || "front_office");
-      document.getElementById("pin-lock-screen").classList.remove("hidden");
-    }
-
+    function logoutAndLockApp() { sessionStorage.removeItem(SESSION_ROLE_KEY); selectLoginRole(appState.currentRole || "front_office"); document.getElementById("pin-lock-screen").classList.remove("hidden"); }
     function checkSessionAuthentication() {
       const saved = sessionStorage.getItem(SESSION_ROLE_KEY);
-      if (saved === "admin" || saved === "front_office") {
-        appState.currentRole = saved;
-        document.getElementById("pin-lock-screen").classList.add("hidden");
-      } else {
-        selectLoginRole("front_office");
-        document.getElementById("pin-lock-screen").classList.remove("hidden");
-      }
+      if (saved === "admin" || saved === "front_office") { appState.currentRole = saved; document.getElementById("pin-lock-screen").classList.add("hidden"); }
+      else { selectLoginRole("front_office"); document.getElementById("pin-lock-screen").classList.remove("hidden"); }
     }
-
     function applyRoleUI() {
       const isAdmin = appState.currentRole === "admin";
       const badge = document.getElementById("active-role-badge");
-      badge.className = isAdmin
-        ? "inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-terracotta-600 text-white"
-        : "inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-emeraldDeep-900 text-white";
+      badge.className = isAdmin ? "inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-terracotta-600 text-white" : "inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-emeraldDeep-900 text-white";
       badge.innerHTML = `<span id="role-badge-text">${isAdmin ? "Admin" : "Front Office"}</span>`;
-
       document.getElementById("btn-clone-layout").classList.toggle("hidden", !isAdmin);
       document.getElementById("btn-admin-pin-modal").classList.toggle("hidden", !isAdmin);
     }
-
     function openPinSettingsModal() {
       if (appState.currentRole !== "admin") return;
       document.getElementById("setting-pin-fo").value = appState.pins.front_office || "1234";
       document.getElementById("setting-pin-admin").value = appState.pins.admin || "9999";
       document.getElementById("pin-settings-modal").classList.remove("hidden");
     }
-
-    function closePinSettingsModal() {
-      document.getElementById("pin-settings-modal").classList.add("hidden");
-    }
-
+    function closePinSettingsModal() { document.getElementById("pin-settings-modal").classList.add("hidden"); }
     function saveUpdatedPins(e) {
       e.preventDefault();
-      if (appState.currentRole !== "admin") return;
-      const fo = document.getElementById("setting-pin-fo").value.trim();
-      const ad = document.getElementById("setting-pin-admin").value.trim();
-      if (!/^\d{4,6}$/.test(fo) || !/^\d{4,6}$/.test(ad)) {
-        showToast("PIN harus 4–6 digit angka", "error");
-        return;
-      }
+      const fo = document.getElementById("setting-pin-fo").value.trim(), ad = document.getElementById("setting-pin-admin").value.trim();
+      if (!/^\d{4,6}$/.test(fo) || !/^\d{4,6}$/.test(ad)) { showToast("PIN harus 4–6 digit", "error"); return; }
       appState.pins = { front_office: fo, admin: ad };
-      saveAppState();
-      syncPinsToFirebase();
-      closePinSettingsModal();
-      showToast("PIN berhasil diperbarui!", "success");
+      saveAppState(); syncPinsToFirebase(); closePinSettingsModal();
+      showToast("PIN diperbarui!", "success");
     }
 
-    // ==================== OPTIONAL QUICK LAYOUT EDIT ====================
+    // LAYOUT EDIT TOGGLE
     function toggleQuickLayoutEdit(forceState) {
       isQuickLayoutEditMode = typeof forceState === "boolean" ? forceState : !isQuickLayoutEditMode;
       const btn = document.getElementById("btn-quick-edit-layout");
       btn.textContent = isQuickLayoutEditMode ? "Edit Layout: ON" : "Edit Layout: OFF";
       btn.className = isQuickLayoutEditMode
-        ? "px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-amber-500 text-white shadow-xs transition"
-        : "px-2.5 py-1.5 rounded-xl text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 transition";
-
-      if (isQuickLayoutEditMode && appState.activeSection !== "denah") {
-        navigateSection("denah");
-      }
+        ? "px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-amber-500 text-white shadow-xs"
+        : "px-2.5 py-1.5 rounded-xl text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300";
+      if (isQuickLayoutEditMode && appState.activeSection !== "denah") navigateSection("denah");
       renderFloorPlan();
       if (isQuickLayoutEditMode) renderEditorForm();
     }
 
-    // ==================== SCHEDULE & FLOOR PLAN ====================
-    function toMinutes(t) {
-      const [h, m] = String(t || "00:00").split(":").map(Number);
-      return h * 60 + m;
-    }
-
+    // SCHEDULE & RENDERING
+    function toMinutes(t) { const [h, m] = String(t || "00:00").split(":").map(Number); return h * 60 + m; }
     function overlaps(sA, dA, sB, dB) {
-      const a0 = toMinutes(sA);
-      const a1 = a0 + Number(dA || 2) * 60;
-      const b0 = toMinutes(sB);
-      const b1 = b0 + Number(dB || 2) * 60;
+      const a0 = toMinutes(sA), a1 = a0 + Number(dA || 2) * 60, b0 = toMinutes(sB), b1 = b0 + Number(dB || 2) * 60;
       return a0 < b1 && b0 < a1;
     }
-
     function getTableStatus(tableId, dateStr, timeStr) {
       const tbl = (appState.layouts[appState.activeLayoutProfile] || {})[tableId];
       if (!tbl || tbl.status === "inactive") return { code: "inactive", booking: null };
@@ -1085,49 +824,89 @@
       return { code: "available", booking: null };
     }
 
+    function renderSceneLayer() {
+      const layer = document.getElementById("scene-layer");
+      const scenes = Object.values(appState.scenes[appState.activeLayoutProfile] || {});
+      layer.innerHTML = scenes.map(s => {
+        const cx = s.x + s.w / 2, cy = s.y + s.h / 2;
+        const sel = isQuickLayoutEditMode && appState.selectedSceneId === s.id;
+        const fill = s.fill || "#f5f5f4";
+        const stroke = sel ? "#2563eb" : (s.stroke || "#57534e");
+        const sw = sel ? 3.5 : (s.kind === "text" ? 1 : 2.2);
+        let body = "";
+        if (s.kind === "text") {
+          body = `<rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="6" fill="${fill === "transparent" ? "rgba(255,255,255,0.01)" : fill}" stroke="${sel ? "#2563eb" : stroke}" stroke-width="${sw}" stroke-dasharray="${sel ? "4,2" : "0"}" />
+                  <text x="${s.x + 10}" y="${cy}" font-family="sans-serif" font-size="${s.fontSize || 12}" font-weight="700" fill="${s.textColor || "#1f2937"}" dominant-baseline="middle">${escapeXml(s.label)}</text>`;
+        } else if (s.shape === "circle") {
+          const r = Math.min(s.w, s.h) / 2;
+          body = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" />
+                  <text x="${cx}" y="${cy}" font-family="sans-serif" font-size="${s.fontSize || 12}" font-weight="700" fill="${s.textColor || "#1f2937"}" text-anchor="middle" dominant-baseline="middle">${escapeXml(s.label)}</text>`;
+        } else if (s.kind === "stairs" || s.shape === "stairs") {
+          const steps = 5, gap = s.h / steps;
+          const lines = Array.from({ length: steps - 1 }, (_, i) => `<line x1="${s.x}" y1="${s.y + gap * (i + 1)}" x2="${s.x + s.w}" y2="${s.y + gap * (i + 1)}" stroke="#78716c" stroke-width="1.2"/>`).join("");
+          body = `<rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="5" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" />${lines}
+                  <rect x="${cx - 34}" y="${cy - 10}" width="68" height="20" rx="4" fill="rgba(255,255,255,0.88)"/>
+                  <text x="${cx}" y="${cy}" font-family="sans-serif" font-size="${s.fontSize || 11}" font-weight="800" fill="${s.textColor || "#1b4332"}" text-anchor="middle" dominant-baseline="middle">${escapeXml(s.label)}</text>`;
+        } else {
+          const rx = s.shape === "round" ? 16 : 4;
+          body = `<rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="${rx}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" />
+                  <text x="${cx}" y="${s.kind === "room" && s.h > 140 ? s.y + 24 : cy}" font-family="sans-serif" font-size="${s.fontSize || 13}" font-weight="700" fill="${s.textColor || "#44403c"}" text-anchor="middle" dominant-baseline="middle">${escapeXml(s.label)}</text>`;
+        }
+        const lockIcon = isQuickLayoutEditMode && s.locked ? `<text x="${s.x + s.w - 8}" y="${s.y + 13}" font-size="11" text-anchor="end">🔒</text>` : "";
+        const pointerClass = !isQuickLayoutEditMode && s.kind === "room" ? "pointer-events-none" : "scene-node";
+        return `<g class="${pointerClass}" transform="rotate(${s.rot || 0}, ${cx}, ${cy})" onmousedown="startDragItem(event,'scene','${s.id}')" ontouchstart="startDragItem(event,'scene','${s.id}')" onclick="selectItem('scene','${s.id}')">${body}${lockIcon}</g>`;
+      }).join("");
+    }
+
     function renderFloorPlan() {
+      renderSceneLayer();
       const layer = document.getElementById("tables-layer");
       const tables = appState.layouts[appState.activeLayoutProfile] || {};
       const dateVal = document.getElementById("live-check-date").value;
       const timeVal = document.getElementById("live-check-time").value;
 
-      let html = "";
-      Object.values(tables).forEach((t) => {
+      layer.innerHTML = Object.values(tables).map(t => {
         const st = getTableStatus(t.id, dateVal, timeVal);
         let fill = "#10b981", stroke = "#065f46";
         if (st.code === "reserved") { fill = "#f59e0b"; stroke = "#92400e"; }
         else if (st.code === "occupied") { fill = "#ef4444"; stroke = "#991b1b"; }
         else if (st.code === "inactive") { fill = "#9ca3af"; stroke = "#4b5563"; }
+        if (t.fill) fill = t.fill;
+        if (t.stroke) stroke = t.stroke;
 
         const selected = appState.selectedTableId === t.id;
-        const ssHighlighted = highlightedTableIdsForSS.includes(t.id);
-        const cx = t.x + t.w / 2;
-        const cy = t.y + t.h / 2;
+        const ssHi = highlightedTableIdsForSS.includes(t.id);
+        const cx = t.x + t.w / 2, cy = t.y + t.h / 2;
+        const finalStroke = ssHi ? "#2563eb" : selected ? "#1d4ed8" : stroke;
+        const finalWidth = ssHi ? 5 : selected ? 3.5 : 1.8;
 
-        const finalStroke = ssHighlighted ? "#2563eb" : selected ? "#1d4ed8" : stroke;
-        const finalWidth = ssHighlighted ? 5 : selected ? 3.5 : 1.8;
+        const shapeEl = (t.shape === "circle" || t.shape === "stool")
+          ? `<circle cx="${cx}" cy="${cy}" r="${Math.min(t.w, t.h) / 2}" fill="${fill}" stroke="${finalStroke}" stroke-width="${finalWidth}" />`
+          : `<rect x="${t.x}" y="${t.y}" width="${t.w}" height="${t.h}" rx="6" fill="${fill}" stroke="${finalStroke}" stroke-width="${finalWidth}" />`;
 
-        html += `<g class="table-node" transform="rotate(${t.rot || 0}, ${cx}, ${cy})" onmousedown="startDragTable(event, '${t.id}')" ontouchstart="startDragTable(event, '${t.id}')" onclick="selectTable('${t.id}')">`;
-        if (t.shape === "circle" || t.shape === "stool") {
-          const r = Math.min(t.w, t.h) / 2;
-          html += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${finalStroke}" stroke-width="${finalWidth}" />`;
-        } else {
-          html += `<rect x="${t.x}" y="${t.y}" width="${t.w}" height="${t.h}" rx="6" fill="${fill}" stroke="${finalStroke}" stroke-width="${finalWidth}" />`;
-        }
-        html += `<text x="${cx}" y="${cy - 1}" font-family="sans-serif" font-size="${t.shape === "stool" ? "8.5" : "10"}" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">${t.label}</text>`;
-        html += `<text x="${cx}" y="${cy + 9}" font-family="sans-serif" font-size="7.5" font-weight="600" fill="#ffffff" fill-opacity="0.92" text-anchor="middle" dominant-baseline="middle">${t.capacity}p</text>`;
-        html += `</g>`;
-      });
+        const lockBadge = isQuickLayoutEditMode && t.locked ? `<text x="${t.x + t.w - 3}" y="${t.y + 9}" font-size="8" text-anchor="end">🔒</text>` : "";
 
-      layer.innerHTML = html;
+        return `<g class="table-node" transform="rotate(${t.rot || 0}, ${cx}, ${cy})" onmousedown="startDragItem(event,'table','${t.id}')" ontouchstart="startDragItem(event,'table','${t.id}')" onclick="selectItem('table','${t.id}')">
+          ${shapeEl}
+          <text x="${cx}" y="${cy - 1}" font-family="sans-serif" font-size="${t.shape === "stool" ? "8.5" : "10"}" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">${escapeXml(t.label)}</text>
+          <text x="${cx}" y="${cy + 9}" font-family="sans-serif" font-size="7.5" font-weight="600" fill="#ffffff" fill-opacity="0.92" text-anchor="middle" dominant-baseline="middle">${t.capacity}p</text>
+          ${lockBadge}
+        </g>`;
+      }).join("");
+
       document.getElementById("editor-mode-banner").classList.toggle("hidden", !isQuickLayoutEditMode);
       document.getElementById("editor-tool-panel").classList.toggle("hidden", !isQuickLayoutEditMode);
     }
 
-    function selectTable(id) {
-      appState.selectedTableId = id;
+    function selectItem(kind, id) {
+      if (suppressNextClick) { suppressNextClick = false; return; }
+      if (kind === "table") {
+        appState.selectedTableId = id; appState.selectedSceneId = null;
+        renderInspector();
+      } else {
+        appState.selectedSceneId = id; appState.selectedTableId = null;
+      }
       renderFloorPlan();
-      renderInspector();
       if (isQuickLayoutEditMode) renderEditorForm();
     }
 
@@ -1135,14 +914,9 @@
       const tbl = (appState.layouts[appState.activeLayoutProfile] || {})[appState.selectedTableId];
       const badge = document.getElementById("inspector-area-badge");
       const box = document.getElementById("inspector-content");
-      if (!tbl) {
-        badge.textContent = "Pilih Meja";
-        box.innerHTML = `<p class="text-xs text-slate-500 py-4 text-center">Ketuk/klik meja mana saja pada denah untuk melihat detail, pembayaran, &amp; kirim WA.</p>`;
-        return;
-      }
+      if (!tbl) { badge.textContent = "Pilih Meja"; box.innerHTML = `<p class="text-xs text-slate-500 py-4 text-center">Ketuk/klik meja pada denah untuk melihat status, pembayaran, &amp; kirim WA.</p>`; return; }
 
-      const dateVal = document.getElementById("live-check-date").value;
-      const timeVal = document.getElementById("live-check-time").value;
+      const dateVal = document.getElementById("live-check-date").value, timeVal = document.getElementById("live-check-time").value;
       const st = getTableStatus(tbl.id, dateVal, timeVal);
       badge.textContent = `${tbl.area} • ${tbl.capacity} Kursi`;
 
@@ -1150,26 +924,20 @@
         .filter(r => r.date === dateVal && r.status !== "Dibatalkan" && (r.tableIds || []).includes(tbl.id))
         .sort((a, b) => a.time.localeCompare(b.time));
 
-      const statusText = st.code === "occupied"
-        ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800">Terisi</span>`
-        : st.code === "reserved"
-        ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">Reserved</span>`
-        : st.code === "inactive"
-        ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 text-slate-700">Nonaktif</span>`
+      const statusText = st.code === "occupied" ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800">Terisi</span>`
+        : st.code === "reserved" ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">Reserved</span>`
+        : st.code === "inactive" ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 text-slate-700">Nonaktif</span>`
         : `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">Tersedia (${timeVal})</span>`;
 
       box.innerHTML = `
         <div class="text-left space-y-2.5">
-          <div class="flex items-center justify-between">
-            <h3 class="text-base font-bold text-slate-900">${tbl.label}</h3>
-            ${statusText}
-          </div>
+          <div class="flex items-center justify-between"><h3 class="text-base font-bold text-slate-900">${escapeXml(tbl.label)}</h3>${statusText}</div>
           <p class="text-xs text-slate-500">Area: <strong>${tbl.area}</strong> • Kapasitas: <strong>${tbl.capacity} orang</strong></p>
           <div class="space-y-2">
             ${dayList.length ? dayList.map(r => `
               <div class="p-2.5 rounded-xl bg-cream-50 border border-cream-200 space-y-1.5">
                 <div class="flex items-center justify-between">
-                  <p class="font-bold text-xs text-slate-900">${r.time} (${r.duration}j) — ${r.guestName}</p>
+                  <p class="font-bold text-xs text-slate-900">${r.time} (${r.duration}j) — ${escapeXml(r.guestName)}</p>
                   <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-900">${r.paymentMethod || "QRIS"} • ${r.paymentStatus || "Belum Bayar"}</span>
                 </div>
                 <p class="text-[11px] text-slate-500">${r.pax} tamu • HP: <a href="${buildWaLink(r.guestPhone)}" target="_blank" class="text-emerald-700 font-semibold underline">${r.guestPhone}</a></p>
@@ -1181,241 +949,262 @@
               </div>
             `).join("") : `<p class="text-[11px] text-slate-400 italic">Belum ada booking pada ${dateVal}.</p>`}
           </div>
-          <button type="button" onclick="bookThisTable('${tbl.id}')" class="w-full py-2.5 rounded-xl bg-emeraldDeep-900 hover:bg-emeraldDeep-800 text-white text-xs font-bold">
-            + Pesan ${tbl.label}
-          </button>
-        </div>
-      `;
+          <button type="button" onclick="bookThisTable('${tbl.id}')" class="w-full py-2.5 rounded-xl bg-emeraldDeep-900 hover:bg-emeraldDeep-800 text-white text-xs font-bold">+ Pesan ${escapeXml(tbl.label)}</button>
+        </div>`;
     }
 
-    // ==================== DRAG & EDIT LAYOUT ====================
-    function startDragTable(e, id) {
+    // DRAG & EDIT (TABLES + SCENES)
+    function getSvgPoint(e) {
+      const svg = document.getElementById("floor-plan-svg");
+      const pt = svg.createSVGPoint();
+      const src = e.touches?.[0] || e;
+      pt.x = src.clientX; pt.y = src.clientY;
+      return pt.matrixTransform(svg.getScreenCTM().inverse());
+    }
+
+    function startDragItem(e, kind, id) {
       if (!isQuickLayoutEditMode) return;
+      const profile = appState.activeLayoutProfile;
+      const item = kind === "table" ? appState.layouts[profile]?.[id] : appState.scenes[profile]?.[id];
+      if (!item) return;
+      selectItem(kind, id);
+      if (item.locked) { showToast(`${item.label} sedang di-lock`, "info"); return; }
       e.preventDefault();
-      selectTable(id);
-      const svg = document.getElementById("floor-plan-svg");
-      const pt = svg.createSVGPoint();
-      pt.x = e.touches ? e.touches[0].clientX : e.clientX;
-      pt.y = e.touches ? e.touches[0].clientY : e.clientY;
-      const p = pt.matrixTransform(svg.getScreenCTM().inverse());
-      const tbl = appState.layouts[appState.activeLayoutProfile][id];
+      const p = getSvgPoint(e);
       pushUndo();
-      dragInfo = { id, dx: p.x - tbl.x, dy: p.y - tbl.y };
+      dragInfo = { kind, id, dx: p.x - item.x, dy: p.y - item.y, moved: false };
     }
 
-    window.addEventListener("mousemove", (e) => {
+    function onDragMove(e) {
       if (!dragInfo) return;
       e.preventDefault();
-      const svg = document.getElementById("floor-plan-svg");
-      const pt = svg.createSVGPoint();
-      pt.x = e.clientX;
-      pt.y = e.clientY;
-      const p = pt.matrixTransform(svg.getScreenCTM().inverse());
-      const tbl = appState.layouts[appState.activeLayoutProfile][dragInfo.id];
-      if (!tbl) return;
-      tbl.x = Math.max(20, Math.min(1080, Math.round(p.x - dragInfo.dx)));
-      tbl.y = Math.max(20, Math.min(720, Math.round(p.y - dragInfo.dy)));
+      const p = getSvgPoint(e);
+      const profile = appState.activeLayoutProfile;
+      const item = dragInfo.kind === "table" ? appState.layouts[profile]?.[dragInfo.id] : appState.scenes[profile]?.[dragInfo.id];
+      if (!item || item.locked) return;
+      item.x = Math.max(10, Math.min(1090, Math.round(p.x - dragInfo.dx)));
+      item.y = Math.max(10, Math.min(730, Math.round(p.y - dragInfo.dy)));
+      dragInfo.moved = true;
       renderFloorPlan();
-    }, { passive: false });
+    }
 
-    window.addEventListener("touchmove", (e) => {
+    function onDragEnd() {
       if (!dragInfo) return;
-      e.preventDefault();
-      const svg = document.getElementById("floor-plan-svg");
-      const pt = svg.createSVGPoint();
-      pt.x = e.touches[0].clientX;
-      pt.y = e.touches[0].clientY;
-      const p = pt.matrixTransform(svg.getScreenCTM().inverse());
-      const tbl = appState.layouts[appState.activeLayoutProfile][dragInfo.id];
-      if (!tbl) return;
-      tbl.x = Math.max(20, Math.min(1080, Math.round(p.x - dragInfo.dx)));
-      tbl.y = Math.max(20, Math.min(720, Math.round(p.y - dragInfo.dy)));
-      renderFloorPlan();
-    }, { passive: false });
-
-    window.addEventListener("mouseup", () => {
-      if (!dragInfo) return;
+      suppressNextClick = dragInfo.moved;
+      const kind = dragInfo.kind;
       dragInfo = null;
       saveAppState();
-      syncLayoutsToFirebase();
+      if (kind === "table") syncLayoutsToFirebase(); else syncScenesToFirebase();
       renderEditorForm();
-    });
+    }
 
-    window.addEventListener("touchend", () => {
-      if (!dragInfo) return;
-      dragInfo = null;
-      saveAppState();
-      syncLayoutsToFirebase();
-      renderEditorForm();
-    });
+    window.addEventListener("mousemove", onDragMove, { passive: false });
+    window.addEventListener("touchmove", onDragMove, { passive: false });
+    window.addEventListener("mouseup", onDragEnd);
+    window.addEventListener("touchend", onDragEnd);
 
     function pushUndo() {
-      appState.undoStack.push(JSON.stringify(appState.layouts[appState.activeLayoutProfile]));
+      const p = appState.activeLayoutProfile;
+      appState.undoStack.push(JSON.stringify({ tables: appState.layouts[p], scenes: appState.scenes[p] }));
       if (appState.undoStack.length > 25) appState.undoStack.shift();
       appState.redoStack = [];
     }
-
     function undoLayout() {
       if (!appState.undoStack.length) return;
-      appState.redoStack.push(JSON.stringify(appState.layouts[appState.activeLayoutProfile]));
-      appState.layouts[appState.activeLayoutProfile] = JSON.parse(appState.undoStack.pop());
-      saveAppState();
-      syncLayoutsToFirebase();
-      renderAll();
-      renderEditorForm();
+      const p = appState.activeLayoutProfile;
+      appState.redoStack.push(JSON.stringify({ tables: appState.layouts[p], scenes: appState.scenes[p] }));
+      const snap = JSON.parse(appState.undoStack.pop());
+      appState.layouts[p] = snap.tables; appState.scenes[p] = snap.scenes;
+      saveAppState(); syncLayoutsToFirebase(); syncScenesToFirebase(); renderAll(); renderEditorForm();
     }
-
     function redoLayout() {
       if (!appState.redoStack.length) return;
-      appState.undoStack.push(JSON.stringify(appState.layouts[appState.activeLayoutProfile]));
-      appState.layouts[appState.activeLayoutProfile] = JSON.parse(appState.redoStack.pop());
-      saveAppState();
-      syncLayoutsToFirebase();
-      renderAll();
-      renderEditorForm();
+      const p = appState.activeLayoutProfile;
+      appState.undoStack.push(JSON.stringify({ tables: appState.layouts[p], scenes: appState.scenes[p] }));
+      const snap = JSON.parse(appState.redoStack.pop());
+      appState.layouts[p] = snap.tables; appState.scenes[p] = snap.scenes;
+      saveAppState(); syncLayoutsToFirebase(); syncScenesToFirebase(); renderAll(); renderEditorForm();
+    }
+    function resetCurrentProfileLayout() {
+      if (!confirm("Kembalikan denah & elemen profil ini ke default?")) return;
+      pushUndo();
+      const p = appState.activeLayoutProfile;
+      const init = createInitialState();
+      appState.layouts[p] = init.layouts[p];
+      appState.scenes[p] = init.scenes[p];
+      appState.selectedTableId = null; appState.selectedSceneId = null;
+      saveAppState(); syncLayoutsToFirebase(); syncScenesToFirebase(); renderAll(); renderEditorForm();
+      showToast("Profil layout direset ke default", "success");
     }
 
     function addNewTable(shape) {
       pushUndo();
-      const map = appState.layouts[appState.activeLayoutProfile] || {};
+      const map = appState.layouts[appState.activeLayoutProfile];
       const n = Object.keys(map).length + 1;
       const id = `UNIT-${n}-${Date.now().toString().slice(-3)}`;
-      const isStool = shape === "stool";
-      map[id] = {
-        id,
-        label: isStool ? `BAR-${n}` : `M-${n}`,
-        area: isStool ? "Rooftop" : "Indoor",
-        shape,
-        x: isStool ? 980 : 280,
-        y: isStool ? 220 : 410,
-        w: isStool ? 30 : 48,
-        h: isStool ? 30 : 40,
-        rot: 0,
-        capacity: isStool ? 2 : 4,
-        status: "active"
+      map[id] = { id, label: `M-${n}`, area: "Indoor", shape, x: 280, y: 410, w: 48, h: 40, rot: 0, capacity: 4, status: "active", locked: false, fill: "", stroke: "" };
+      selectItem("table", id);
+      saveAppState(); syncLayoutsToFirebase(); renderAll();
+    }
+
+    function addNewSceneElement(kind) {
+      pushUndo();
+      const map = appState.scenes[appState.activeLayoutProfile];
+      const n = Object.keys(map).length + 1;
+      const id = `SCN-${kind.toUpperCase()}-${Date.now().toString().slice(-3)}`;
+      const presets = {
+        room: { label: `RUANGAN ${n}`, x: 260, y: 390, w: 120, h: 80, fill: "#e0f2fe", stroke: "#0369a1", textColor: "#0c4a6e", fontSize: 12, shape: "rect" },
+        stairs: { label: `TANGGA ${n}`, x: 310, y: 440, w: 84, h: 70, fill: "#f5f5f4", stroke: "#57534e", textColor: "#1b4332", fontSize: 11, shape: "stairs" },
+        text: { label: "Flow: Sambutan Tamu 19:00", x: 695, y: 12, w: 320, h: 26, fill: "#fef3c7", stroke: "#d97706", textColor: "#78350f", fontSize: 12, shape: "text" }
       };
-      appState.selectedTableId = id;
-      saveAppState();
-      syncLayoutsToFirebase();
-      renderAll();
-      renderEditorForm();
-      showToast(`Unit ${map[id].label} ditambahkan`, "success");
+      map[id] = { id, kind, rot: 0, locked: false, ...presets[kind] };
+      selectItem("scene", id);
+      saveAppState(); syncScenesToFirebase(); renderAll();
     }
 
     function renderEditorForm() {
-      const wrap = document.getElementById("selected-table-editor-form");
-      const t = (appState.layouts[appState.activeLayoutProfile] || {})[appState.selectedTableId];
-      if (!t) {
-        wrap.innerHTML = `<p class="text-xs text-slate-500">Klik unit meja di denah untuk mengedit propertinya.</p>`;
-        return;
-      }
+      const wrap = document.getElementById("selected-editor-form");
+      const p = appState.activeLayoutProfile;
+      const isTable = Boolean(appState.selectedTableId);
+      const item = isTable ? appState.layouts[p]?.[appState.selectedTableId] : appState.scenes[p]?.[appState.selectedSceneId];
+      if (!item) { wrap.innerHTML = `<p class="text-xs text-slate-500">Klik meja, ruangan, tangga, atau teks di denah untuk mengedit.</p>`; return; }
+      const kind = isTable ? "table" : "scene";
+      const scaleVal = Math.round((item.w / 48) * 100);
+
       wrap.innerHTML = `
         <div class="space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-emeraldDeep-900">Edit: ${t.label}</span>
-            <button type="button" onclick="deleteSelectedTable('${t.id}')" class="text-xs font-bold text-rose-600 hover:underline">Hapus</button>
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <div>
-              <label class="block text-[11px] font-semibold text-slate-600">Label</label>
-              <input type="text" value="${t.label}" onchange="updateTableProp('${t.id}','label',this.value)" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-bold" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-semibold text-slate-600">Kapasitas</label>
-              <input type="number" min="1" max="30" value="${t.capacity}" onchange="updateTableProp('${t.id}','capacity',Number(this.value))" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-bold" />
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-emeraldDeep-900 truncate">${isTable ? "Meja" : item.kind.toUpperCase()}: ${escapeXml(item.label)}</span>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="toggleLockItem('${kind}','${item.id}')" class="px-2 py-0.5 rounded text-[11px] font-bold ${item.locked ? "bg-amber-200 text-amber-950" : "bg-slate-100 text-slate-700"}">${item.locked ? "🔒 Locked" : "🔓 Unlock"}</button>
+              <button type="button" onclick="deleteSelectedItem('${kind}','${item.id}')" class="text-xs font-bold text-rose-600 hover:underline">Hapus</button>
             </div>
           </div>
+
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600">${item.kind === "text" ? "Isi Teks Flow Acara" : "Label"}</label>
+            <input type="text" value="${escapeAttr(item.label)}" onchange="updateItemProp('${kind}','${item.id}','label',this.value)" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-bold" />
+          </div>
+
           <div class="grid grid-cols-2 gap-2">
-            <div>
-              <label class="block text-[11px] font-semibold text-slate-600">Area</label>
-              <select onchange="updateTableProp('${t.id}','area',this.value)" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs bg-white">
-                <option value="VIP" ${t.area === "VIP" ? "selected" : ""}>VIP</option>
-                <option value="Indoor" ${t.area === "Indoor" ? "selected" : ""}>Indoor</option>
-                <option value="Outdoor" ${t.area === "Outdoor" ? "selected" : ""}>Outdoor</option>
-                <option value="Rooftop" ${t.area === "Rooftop" ? "selected" : ""}>Rooftop</option>
-              </select>
-            </div>
             <div>
               <label class="block text-[11px] font-semibold text-slate-600">Bentuk</label>
-              <select onchange="updateTableProp('${t.id}','shape',this.value)" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs bg-white">
-                <option value="rect" ${t.shape === "rect" ? "selected" : ""}>Persegi</option>
-                <option value="circle" ${t.shape === "circle" ? "selected" : ""}>Bundar</option>
-                <option value="stool" ${t.shape === "stool" ? "selected" : ""}>Bar Stool</option>
+              <select onchange="updateItemProp('${kind}','${item.id}','shape',this.value)" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs bg-white">
+                <option value="rect" ${item.shape === "rect" ? "selected" : ""}>Persegi</option>
+                <option value="round" ${item.shape === "round" ? "selected" : ""}>Sudut Tumpul</option>
+                <option value="circle" ${item.shape === "circle" ? "selected" : ""}>Bundar</option>
+                <option value="stairs" ${item.shape === "stairs" ? "selected" : ""}>Tangga</option>
+                <option value="stool" ${item.shape === "stool" ? "selected" : ""}>Bar Stool</option>
+                <option value="text" ${item.shape === "text" ? "selected" : ""}>Teks Box</option>
               </select>
             </div>
+            ${isTable ? `
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600">Kapasitas</label>
+                <input type="number" min="1" max="50" value="${item.capacity}" onchange="updateItemProp('table','${item.id}','capacity',Number(this.value))" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-bold" />
+              </div>` : `
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600">Ukuran Font</label>
+                <input type="number" min="8" max="36" value="${item.fontSize || 12}" onchange="updateItemProp('scene','${item.id}','fontSize',Number(this.value))" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-bold" />
+              </div>`}
           </div>
+
           <div class="grid grid-cols-3 gap-2">
             <div>
               <label class="block text-[11px] font-semibold text-slate-600">Lebar</label>
-              <input type="number" min="20" max="160" value="${t.w}" onchange="updateTableProp('${t.id}','w',Number(this.value))" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs" />
+              <input type="number" min="20" max="600" value="${item.w}" onchange="updateItemProp('${kind}','${item.id}','w',Number(this.value))" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs" />
             </div>
             <div>
               <label class="block text-[11px] font-semibold text-slate-600">Tinggi</label>
-              <input type="number" min="20" max="160" value="${t.h}" onchange="updateTableProp('${t.id}','h',Number(this.value))" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs" />
+              <input type="number" min="18" max="650" value="${item.h}" onchange="updateItemProp('${kind}','${item.id}','h',Number(this.value))" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs" />
             </div>
             <div>
               <label class="block text-[11px] font-semibold text-slate-600">Putar (°)</label>
-              <input type="number" step="15" value="${t.rot || 0}" onchange="updateTableProp('${t.id}','rot',Number(this.value))" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs" />
+              <input type="number" step="15" value="${item.rot || 0}" onchange="updateItemProp('${kind}','${item.id}','rot',Number(this.value))" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs" />
             </div>
           </div>
-        </div>
-      `;
+
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-semibold text-slate-600">Perbesar/Perkecil:</span>
+            <button type="button" onclick="scaleItem('${kind}','${item.id}',0.85)" class="px-2 py-1 rounded bg-cream-100 text-xs font-bold">-15%</button>
+            <button type="button" onclick="scaleItem('${kind}','${item.id}',1.15)" class="px-2 py-1 rounded bg-cream-100 text-xs font-bold">+15%</button>
+            <span class="text-[10px] text-slate-400 ml-auto">${scaleVal}%</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600">Warna Fill</label>
+              <input type="color" value="${toHexColor(item.fill, isTable ? "#10b981" : "#f5f5f4")}" onchange="updateItemProp('${kind}','${item.id}','fill',this.value)" class="w-full h-8 rounded-lg border border-slate-300 cursor-pointer" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600">Warna Garis</label>
+              <input type="color" value="${toHexColor(item.stroke, isTable ? "#065f46" : "#57534e")}" onchange="updateItemProp('${kind}','${item.id}','stroke',this.value)" class="w-full h-8 rounded-lg border border-slate-300 cursor-pointer" />
+            </div>
+          </div>
+        </div>`;
     }
 
-    function updateTableProp(id, k, v) {
+    function toHexColor(val, fallback) { return /^#[0-9a-fA-F]{6}$/.test(val || "") ? val : fallback; }
+    function updateItemProp(kind, id, k, v) {
       pushUndo();
-      appState.layouts[appState.activeLayoutProfile][id][k] = v;
-      saveAppState();
-      syncLayoutsToFirebase();
-      renderAll();
-      renderEditorForm();
+      const p = appState.activeLayoutProfile;
+      if (kind === "table") { appState.layouts[p][id][k] = v; saveAppState(); syncLayoutsToFirebase(); }
+      else { appState.scenes[p][id][k] = v; saveAppState(); syncScenesToFirebase(); }
+      renderAll(); renderEditorForm();
     }
-
-    function deleteSelectedTable(id) {
-      if (!confirm("Hapus unit ini?")) return;
+    function scaleItem(kind, id, factor) {
       pushUndo();
-      delete appState.layouts[appState.activeLayoutProfile][id];
-      appState.selectedTableId = null;
+      const p = appState.activeLayoutProfile;
+      const item = kind === "table" ? appState.layouts[p][id] : appState.scenes[p][id];
+      if (!item) return;
+      item.w = Math.max(20, Math.min(600, Math.round(item.w * factor)));
+      item.h = Math.max(18, Math.min(650, Math.round(item.h * factor)));
+      if (item.fontSize) item.fontSize = Math.max(8, Math.min(36, Math.round(item.fontSize * factor)));
       saveAppState();
-      syncLayoutsToFirebase();
-      renderAll();
-      renderEditorForm();
+      if (kind === "table") syncLayoutsToFirebase(); else syncScenesToFirebase();
+      renderAll(); renderEditorForm();
+    }
+    function toggleLockItem(kind, id) {
+      const p = appState.activeLayoutProfile;
+      const item = kind === "table" ? appState.layouts[p][id] : appState.scenes[p][id];
+      if (!item) return;
+      item.locked = !item.locked;
+      saveAppState();
+      if (kind === "table") syncLayoutsToFirebase(); else syncScenesToFirebase();
+      renderFloorPlan(); renderEditorForm();
+    }
+    function deleteSelectedItem(kind, id) {
+      if (!confirm("Hapus elemen ini?")) return;
+      pushUndo();
+      const p = appState.activeLayoutProfile;
+      if (kind === "table") { delete appState.layouts[p][id]; appState.selectedTableId = null; saveAppState(); syncLayoutsToFirebase(); }
+      else { delete appState.scenes[p][id]; appState.selectedSceneId = null; saveAppState(); syncScenesToFirebase(); }
+      renderAll(); renderEditorForm();
     }
 
-    function handleLayoutProfileChange(val) {
-      appState.activeLayoutProfile = val;
-      appState.selectedTableId = null;
-      saveAppState();
-      renderAll();
-    }
-
+    function handleLayoutProfileChange(val) { appState.activeLayoutProfile = val; appState.selectedTableId = null; appState.selectedSceneId = null; saveAppState(); renderAll(); }
     function cloneCurrentLayoutToEvent() {
-      const target = prompt("Salin ke profil mana? (christmas_dinner / new_years_eve / private_event)", "christmas_dinner");
-      if (!target || !appState.layouts[target]) return;
-      appState.layouts[target] = JSON.parse(JSON.stringify(appState.layouts[appState.activeLayoutProfile]));
+      const raw = prompt("Salin ke profil mana? (christmas_dinner / new_years_eve / private_event)", "christmas_dinner");
+      const target = String(raw || "").trim().toLowerCase().replace(/\s+/g, "_");
+      if (!appState.layouts[target]) { showToast("Profil tidak valid", "error"); return; }
+      const src = appState.activeLayoutProfile;
+      appState.layouts[target] = JSON.parse(JSON.stringify(appState.layouts[src]));
+      appState.scenes[target] = JSON.parse(JSON.stringify(appState.scenes[src]));
       appState.activeLayoutProfile = target;
       document.getElementById("layout-profile-select").value = target;
-      saveAppState();
-      syncLayoutsToFirebase();
-      renderAll();
-      showToast(`Layout disalin ke ${target}`, "success");
+      saveAppState(); syncLayoutsToFirebase(); syncScenesToFirebase(); renderAll();
+      showToast(`Layout & flow disalin ke ${target}`, "success");
     }
 
-    // ==================== RESERVATIONS & PAYMENTS ====================
-    function openNewBookingForm() {
-      resetBookingForm();
-      navigateSection("booking");
-    }
-
+    // BOOKINGS
+    function openNewBookingForm() { resetBookingForm(); navigateSection("booking"); }
     function bookThisTable(id) {
       resetBookingForm();
       document.getElementById("res-date").value = document.getElementById("live-check-date").value;
       document.getElementById("res-time").value = document.getElementById("live-check-time").value;
       formSelectedTableIds.add(id);
-      navigateSection("booking");
-      refreshAvailableTablesInForm();
+      navigateSection("booking"); refreshAvailableTablesInForm();
     }
-
     function resetBookingForm() {
       document.getElementById("edit-booking-id").value = "";
       document.getElementById("booking-form-title").textContent = "Buat Reservasi Baru";
@@ -1423,197 +1212,105 @@
       document.getElementById("res-date").value = document.getElementById("live-check-date").value;
       document.getElementById("res-time").value = document.getElementById("live-check-time").value;
       document.getElementById("booking-conflict-alert").classList.add("hidden");
-      formSelectedTableIds.clear();
-      refreshAvailableTablesInForm();
+      formSelectedTableIds.clear(); refreshAvailableTablesInForm();
     }
-
     function refreshAvailableTablesInForm() {
-      const dateVal = document.getElementById("res-date").value;
-      const timeVal = document.getElementById("res-time").value;
-      const durVal = Number(document.getElementById("res-duration").value || 2);
-      const paxVal = Number(document.getElementById("res-pax").value || 1);
-      const areaF = document.getElementById("res-area-filter").value;
-      const editId = document.getElementById("edit-booking-id").value;
-
+      const dateVal = document.getElementById("res-date").value, timeVal = document.getElementById("res-time").value;
+      const durVal = Number(document.getElementById("res-duration").value || 2), paxVal = Number(document.getElementById("res-pax").value || 1);
+      const areaF = document.getElementById("res-area-filter").value, editId = document.getElementById("edit-booking-id").value;
       const tables = Object.values(appState.layouts[appState.activeLayoutProfile] || {});
-      const grid = document.getElementById("form-table-grid");
-      let totalCap = 0, html = "";
-
-      tables.forEach((t) => {
-        if (areaF !== "ALL" && t.area !== areaF) return;
-        let conflict = null;
-        if (t.status === "inactive") {
-          conflict = { guestName: "Nonaktif" };
-        } else {
+      let totalCap = 0;
+      const html = tables.filter(t => areaF === "ALL" || t.area === areaF).map(t => {
+        let conflict = t.status === "inactive" ? { guestName: "Nonaktif" } : null;
+        if (!conflict) {
           for (const r of Object.values(appState.reservations || {})) {
             if (r.id === editId || r.status === "Dibatalkan" || r.date !== dateVal) continue;
-            if ((r.tableIds || []).includes(t.id) && overlaps(timeVal, durVal, r.time, r.duration || 2)) {
-              conflict = r;
-              break;
-            }
+            if ((r.tableIds || []).includes(t.id) && overlaps(timeVal, durVal, r.time, r.duration || 2)) { conflict = r; break; }
           }
         }
         const checked = formSelectedTableIds.has(t.id);
         if (checked) totalCap += Number(t.capacity || 0);
         const disabled = Boolean(conflict);
-        html += `
-          <div onclick="${disabled ? "" : `toggleFormTable('${t.id}')`}" class="p-2 rounded-xl border text-left transition ${
-            disabled ? "bg-rose-50 border-rose-200 opacity-60 cursor-not-allowed"
-            : checked ? "bg-emeraldDeep-900/10 border-emeraldDeep-900 ring-1 ring-emeraldDeep-900 cursor-pointer"
-            : "bg-white border-cream-200 hover:border-emeraldDeep-800 cursor-pointer"
-          }">
-            <div class="flex items-center justify-between">
-              <span class="font-bold text-xs text-slate-900">${t.label}</span>
-              <span class="text-[10px] font-semibold px-1.5 rounded bg-cream-100 text-slate-600">${t.area}</span>
-            </div>
-            <p class="text-[11px] text-slate-500 mt-0.5">${t.capacity} kursi • ${disabled ? `Bentrok (${conflict.guestName})` : checked ? "Dipilih ✓" : "Kosong"}</p>
-          </div>
-        `;
-      });
-
-      grid.innerHTML = html || `<p class="col-span-3 text-xs text-slate-400 text-center py-4">Tidak ada meja.</p>`;
+        return `<div onclick="${disabled ? "" : `toggleFormTable('${t.id}')`}" class="p-2 rounded-xl border text-left ${disabled ? "bg-rose-50 border-rose-200 opacity-60 cursor-not-allowed" : checked ? "bg-emeraldDeep-900/10 border-emeraldDeep-900 ring-1 ring-emeraldDeep-900 cursor-pointer" : "bg-white border-cream-200 hover:border-emeraldDeep-800 cursor-pointer"}">
+          <div class="flex items-center justify-between"><span class="font-bold text-xs text-slate-900">${escapeXml(t.label)}</span><span class="text-[10px] font-semibold px-1.5 rounded bg-cream-100 text-slate-600">${t.area}</span></div>
+          <p class="text-[11px] text-slate-500 mt-0.5">${t.capacity} kursi • ${disabled ? `Bentrok (${escapeXml(conflict.guestName)})` : checked ? "Dipilih ✓" : "Kosong"}</p>
+        </div>`;
+      }).join("");
+      document.getElementById("form-table-grid").innerHTML = html || `<p class="col-span-3 text-xs text-slate-400 text-center py-4">Tidak ada meja.</p>`;
       document.getElementById("selected-capacity-info").textContent = `Kapasitas: ${totalCap} kursi`;
       document.getElementById("capacity-warning-text").classList.toggle("hidden", totalCap === 0 || totalCap >= paxVal);
     }
-
-    function toggleFormTable(id) {
-      if (formSelectedTableIds.has(id)) formSelectedTableIds.delete(id);
-      else formSelectedTableIds.add(id);
-      refreshAvailableTablesInForm();
-    }
+    function toggleFormTable(id) { if (formSelectedTableIds.has(id)) formSelectedTableIds.delete(id); else formSelectedTableIds.add(id); refreshAvailableTablesInForm(); }
 
     function handleBookingSubmit(e) {
       e.preventDefault();
-      const alertBox = document.getElementById("booking-conflict-alert");
-      alertBox.classList.add("hidden");
-
-      if (!formSelectedTableIds.size) {
-        alertBox.textContent = "Pilih minimal 1 meja atau kursi bar.";
-        alertBox.classList.remove("hidden");
-        return;
-      }
-
-      const editId = document.getElementById("edit-booking-id").value;
-      const date = document.getElementById("res-date").value;
-      const time = document.getElementById("res-time").value;
-      const duration = Number(document.getElementById("res-duration").value || 2);
+      const alertBox = document.getElementById("booking-conflict-alert"); alertBox.classList.add("hidden");
+      if (!formSelectedTableIds.size) { alertBox.textContent = "Pilih minimal 1 meja."; alertBox.classList.remove("hidden"); return; }
+      const editId = document.getElementById("edit-booking-id").value, date = document.getElementById("res-date").value;
+      const time = document.getElementById("res-time").value, duration = Number(document.getElementById("res-duration").value || 2);
       const selectedIds = Array.from(formSelectedTableIds);
-
       for (const r of Object.values(appState.reservations || {})) {
         if (r.id === editId || r.status === "Dibatalkan" || r.date !== date) continue;
         const hit = (r.tableIds || []).filter(id => selectedIds.includes(id));
-        if (hit.length && overlaps(time, duration, r.time, r.duration || 2)) {
-          alertBox.textContent = `Bentrok jadwal pada meja ${hit.join(", ")} (${r.guestName} pukul ${r.time}).`;
-          alertBox.classList.remove("hidden");
-          return;
-        }
+        if (hit.length && overlaps(time, duration, r.time, r.duration || 2)) { alertBox.textContent = `Bentrok pada meja ${hit.join(", ")} (${r.guestName} pukul ${r.time}).`; alertBox.classList.remove("hidden"); return; }
       }
-
       const id = editId || `RES-${Date.now()}`;
       appState.reservations[id] = {
-        id,
-        guestName: document.getElementById("res-guest-name").value.trim(),
-        guestPhone: document.getElementById("res-guest-phone").value.trim(),
-        date,
-        time,
-        duration,
-        pax: Number(document.getElementById("res-pax").value),
-        event: document.getElementById("res-event").value,
-        tableIds: selectedIds,
-        paymentMethod: document.getElementById("res-payment-method").value,
-        paymentStatus: document.getElementById("res-payment-status").value,
-        paymentAmount: Number(document.getElementById("res-payment-amount").value || 0),
-        status: document.getElementById("res-status").value,
-        notes: document.getElementById("res-notes").value.trim()
+        id, guestName: document.getElementById("res-guest-name").value.trim(), guestPhone: document.getElementById("res-guest-phone").value.trim(),
+        date, time, duration, pax: Number(document.getElementById("res-pax").value), event: document.getElementById("res-event").value,
+        tableIds: selectedIds, paymentMethod: document.getElementById("res-payment-method").value,
+        paymentStatus: document.getElementById("res-payment-status").value, paymentAmount: Number(document.getElementById("res-payment-amount").value || 0),
+        status: document.getElementById("res-status").value, notes: document.getElementById("res-notes").value.trim()
       };
-
-      saveAppState();
-      syncReservationsToFirebase();
-      document.getElementById("live-check-date").value = date;
-      document.getElementById("live-check-time").value = time;
+      saveAppState(); syncReservationsToFirebase();
+      document.getElementById("live-check-date").value = date; document.getElementById("live-check-time").value = time;
       showToast(editId ? "Reservasi diperbarui!" : "Reservasi tersimpan!", "success");
       navigateSection("denah");
     }
 
     function editBooking(id) {
-      const r = appState.reservations[id];
-      if (!r) return;
+      const r = appState.reservations[id]; if (!r) return;
       document.getElementById("edit-booking-id").value = r.id;
       document.getElementById("booking-form-title").textContent = `Edit Reservasi — ${r.guestName}`;
-      document.getElementById("res-guest-name").value = r.guestName;
-      document.getElementById("res-guest-phone").value = r.guestPhone;
-      document.getElementById("res-date").value = r.date;
-      document.getElementById("res-time").value = r.time;
-      document.getElementById("res-duration").value = r.duration || 2;
-      document.getElementById("res-pax").value = r.pax;
+      document.getElementById("res-guest-name").value = r.guestName; document.getElementById("res-guest-phone").value = r.guestPhone;
+      document.getElementById("res-date").value = r.date; document.getElementById("res-time").value = r.time;
+      document.getElementById("res-duration").value = r.duration || 2; document.getElementById("res-pax").value = r.pax;
       document.getElementById("res-event").value = r.event || "Reservasi Harian";
       document.getElementById("res-payment-method").value = r.paymentMethod || "QRIS";
       document.getElementById("res-payment-status").value = r.paymentStatus || "Belum Bayar";
       document.getElementById("res-payment-amount").value = r.paymentAmount || "";
-      document.getElementById("res-status").value = r.status;
-      document.getElementById("res-notes").value = r.notes || "";
+      document.getElementById("res-status").value = r.status; document.getElementById("res-notes").value = r.notes || "";
       formSelectedTableIds = new Set(r.tableIds || []);
-      navigateSection("booking");
-      refreshAvailableTablesInForm();
+      navigateSection("booking"); refreshAvailableTablesInForm();
+    }
+    function quickCheckIn(id) { if (!appState.reservations[id]) return; appState.reservations[id].status = "Sudah datang"; saveAppState(); syncReservationsToFirebase(); showToast("Check-In berhasil", "success"); }
+    function cancelBooking(id) { if (!confirm("Batalkan reservasi ini?")) return; appState.reservations[id].status = "Dibatalkan"; saveAppState(); syncReservationsToFirebase(); showToast("Reservasi dibatalkan", "info"); }
+    function deleteBookingPermanent(id) {
+      if (appState.currentRole !== "admin") { showToast("Hanya Admin yang bisa menghapus permanen", "error"); return; }
+      if (!confirm("Hapus permanen reservasi ini?")) return;
+      delete appState.reservations[id]; saveAppState(); syncReservationsToFirebase(); showToast("Reservasi dihapus", "info");
     }
 
-    function quickCheckIn(id) {
-      if (!appState.reservations[id]) return;
-      appState.reservations[id].status = "Sudah datang";
-      saveAppState();
-      syncReservationsToFirebase();
-      showToast("Tamu sudah datang (Check-In)", "success");
-    }
-
-    function cancelBooking(id) {
-      if (!confirm("Batalkan reservasi ini?")) return;
-      appState.reservations[id].status = "Dibatalkan";
-      saveAppState();
-      syncReservationsToFirebase();
-      showToast("Reservasi dibatalkan", "info");
-    }
-
-    // ==================== WHATSAPP REPORT & SCREENSHOT DENAH ====================
-    function formatRupiah(num) {
-      return "Rp " + Number(num || 0).toLocaleString("id-ID");
-    }
-
-    function normalizeWaPhone(rawPhone) {
+    // WHATSAPP & SCREENSHOT
+    function formatRupiah(n) { return "Rp " + Number(n || 0).toLocaleString("id-ID"); }
+    function buildWaLink(rawPhone, text = "") {
       let digits = String(rawPhone || "").replace(/\D/g, "");
       if (digits.startsWith("0")) digits = "62" + digits.slice(1);
-      return digits;
+      const q = text ? `?text=${encodeURIComponent(text)}` : "";
+      return digits ? `https://wa.me/${digits}${q}` : `https://wa.me/${q}`;
     }
-
-    function buildWaLink(rawPhone, text = "") {
-      const phone = normalizeWaPhone(rawPhone);
-      const encoded = text ? `?text=${encodeURIComponent(text)}` : "";
-      return phone ? `https://wa.me/${phone}${encoded}` : `https://wa.me/${encoded}`;
-    }
-
     function formatSingleReservationMessage(r) {
       const appUrl = document.getElementById("active-app-link").href;
       const payNominal = r.paymentAmount > 0 ? ` (${formatRupiah(r.paymentAmount)})` : "";
-      return [
-        `*RESERVASI — de BOEKIT Riverside Resort*`,
-        `• Nama Tamu: *${r.guestName}*`,
-        `• No. HP/WA: ${r.guestPhone}`,
-        `• Tanggal & Jam: ${r.date} pukul ${r.time} WITA (${r.duration} jam)`,
-        `• Meja / Unit: *${(r.tableIds || []).join(", ")}* (${r.pax} tamu)`,
-        `• Event: ${r.event || "Reservasi Harian"}`,
-        `• Pembayaran: *${r.paymentMethod || "QRIS"}* — ${r.paymentStatus || "Belum Bayar"}${payNominal}`,
-        `• Status: ${r.status}`,
-        r.notes ? `• Catatan: ${r.notes}` : null,
-        `• Link Denah Live: ${appUrl}`
-      ].filter(Boolean).join("\n");
+      return [`*RESERVASI — de BOEKIT Riverside Resort*`, `• Nama Tamu: *${r.guestName}*`, `• No. HP/WA: ${r.guestPhone}`,
+        `• Tanggal & Jam: ${r.date} pukul ${r.time} WITA (${r.duration} jam)`, `• Meja / Unit: *${(r.tableIds || []).join(", ")}* (${r.pax} tamu)`,
+        `• Event: ${r.event || "Reservasi Harian"}`, `• Pembayaran: *${r.paymentMethod || "QRIS"}* — ${r.paymentStatus || "Belum Bayar"}${payNominal}`,
+        `• Status: ${r.status}`, r.notes ? `• Catatan: ${r.notes}` : null, `• Link Denah Live: ${appUrl}`].filter(Boolean).join("\n");
     }
-
     function shareSingleReservationTextToWA(id) {
-      const r = appState.reservations[id];
-      if (!r) return;
-      const msg = formatSingleReservationMessage(r);
-      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+      const r = appState.reservations[id]; if (!r) return;
+      window.open(`https://wa.me/?text=${encodeURIComponent(formatSingleReservationMessage(r))}`, "_blank", "noopener");
     }
-
     function getFilteredReservationsForCurrentDate() {
       const q = document.getElementById("search-booking-input")?.value.toLowerCase() || "";
       const areaF = document.getElementById("list-filter-area")?.value || "ALL";
@@ -1621,365 +1318,188 @@
       const statusF = document.getElementById("list-filter-status")?.value || "ALL";
       const dateF = document.getElementById("live-check-date").value;
       const tables = appState.layouts[appState.activeLayoutProfile] || {};
-
       return Object.values(appState.reservations || {})
-        .filter(r => r.date === dateF)
-        .filter(r => statusF === "ALL" || r.status === statusF)
-        .filter(r => eventF === "ALL" || r.event === eventF)
+        .filter(r => r.date === dateF && (statusF === "ALL" || r.status === statusF) && (eventF === "ALL" || r.event === eventF))
         .filter(r => areaF === "ALL" || (r.tableIds || []).some(id => tables[id]?.area === areaF))
         .filter(r => !q || r.guestName.toLowerCase().includes(q) || r.guestPhone.toLowerCase().includes(q) || (r.tableIds || []).join(",").toLowerCase().includes(q))
         .sort((a, b) => a.time.localeCompare(b.time));
     }
-
     function shareBulkReportTextToWA() {
       const dateF = document.getElementById("live-check-date").value;
-      const rows = getFilteredReservationsForCurrentDate();
-      if (!rows.length) {
-        showToast("Tidak ada data reservasi untuk dilaporkan", "error");
-        return;
-      }
-
-      const activeRows = rows.filter(r => r.status !== "Dibatalkan");
+      const activeRows = getFilteredReservationsForCurrentDate().filter(r => r.status !== "Dibatalkan");
+      if (!activeRows.length) { showToast("Tidak ada data reservasi aktif", "error"); return; }
       const totalPax = activeRows.reduce((s, r) => s + Number(r.pax || 0), 0);
+      const totalPaid = activeRows.reduce((s, r) => s + Number(r.paymentAmount || 0), 0);
+      const byMethod = {};
+      activeRows.forEach(r => { const m = r.paymentMethod || "QRIS"; byMethod[m] = (byMethod[m] || 0) + Number(r.paymentAmount || 0); });
+      const methodSummary = Object.entries(byMethod).filter(([, v]) => v > 0).map(([k, v]) => `${k}: ${formatRupiah(v)}`).join(" | ");
       const appUrl = document.getElementById("active-app-link").href;
-
-      const lines = activeRows.map((r, idx) => {
-        const payInfo = `${r.paymentMethod || "QRIS"} - ${r.paymentStatus || "Belum Bayar"}`;
-        return `${idx + 1}. *${r.time}* | *${r.guestName}* (${r.pax}p) → Meja *${(r.tableIds || []).join(", ")}* [${payInfo}] (${r.status})`;
-      });
-
-      const report = [
-        `*REPORT RESERVASI HARIAN*`,
-        `*de BOEKIT Riverside Resort*`,
-        `Tanggal: *${dateF}*`,
-        `Total Booking Aktif: *${activeRows.length} reservasi (${totalPax} tamu)*`,
-        `-----------------------------------`,
-        ...lines,
-        `-----------------------------------`,
-        `Cek Denah Live: ${appUrl}`
-      ].join("\n");
-
+      const lines = activeRows.map((r, i) => `${i + 1}. *${r.time}* | *${r.guestName}* (${r.pax}p) → *${(r.tableIds || []).join(", ")}* [${r.paymentMethod || "QRIS"} - ${r.paymentStatus || "Belum Bayar"}${r.paymentAmount ? ` ${formatRupiah(r.paymentAmount)}` : ""}] (${r.status})`);
+      const report = [`*REPORT RESERVASI HARIAN*`, `*de BOEKIT Riverside Resort*`, `Tanggal: *${dateF}*`,
+        `Total Aktif: *${activeRows.length} booking (${totalPax} tamu)*`, `Total DP/Masuk: *${formatRupiah(totalPaid)}*`,
+        methodSummary ? `Rincian: ${methodSummary}` : null, `-----------------------------------`, ...lines, `-----------------------------------`, `Cek Denah Live: ${appUrl}`].filter(Boolean).join("\n");
       window.open(`https://wa.me/?text=${encodeURIComponent(report)}`, "_blank", "noopener");
     }
 
     async function generateMapCanvasBlob(headerTitle, subTitle, highlightIds = []) {
-      const prevHighlight = [...highlightedTableIdsForSS];
+      const prevHi = [...highlightedTableIdsForSS];
       highlightedTableIdsForSS = highlightIds;
       renderFloorPlan();
-
       const svgEl = document.getElementById("floor-plan-svg");
-      const prevViewBox = svgEl.getAttribute("viewBox");
+      const prevVb = svgEl.getAttribute("viewBox");
       svgEl.setAttribute("viewBox", "0 0 1120 760");
+      const svgString = new XMLSerializer().serializeToString(svgEl);
+      svgEl.setAttribute("viewBox", prevVb);
+      highlightedTableIdsForSS = prevHi;
+      renderFloorPlan();
 
-      const serializer = new XMLSerializer();
-      const svgString = serializer.serializeToString(svgEl);
-      svgEl.setAttribute("viewBox", prevViewBox);
+      const canvas = document.createElement("canvas");
+      canvas.width = 1200; canvas.height = 940;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#faf8f5"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#0d120f"; ctx.fillRect(0, 0, canvas.width, 108);
+      ctx.fillStyle = "#f5b027"; ctx.font = "bold 16px sans-serif"; ctx.fillText("de BOEKIT Riverside Resort", 40, 42);
+      ctx.fillStyle = "#ffffff"; ctx.font = "bold 22px sans-serif"; ctx.fillText(headerTitle, 40, 72);
+      ctx.fillStyle = "#cbd5e1"; ctx.font = "14px sans-serif"; ctx.fillText(subTitle, 40, 94);
 
       const svgBlob = new Blob([svgString], { type: "image/svg+xml;charset=utf-8" });
       const svgUrl = URL.createObjectURL(svgBlob);
+      try {
+        await new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => { ctx.drawImage(img, 40, 124, 1120, 760); URL.revokeObjectURL(svgUrl); resolve(); };
+          img.onerror = () => { URL.revokeObjectURL(svgUrl); resolve(); };
+          img.src = svgUrl;
+        });
+      } catch (_) { URL.revokeObjectURL(svgUrl); }
 
-      const canvas = document.createElement("canvas");
-      canvas.width = 1200;
-      canvas.height = 920;
-      const ctx = canvas.getContext("2d");
-
-      // Background
-      ctx.fillStyle = "#faf8f5";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      // Top Brand Header Bar
-      ctx.fillStyle = "#0d120f";
-      ctx.fillRect(0, 0, canvas.width, 108);
-
-      // Draw Logo Emblem on Canvas
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(62, 54, 34, 0, Math.PI * 2);
-      ctx.fillStyle = "#0d120f";
-      ctx.fill();
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = "#1e824c";
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(73, 44, 10, 0, Math.PI * 2);
-      ctx.fillStyle = "#f5b027";
-      ctx.fill();
-      ctx.fillStyle = "#1e824c";
-      ctx.fillRect(36, 58, 52, 12);
-      ctx.restore();
-
-      ctx.fillStyle = "#f5b027";
-      ctx.font = "bold 16px sans-serif";
-      ctx.fillText("de BOEKIT Riverside Resort", 112, 42);
-
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 22px sans-serif";
-      ctx.fillText(headerTitle, 112, 72);
-
-      ctx.fillStyle = "#cbd5e1";
-      ctx.font = "14px sans-serif";
-      ctx.fillText(subTitle, 112, 94);
-
-      await new Promise((resolve) => {
-        const img = new Image();
-        img.onload = () => {
-          ctx.drawImage(img, 40, 124, 1120, 740);
-          URL.revokeObjectURL(svgUrl);
-          resolve();
-        };
-        img.onerror = () => {
-          URL.revokeObjectURL(svgUrl);
-          resolve();
-        };
-        img.src = svgUrl;
-      });
-
-      // Footer Legend
-      ctx.fillStyle = "#1e293b";
-      ctx.font = "bold 14px sans-serif";
-      ctx.fillText("Status Warna:  [Hijau] Tersedia   |   [Kuning] Reserved   |   [Merah] Terisi   |   [Biru] Meja Terpilih", 40, 895);
-
-      highlightedTableIdsForSS = prevHighlight;
-      renderFloorPlan();
-
+      ctx.fillStyle = "#1e293b"; ctx.font = "bold 14px sans-serif";
+      ctx.fillText("Status Warna:  [Hijau] Tersedia  |  [Kuning] Reserved  |  [Merah] Terisi  |  [Biru] Meja Terpilih", 40, 912);
       return new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
     }
 
-    async function shareSingleReservationScreenshotToWA(id) {
-      const r = appState.reservations[id];
-      if (!r) return;
-      document.getElementById("live-check-date").value = r.date;
-      document.getElementById("live-check-time").value = r.time;
-      renderAll();
-
-      const blob = await generateMapCanvasBlob(
-        `Reservasi: ${r.guestName} (${r.pax} Tamu) — Meja ${(r.tableIds || []).join(", ")}`,
-        `${r.date} pukul ${r.time} WITA • ${r.paymentMethod || "QRIS"} (${r.paymentStatus || "Belum Bayar"})`,
-        r.tableIds || []
-      );
+    async function shareOrDownloadBlob(blob, fileName, textMsg, title) {
       if (!blob) return;
-
-      const fileName = `Denah-${r.guestName.replace(/\s+/g, "_")}-${r.date}.png`;
       const file = new File([blob], fileName, { type: "image/png" });
-      const textMsg = formatSingleReservationMessage(r);
-
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        try {
-          await navigator.share({ files: [file], title: "Denah Reservasi de BOEKIT", text: textMsg });
-          return;
-        } catch (_) {}
+      if (navigator.canShare?.({ files: [file] })) {
+        try { await navigator.share({ files: [file], title, text: textMsg }); return; } catch (_) {}
       }
-
-      // Fallback: Download PNG & Open WA with prefilled text
       const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = fileName;
-      a.click();
+      const a = document.createElement("a"); a.href = url; a.download = fileName; a.click();
       URL.revokeObjectURL(url);
-      showToast("Screenshot denah terunduh! Melanjutkan ke WhatsApp...", "success");
-      setTimeout(() => {
-        window.open(`https://wa.me/?text=${encodeURIComponent(textMsg)}`, "_blank", "noopener");
-      }, 600);
+      showToast("Screenshot terunduh! Melanjutkan ke WhatsApp...", "success");
+      setTimeout(() => window.open(`https://wa.me/?text=${encodeURIComponent(textMsg)}`, "_blank", "noopener"), 600);
+    }
+
+    async function shareSingleReservationScreenshotToWA(id) {
+      const r = appState.reservations[id]; if (!r) return;
+      document.getElementById("live-check-date").value = r.date; document.getElementById("live-check-time").value = r.time;
+      renderAll();
+      const blob = await generateMapCanvasBlob(`Reservasi: ${r.guestName} (${r.pax} Tamu) — Meja ${(r.tableIds || []).join(", ")}`, `${r.date} pukul ${r.time} WITA • ${r.paymentMethod || "QRIS"}`, r.tableIds || []);
+      await shareOrDownloadBlob(blob, `Denah-${r.guestName.replace(/\s+/g, "_")}-${r.date}.png`, formatSingleReservationMessage(r), "Denah Reservasi de BOEKIT");
     }
 
     async function shareFullMapScreenshotToWA() {
-      const dateVal = document.getElementById("live-check-date").value;
-      const timeVal = document.getElementById("live-check-time").value;
-      const blob = await generateMapCanvasBlob(
-        `Denah Reservasi Restoran — ${dateVal} (${timeVal} WITA)`,
-        `Layout: ${appState.activeLayoutProfile.toUpperCase()} • Live Sync: deboekitresto.vercel.app`,
-        []
-      );
-      if (!blob) return;
-
-      const fileName = `Denah-Full-deBOEKIT-${dateVal}-${timeVal.replace(":", "")}.png`;
-      const file = new File([blob], fileName, { type: "image/png" });
+      const dateVal = document.getElementById("live-check-date").value, timeVal = document.getElementById("live-check-time").value;
+      const blob = await generateMapCanvasBlob(`Denah Reservasi Restoran — ${dateVal} (${timeVal} WITA)`, `Layout: ${appState.activeLayoutProfile.toUpperCase()} • Live Sync: deboekitresto.vercel.app`, []);
       const appUrl = document.getElementById("active-app-link").href;
-      const caption = `*SS Denah Reservasi — de BOEKIT Riverside Resort*\nTanggal: *${dateVal}* Jam: *${timeVal} WITA*\nCek Denah Live: ${appUrl}`;
-
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        try {
-          await navigator.share({ files: [file], title: "Denah Full de BOEKIT", text: caption });
-          return;
-        } catch (_) {}
-      }
-
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = fileName;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast("Screenshot denah terunduh! Melanjutkan ke WhatsApp...", "success");
-      setTimeout(() => {
-        window.open(`https://wa.me/?text=${encodeURIComponent(caption)}`, "_blank", "noopener");
-      }, 600);
+      await shareOrDownloadBlob(blob, `Denah-Full-deBOEKIT-${dateVal}-${timeVal.replace(":", "")}.png`, `*SS Denah Reservasi — de BOEKIT Riverside Resort*\nTanggal: *${dateVal}* Jam: *${timeVal} WITA*\nCek Denah Live: ${appUrl}`, "Denah Full de BOEKIT");
     }
 
-    // ==================== RENDER BOOKING LIST & STATS ====================
+    // LIST & STATS
     function renderBookingList() {
-      const box = document.getElementById("booking-list-container");
-      const dateF = document.getElementById("live-check-date").value;
+      const box = document.getElementById("booking-list-container"), dateF = document.getElementById("live-check-date").value;
       const rows = getFilteredReservationsForCurrentDate();
-
-      if (!rows.length) {
-        box.innerHTML = `<p class="text-xs text-slate-400 text-center py-8">Tidak ada reservasi pada ${dateF}.</p>`;
-        return;
-      }
-
+      if (!rows.length) { box.innerHTML = `<p class="text-xs text-slate-400 text-center py-8">Tidak ada reservasi pada ${dateF}.</p>`; return; }
+      const isAdmin = appState.currentRole === "admin";
       box.innerHTML = rows.map(r => {
-        const badge = r.status === "Sudah datang" ? "bg-rose-100 text-rose-800"
-          : r.status === "Dibatalkan" ? "bg-slate-200 text-slate-600"
-          : "bg-amber-100 text-amber-800";
-
-        const payBadge = r.paymentStatus === "Lunas" ? "bg-emerald-100 text-emerald-800"
-          : r.paymentStatus === "DP / Sebagian" ? "bg-sky-100 text-sky-800"
-          : "bg-slate-100 text-slate-600";
-
+        const badge = r.status === "Sudah datang" ? "bg-rose-100 text-rose-800" : r.status === "Dibatalkan" ? "bg-slate-200 text-slate-600" : "bg-amber-100 text-amber-800";
+        const payBadge = r.paymentStatus === "Lunas" ? "bg-emerald-100 text-emerald-800" : r.paymentStatus === "DP / Sebagian" ? "bg-sky-100 text-sky-800" : "bg-slate-100 text-slate-600";
         const waGuestUrl = buildWaLink(r.guestPhone, `Halo ${r.guestName}, konfirmasi reservasi Anda di de BOEKIT Riverside Resort pada ${r.date} pukul ${r.time} WITA (Meja ${(r.tableIds || []).join(", ")}).`);
-
-        return `
-          <div class="p-3.5 rounded-xl border border-cream-200 bg-cream-50/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="space-y-1">
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="font-bold text-sm text-slate-900">${r.time} (${r.duration}j)</span>
-                <span class="font-bold text-sm text-emeraldDeep-900">• ${r.guestName}</span>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badge}">${r.status}</span>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${payBadge}">${r.paymentMethod || "QRIS"}: ${r.paymentStatus || "Belum Bayar"}</span>
-              </div>
-              <p class="text-xs text-slate-600">
-                Meja: <strong>${(r.tableIds || []).join(", ")}</strong> • ${r.pax} Tamu • ${r.event} • WA Tamu:
-                <a href="${waGuestUrl}" target="_blank" rel="noopener" class="text-emerald-700 font-bold underline">${r.guestPhone}</a>
-              </p>
-              ${r.notes ? `<p class="text-[11px] text-slate-500 italic">${r.notes}</p>` : ""}
+        return `<div class="p-3.5 rounded-xl border border-cream-200 bg-cream-50/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="font-bold text-sm text-slate-900">${r.time} (${r.duration}j)</span>
+              <span class="font-bold text-sm text-emeraldDeep-900">• ${escapeXml(r.guestName)}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badge}">${r.status}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${payBadge}">${r.paymentMethod || "QRIS"}: ${r.paymentStatus || "Belum Bayar"}${r.paymentAmount ? ` (${formatRupiah(r.paymentAmount)})` : ""}</span>
             </div>
-            <div class="flex items-center gap-1.5 flex-wrap shrink-0">
-              <button type="button" onclick="shareSingleReservationTextToWA('${r.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">WA Teks</button>
-              <button type="button" onclick="shareSingleReservationScreenshotToWA('${r.id}')" class="px-2.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold">SS Denah WA</button>
-              ${r.status === "Dikonfirmasi" ? `<button type="button" onclick="quickCheckIn('${r.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-white text-xs font-bold">Check-In</button>` : ""}
-              <button type="button" onclick="editBooking('${r.id}')" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-slate-700">Edit</button>
-              ${r.status !== "Dibatalkan" ? `<button type="button" onclick="cancelBooking('${r.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-700">Batal</button>` : ""}
-            </div>
+            <p class="text-xs text-slate-600">Meja: <strong>${(r.tableIds || []).join(", ")}</strong> • ${r.pax} Tamu • ${r.event} • WA: <a href="${waGuestUrl}" target="_blank" rel="noopener" class="text-emerald-700 font-bold underline">${r.guestPhone}</a></p>
+            ${r.notes ? `<p class="text-[11px] text-slate-500 italic">${escapeXml(r.notes)}</p>` : ""}
           </div>
-        `;
+          <div class="flex items-center gap-1.5 flex-wrap shrink-0">
+            <button type="button" onclick="shareSingleReservationTextToWA('${r.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold">WA Teks</button>
+            <button type="button" onclick="shareSingleReservationScreenshotToWA('${r.id}')" class="px-2.5 py-1.5 rounded-lg bg-amber-600 text-white text-xs font-bold">SS Denah WA</button>
+            ${r.status === "Dikonfirmasi" ? `<button type="button" onclick="quickCheckIn('${r.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-white text-xs font-bold">Check-In</button>` : ""}
+            <button type="button" onclick="editBooking('${r.id}')" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-slate-700">Edit</button>
+            ${r.status !== "Dibatalkan" ? `<button type="button" onclick="cancelBooking('${r.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-700">Batal</button>` : ""}
+            ${isAdmin ? `<button type="button" onclick="deleteBookingPermanent('${r.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-700 text-white text-xs font-bold">Hapus</button>` : ""}
+          </div>
+        </div>`;
       }).join("");
     }
 
     function renderStatsAndMini() {
       const tables = Object.values(appState.layouts[appState.activeLayoutProfile] || {});
-      const dateVal = document.getElementById("live-check-date").value;
-      const timeVal = document.getElementById("live-check-time").value;
-
+      const dateVal = document.getElementById("live-check-date").value, timeVal = document.getElementById("live-check-time").value;
       let avail = 0, booked = 0;
-      tables.forEach(t => {
-        const c = getTableStatus(t.id, dateVal, timeVal).code;
-        if (c === "available") avail++;
-        else if (c === "reserved" || c === "occupied") booked++;
-      });
-
-      const todayRows = Object.values(appState.reservations || {})
-        .filter(r => r.date === dateVal && r.status !== "Dibatalkan")
-        .sort((a, b) => a.time.localeCompare(b.time));
+      tables.forEach(t => { const c = getTableStatus(t.id, dateVal, timeVal).code; if (c === "available") avail++; else if (c === "reserved" || c === "occupied") booked++; });
+      const todayRows = Object.values(appState.reservations || {}).filter(r => r.date === dateVal && r.status !== "Dibatalkan").sort((a, b) => a.time.localeCompare(b.time));
       const paxSum = todayRows.reduce((s, r) => s + Number(r.pax || 0), 0);
-
       document.getElementById("stat-total-tables").textContent = tables.length;
       document.getElementById("stat-available-tables").textContent = avail;
       document.getElementById("stat-booked-tables").textContent = booked;
       document.getElementById("stat-today-bookings").innerHTML = `${todayRows.length} <span class="text-xs font-normal text-slate-400">(${paxSum} tamu)</span>`;
-
       document.getElementById("mini-schedule-list").innerHTML = todayRows.length
-        ? todayRows.slice(0, 6).map(r => `
-            <div class="p-2 rounded-xl border border-cream-200 bg-cream-50 flex items-center justify-between text-xs gap-2">
-              <div class="min-w-0">
-                <p class="font-bold text-slate-800 truncate">${r.time} • ${r.guestName}</p>
-                <p class="text-[11px] text-slate-500">Meja ${(r.tableIds || []).join(", ")} • ${r.paymentMethod || "QRIS"}</p>
-              </div>
-              <button type="button" onclick="shareSingleReservationTextToWA('${r.id}')" class="px-2 py-1 rounded bg-emerald-600 text-white text-[10px] font-bold shrink-0">WA</button>
-            </div>
-          `).join("")
+        ? todayRows.slice(0, 6).map(r => `<div class="p-2 rounded-xl border border-cream-200 bg-cream-50 flex items-center justify-between text-xs gap-2"><div class="min-w-0"><p class="font-bold text-slate-800 truncate">${r.time} • ${escapeXml(r.guestName)}</p><p class="text-[11px] text-slate-500">Meja ${(r.tableIds || []).join(", ")} • ${r.paymentMethod || "QRIS"}</p></div><button type="button" onclick="shareSingleReservationTextToWA('${r.id}')" class="px-2 py-1 rounded bg-emerald-600 text-white text-[10px] font-bold shrink-0">WA</button></div>`).join("")
         : `<p class="text-xs text-slate-400 text-center py-3">Belum ada reservasi pada ${dateVal}.</p>`;
     }
 
-    // ==================== NAVIGATION & HELPERS ====================
+    // NAV & UTILS
     function navigateSection(sec) {
-      appState.activeSection = sec;
-      saveAppState();
-
-      document.getElementById("section-denah").classList.toggle("hidden", sec !== "denah");
-      document.getElementById("section-booking").classList.toggle("hidden", sec !== "booking");
-      document.getElementById("section-list").classList.toggle("hidden", sec !== "list");
-
+      appState.activeSection = sec; saveAppState();
       ["denah", "booking", "list"].forEach(k => {
-        const d = document.getElementById(`nav-btn-${k}`);
-        const m = document.getElementById(`mob-nav-${k}`);
-        if (d) d.className = sec === k ? "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-emeraldDeep-900 shadow-xs transition" : "px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition";
+        document.getElementById(`section-${k}`).classList.toggle("hidden", sec !== k);
+        const d = document.getElementById(`nav-btn-${k}`), m = document.getElementById(`mob-nav-${k}`);
+        if (d) d.className = sec === k ? "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-emeraldDeep-900 shadow-xs" : "px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900";
         if (m) m.className = sec === k ? "flex flex-col items-center gap-0.5 py-1 px-3 rounded-xl text-emeraldDeep-900 font-bold text-[11px]" : "flex flex-col items-center gap-0.5 py-1 px-3 rounded-xl text-slate-500 font-semibold text-[11px]";
       });
-
       if (sec === "booking") refreshAvailableTablesInForm();
       if (sec === "list") renderBookingList();
       renderFloorPlan();
     }
-
     function setAreaViewBox(area) {
-      const boxes = {
-        ALL: "0 0 1120 760",
-        VIP: "25 75 440 220",
-        Indoor: "25 255 445 460",
-        Outdoor: "420 75 260 640",
-        Rooftop: "675 40 430 660"
-      };
+      const boxes = { ALL: "0 0 1120 760", VIP: "25 75 440 220", Indoor: "25 255 445 460", Outdoor: "420 75 260 640", Rooftop: "675 10 430 690" };
       document.getElementById("floor-plan-svg").setAttribute("viewBox", boxes[area] || boxes.ALL);
       ["ALL", "VIP", "Indoor", "Outdoor", "Rooftop"].forEach(k => {
-        document.getElementById(`area-tab-${k}`).className = k === area
-          ? "px-2.5 py-1 rounded-lg text-xs font-bold bg-emeraldDeep-900 text-white whitespace-nowrap"
-          : "px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-cream-200 text-slate-700 whitespace-nowrap";
+        document.getElementById(`area-tab-${k}`).className = k === area ? "px-2.5 py-1 rounded-lg text-xs font-bold bg-emeraldDeep-900 text-white whitespace-nowrap" : "px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-cream-200 text-slate-700 whitespace-nowrap";
       });
     }
-
     function adjustZoom(delta) {
       appState.zoom = Math.max(0.75, Math.min(2.2, Number(((appState.zoom || 1) + delta).toFixed(2))));
       document.getElementById("svg-zoom-inner").style.transform = `scale(${appState.zoom})`;
       document.getElementById("zoom-label").textContent = `${Math.round(appState.zoom * 100)}%`;
     }
-
-    function resetZoom() {
-      appState.zoom = 1;
-      setAreaViewBox("ALL");
-      document.getElementById("svg-zoom-inner").style.transform = "scale(1)";
-      document.getElementById("zoom-label").textContent = "100%";
-    }
-
-    function handleLiveFilterChange() {
-      renderAll();
-    }
-
+    function resetZoom() { appState.zoom = 1; setAreaViewBox("ALL"); document.getElementById("svg-zoom-inner").style.transform = "scale(1)"; document.getElementById("zoom-label").textContent = "100%"; }
+    function handleLiveFilterChange() { renderAll(); }
     function showToast(msg, type = "info") {
-      const c = document.getElementById("toast-container");
-      const div = document.createElement("div");
+      const c = document.getElementById("toast-container"), div = document.createElement("div");
       const bg = type === "error" ? "bg-rose-700" : type === "success" ? "bg-emeraldDeep-900" : "bg-slate-900";
-      div.className = `${bg} text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-lg`;
-      div.textContent = msg;
-      c.appendChild(div);
-      setTimeout(() => div.remove(), 2800);
+      div.className = `${bg} text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-lg`; div.textContent = msg;
+      c.appendChild(div); setTimeout(() => div.remove(), 2800);
     }
-
-    function renderAll() {
-      renderFloorPlan();
-      renderInspector();
-      renderStatsAndMini();
-      if (appState.activeSection === "list") renderBookingList();
-    }
+    function escapeXml(s) { return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m])); }
+    function escapeAttr(s) { return escapeXml(s); }
+    function renderAll() { renderFloorPlan(); renderInspector(); renderStatsAndMini(); if (appState.activeSection === "list") renderBookingList(); }
 
     Object.assign(window, {
-      selectLoginRole, pressPinDigit, backspacePinDigit, clearPinInput, toggleDefaultPinHint,
-      submitPinLogin, logoutAndLockApp, openPinSettingsModal, closePinSettingsModal, saveUpdatedPins,
-      toggleQuickLayoutEdit, copyAppLink, navigateSection, setAreaViewBox, adjustZoom, resetZoom,
-      handleLiveFilterChange, handleLayoutProfileChange, cloneCurrentLayoutToEvent, selectTable,
-      startDragTable, undoLayout, redoLayout, addNewTable, updateTableProp, deleteSelectedTable,
-      openNewBookingForm, bookThisTable, resetBookingForm, refreshAvailableTablesInForm,
-      toggleFormTable, handleBookingSubmit, editBooking, quickCheckIn, cancelBooking,
+      selectLoginRole, pressPinDigit, backspacePinDigit, clearPinInput, toggleDefaultPinHint, submitPinLogin,
+      logoutAndLockApp, openPinSettingsModal, closePinSettingsModal, saveUpdatedPins, toggleQuickLayoutEdit,
+      copyAppLink, navigateSection, setAreaViewBox, adjustZoom, resetZoom, handleLiveFilterChange,
+      handleLayoutProfileChange, cloneCurrentLayoutToEvent, selectItem, startDragItem, undoLayout, redoLayout,
+      resetCurrentProfileLayout, addNewTable, addNewSceneElement, updateItemProp, scaleItem, toggleLockItem,
+      deleteSelectedItem, openNewBookingForm, bookThisTable, resetBookingForm, refreshAvailableTablesInForm,
+      toggleFormTable, handleBookingSubmit, editBooking, quickCheckIn, cancelBooking, deleteBookingPermanent,
       renderBookingList, shareSingleReservationTextToWA, shareSingleReservationScreenshotToWA,
       shareBulkReportTextToWA, shareFullMapScreenshotToWA
     });
@@ -1993,17 +1513,11 @@
     });
 
     window.addEventListener("DOMContentLoaded", () => {
-      loadAppState();
-      setupActiveAppLink();
-      checkSessionAuthentication();
+      loadAppState(); setupActiveAppLink(); checkSessionAuthentication();
       const today = new Date().toISOString().split("T")[0];
-      document.getElementById("live-check-date").value = today;
-      document.getElementById("res-date").value = today;
+      document.getElementById("live-check-date").value = today; document.getElementById("res-date").value = today;
       document.getElementById("layout-profile-select").value = appState.activeLayoutProfile || "harian";
-      applyRoleUI();
-      renderAll();
-      navigateSection(appState.activeSection || "denah");
-      initFirebaseRealtimeSync();
+      applyRoleUI(); renderAll(); navigateSection(appState.activeSection || "denah"); initFirebaseRealtimeSync();
     });
   </script>
 </body>
