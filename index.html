@@ -228,6 +228,10 @@
               </defs>
               <rect width="1120" height="760" fill="url(#smallGrid)" />
               <g id="scene-layer"></g>
+              <g id="rooftop-link-layer" class="pointer-events-none">
+                <path d="M 245 48 L 695 48" fill="none" stroke="#64748b" stroke-width="1.8" stroke-dasharray="6,5" />
+                <polygon points="695,48 685,43 685,53" fill="#64748b" />
+              </g>
               <g id="tables-layer"></g>
             </svg>
           </div>
@@ -513,20 +517,21 @@
 
     function createDefaultSceneElements() {
       const items = [
-        { id: "SCN-SHELL", kind: "room", label: "MAIN BUILDING", x: 45, y: 92, w: 400, h: 603, rot: 0, fill: "#ffffff", stroke: "#1c1917", textColor: "#9ca3af", fontSize: 12, shape: "rect", locked: true },
+        { id: "SCN-SHELL", kind: "room", label: "", x: 45, y: 92, w: 400, h: 603, rot: 0, fill: "#ffffff", stroke: "#1c1917", textColor: "#9ca3af", fontSize: 12, shape: "rect", locked: true },
         { id: "SCN-VIP", kind: "room", label: "AREA VIP", x: 45, y: 92, w: 400, h: 178, rot: 0, fill: "#fdfbf7", stroke: "#1c1917", textColor: "#78716c", fontSize: 16, shape: "rect", locked: false },
         { id: "SCN-DAPUR", kind: "room", label: "DAPUR", x: 45, y: 270, w: 160, h: 125, rot: 0, fill: "#f5f5f4", stroke: "#1c1917", textColor: "#57534e", fontSize: 13, shape: "rect", locked: false },
         { id: "SCN-BUFFET", kind: "room", label: "BUFFET", x: 218, y: 282, w: 34, h: 105, rot: 0, fill: "#e7e5e4", stroke: "#44403c", textColor: "#292524", fontSize: 11, shape: "round", locked: false },
         { id: "SCN-WC1", kind: "room", label: "WC", x: 45, y: 510, w: 60, h: 72, rot: 0, fill: "#f5f5f4", stroke: "#1c1917", textColor: "#44403c", fontSize: 12, shape: "rect", locked: false },
         { id: "SCN-WC2", kind: "room", label: "WC", x: 105, y: 510, w: 60, h: 72, rot: 0, fill: "#f5f5f4", stroke: "#1c1917", textColor: "#44403c", fontSize: 12, shape: "rect", locked: false },
         { id: "SCN-GUDANG", kind: "room", label: "GUDANG", x: 45, y: 582, w: 120, h: 113, rot: 0, fill: "#e7e5e4", stroke: "#1c1917", textColor: "#44403c", fontSize: 13, shape: "rect", locked: false },
-        { id: "SCN-OUTDOOR", kind: "room", label: "OUTDOOR TERRACE", x: 445, y: 92, w: 205, h: 603, rot: 0, fill: "#ede9df", stroke: "#57534e", textColor: "#57534e", fontSize: 14, shape: "round", locked: false },
-        { id: "SCN-ROOFTOP", kind: "room", label: "ROOFTOP DECK", x: 695, y: 90, w: 390, h: 605, rot: 0, fill: "#efeae1", stroke: "#5c4033", textColor: "#1b4332", fontSize: 14, shape: "round", locked: false },
+        { id: "SCN-OUTDOOR", kind: "room", label: "OUTDOOR TERRACE", x: 445, y: 92, w: 205, h: 603, rot: 0, fill: "#ede9df", stroke: "#57534e", textColor: "#57534e", fontSize: 14, shape: "terrace_curve", locked: false },
+        { id: "SCN-ROOFTOP", kind: "room", label: "ROOFTOP DECK (LANTAI ATAS)", x: 695, y: 90, w: 390, h: 605, rot: 0, fill: "#efeae1", stroke: "#5c4033", textColor: "#1b4332", fontSize: 13, shape: "round", locked: false },
         { id: "SCN-STAIRS-TOP", kind: "stairs", label: "KE ROOFTOP", x: 135, y: 18, w: 95, h: 62, rot: 0, fill: "#f5f5f4", stroke: "#57534e", textColor: "#1b4332", fontSize: 11, shape: "stairs", locked: false },
         { id: "SCN-STAIRS-MID", kind: "stairs", label: "TANGGA", x: 215, y: 455, w: 96, h: 105, rot: 0, fill: "#f5f5f4", stroke: "#1c1917", textColor: "#1c1917", fontSize: 12, shape: "stairs", locked: false },
         { id: "SCN-STAIRS-RT", kind: "stairs", label: "TANGGA NAIK", x: 710, y: 600, w: 75, h: 80, rot: 0, fill: "#d6d3d1", stroke: "#57534e", textColor: "#292524", fontSize: 10, shape: "stairs", locked: false },
-        { id: "SCN-TXT-INDOOR", kind: "text", label: "AREA INDOOR", x: 230, y: 625, w: 140, h: 28, rot: 0, fill: "transparent", stroke: "transparent", textColor: "#78716c", fontSize: 15, shape: "text", locked: false },
-        { id: "SCN-TXT-FLOW", kind: "text", label: "FLOW: 18:30 Open Gate • 19:00 Dinner • 20:30 Live Music", x: 695, y: 48, w: 390, h: 28, rot: 0, fill: "#fef3c7", stroke: "#d97706", textColor: "#78350f", fontSize: 12, shape: "text", locked: false }
+        { id: "SCN-TXT-INDOOR", kind: "text", label: "AREA INDOOR", x: 225, y: 625, w: 145, h: 28, rot: 0, fill: "transparent", stroke: "transparent", textColor: "#78716c", fontSize: 15, shape: "text", locked: false },
+        { id: "SCN-TXT-RIVER", kind: "text", label: "AREA VIEW SUNGAI", x: 1086, y: 310, w: 28, h: 170, rot: 0, fill: "transparent", stroke: "transparent", textColor: "#4b5563", fontSize: 12, shape: "vertical_text", locked: false },
+        { id: "SCN-TXT-FLOW", kind: "text", label: "FLOW: 18:30 Open Gate • 19:00 Dinner • 20:30 Live Music", x: 695, y: 12, w: 390, h: 28, rot: 0, fill: "#fef3c7", stroke: "#d97706", textColor: "#78350f", fontSize: 12, shape: "text", locked: false }
       ];
       const obj = {};
       items.forEach(i => { obj[i.id] = i; });
@@ -596,8 +601,6 @@
       };
     }
 
-    let appState = createInitialState();
-
     function mergeLayoutsWithDefaults(remoteLayouts) {
       const base = createInitialState().layouts;
       if (!remoteLayouts || typeof remoteLayouts !== "object") return base;
@@ -608,9 +611,18 @@
     function mergeScenesWithDefaults(remoteScenes) {
       const base = createInitialState().scenes;
       if (!remoteScenes || typeof remoteScenes !== "object") return base;
-      Object.keys(base).forEach(k => { if (remoteScenes[k]) base[k] = remoteScenes[k]; });
+      Object.keys(base).forEach(k => {
+        if (remoteScenes[k]) {
+          base[k] = { ...base[k], ...remoteScenes[k] };
+          if (base[k]["SCN-OUTDOOR"] && base[k]["SCN-OUTDOOR"].shape === "round") {
+            base[k]["SCN-OUTDOOR"].shape = "terrace_curve";
+          }
+        }
+      });
       return base;
     }
+
+    let appState = createInitialState();
 
     function loadAppState() {
       try {
@@ -834,7 +846,15 @@
         const stroke = sel ? "#2563eb" : (s.stroke || "#57534e");
         const sw = sel ? 3.5 : (s.kind === "text" ? 1 : 2.2);
         let body = "";
-        if (s.kind === "text") {
+        if (s.shape === "terrace_curve") {
+          const curveX = s.x + s.w;
+          const d = `M ${s.x} ${s.y} L ${curveX - 45} ${s.y} Q ${curveX + 25} ${s.y + s.h * 0.5} ${curveX - 45} ${s.y + s.h} L ${s.x} ${s.y + s.h} Z`;
+          body = `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" />
+                  <text x="${curveX - 18}" y="${cy}" font-family="sans-serif" font-size="${s.fontSize || 13}" font-weight="700" fill="${s.textColor || "#57534e"}" text-anchor="middle" dominant-baseline="middle" transform="rotate(90, ${curveX - 18}, ${cy})">${escapeXml(s.label)}</text>`;
+        } else if (s.shape === "vertical_text") {
+          body = `<rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="4" fill="${fill === "transparent" ? "rgba(255,255,255,0.01)" : fill}" stroke="${sel ? "#2563eb" : "transparent"}" stroke-width="${sw}" />
+                  <text x="${cx}" y="${cy}" font-family="sans-serif" font-size="${s.fontSize || 12}" font-weight="700" fill="${s.textColor || "#4b5563"}" text-anchor="middle" dominant-baseline="middle" transform="rotate(90, ${cx}, ${cy})">${escapeXml(s.label)}</text>`;
+        } else if (s.kind === "text") {
           body = `<rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="6" fill="${fill === "transparent" ? "rgba(255,255,255,0.01)" : fill}" stroke="${sel ? "#2563eb" : stroke}" stroke-width="${sw}" stroke-dasharray="${sel ? "4,2" : "0"}" />
                   <text x="${s.x + 10}" y="${cy}" font-family="sans-serif" font-size="${s.fontSize || 12}" font-weight="700" fill="${s.textColor || "#1f2937"}" dominant-baseline="middle">${escapeXml(s.label)}</text>`;
         } else if (s.shape === "circle") {
@@ -968,7 +988,7 @@
       const item = kind === "table" ? appState.layouts[profile]?.[id] : appState.scenes[profile]?.[id];
       if (!item) return;
       selectItem(kind, id);
-      if (item.locked) { showToast(`${item.label} sedang di-lock`, "info"); return; }
+      if (item.locked) { showToast(`${item.label || item.id} sedang di-lock`, "info"); return; }
       e.preventDefault();
       const p = getSvgPoint(e);
       pushUndo();
@@ -1074,7 +1094,7 @@
       wrap.innerHTML = `
         <div class="space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold text-emeraldDeep-900 truncate">${isTable ? "Meja" : item.kind.toUpperCase()}: ${escapeXml(item.label)}</span>
+            <span class="text-xs font-bold text-emeraldDeep-900 truncate">${isTable ? "Meja" : item.kind.toUpperCase()}: ${escapeXml(item.label || item.id)}</span>
             <div class="flex items-center gap-2 shrink-0">
               <button type="button" onclick="toggleLockItem('${kind}','${item.id}')" class="px-2 py-0.5 rounded text-[11px] font-bold ${item.locked ? "bg-amber-200 text-amber-950" : "bg-slate-100 text-slate-700"}">${item.locked ? "🔒 Locked" : "🔓 Unlock"}</button>
               <button type="button" onclick="deleteSelectedItem('${kind}','${item.id}')" class="text-xs font-bold text-rose-600 hover:underline">Hapus</button>
@@ -1092,10 +1112,12 @@
               <select onchange="updateItemProp('${kind}','${item.id}','shape',this.value)" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs bg-white">
                 <option value="rect" ${item.shape === "rect" ? "selected" : ""}>Persegi</option>
                 <option value="round" ${item.shape === "round" ? "selected" : ""}>Sudut Tumpul</option>
+                <option value="terrace_curve" ${item.shape === "terrace_curve" ? "selected" : ""}>Teras Melengkung</option>
                 <option value="circle" ${item.shape === "circle" ? "selected" : ""}>Bundar</option>
                 <option value="stairs" ${item.shape === "stairs" ? "selected" : ""}>Tangga</option>
                 <option value="stool" ${item.shape === "stool" ? "selected" : ""}>Bar Stool</option>
                 <option value="text" ${item.shape === "text" ? "selected" : ""}>Teks Box</option>
+                <option value="vertical_text" ${item.shape === "vertical_text" ? "selected" : ""}>Teks Vertikal</option>
               </select>
             </div>
             ${isTable ? `
