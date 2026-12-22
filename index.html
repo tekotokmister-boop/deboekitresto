@@ -128,7 +128,7 @@
             </span>
           </div>
           <div class="flex items-center gap-2 mt-0.5 flex-wrap">
-            <span id="header-seat-summary" class="text-[11px] font-bold text-emeraldDeep-900 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-lg">Kursi: 112 • High Chair: 38/38 • Sewaan: 30/30</span>
+            <span id="header-seat-summary" class="text-[11px] font-bold text-emeraldDeep-900 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-lg">Kursi: 112 • High Chair: 38/38 • Tambahan: 30/30</span>
             <button type="button" onclick="copyGuestLink()" class="staff-only text-[10px] font-bold px-1.5 py-0.5 rounded bg-cream-100 hover:bg-cream-200 text-slate-700">Salin Link Tamu</button>
           </div>
         </div>
@@ -199,7 +199,7 @@
         </div>
       </div>
       <div class="bg-white rounded-2xl border border-amber-200/80 px-3.5 py-2.5 shadow-2xs">
-        <p class="text-[11px] font-semibold text-amber-900">Kursi Sewaan (Tersedia)</p>
+        <p class="text-[11px] font-semibold text-amber-900">Kursi Tambahan (Tersedia)</p>
         <div class="flex items-baseline gap-1 mt-0.5">
           <p id="kpi-rental-avail" class="text-xl font-extrabold text-amber-800">30</p>
           <span id="kpi-rental-total" class="text-[11px] text-slate-500 font-semibold">/ 30 kursi</span>
@@ -317,7 +317,7 @@
                 <input type="number" id="cfg-hc-total" min="0" max="500" onchange="updateSeatInventoryConfig()" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-bold" />
               </div>
               <div>
-                <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Kursi Sewaan</label>
+                <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Kursi Tambahan</label>
                 <input type="number" id="cfg-rental-total" min="0" max="500" onchange="updateSeatInventoryConfig()" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-bold" />
               </div>
             </div>
@@ -783,7 +783,7 @@
       copyText(`${base}/?mode=guest`, "Link reservasi tamu disalin!");
     }
 
-    // SEAT INVENTORY (TOTAL KURSI 112, HIGH CHAIR 38, KURSI SEWAAN 30)
+    // SEAT INVENTORY (TOTAL KURSI 112, HIGH CHAIR 38, KURSI TAMBAHAN 30)
     function getSeatAvailability(dateStr, timeStr, excludeBookingId = "") {
       const inv = appState.seatInventory || DEFAULT_SEAT_INVENTORY;
       const totalSeats = Math.max(0, Number(inv.totalSeats ?? DEFAULT_SEAT_INVENTORY.totalSeats));
@@ -1365,7 +1365,7 @@
       document.getElementById("kpi-rental-total").textContent = `/ ${seatAvail.rentalTotal} kursi`;
 
       document.getElementById("header-seat-summary").textContent =
-        `Kursi: ${seatAvail.totalSeats} • High Chair: ${seatAvail.hcAvail}/${seatAvail.hcTotal} • Sewaan: ${seatAvail.rentalAvail}/${seatAvail.rentalTotal}`;
+        `Kursi: ${seatAvail.totalSeats} • High Chair: ${seatAvail.hcAvail}/${seatAvail.hcTotal} • Tambahan: ${seatAvail.rentalAvail}/${seatAvail.rentalTotal}`;
     }
 
     // DRAG & EDIT
@@ -1798,7 +1798,7 @@
       const report = [
         `*REPORT RESERVASI — de BOEKIT*`,
         `Tanggal: *${dateF}*`,
-        `Total Kursi: *${seatAvail.totalSeats}* • High Chair: *${seatAvail.hcAvail}/${seatAvail.hcTotal}* • Sewaan: *${seatAvail.rentalAvail}/${seatAvail.rentalTotal}*`,
+        `Total Kursi: *${seatAvail.totalSeats}* • High Chair: *${seatAvail.hcAvail}/${seatAvail.hcTotal}* • Tambahan: *${seatAvail.rentalAvail}/${seatAvail.rentalTotal}*`,
         `Total: *${activeRows.length} booking (${totalPax} tamu)* | Tagihan: *${formatRupiah(totalBill)}* | DP: *${formatRupiah(totalPaid)}*`,
         `---`,
         ...lines
