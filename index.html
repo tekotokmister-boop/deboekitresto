@@ -128,7 +128,7 @@
             </span>
           </div>
           <div class="flex items-center gap-2 mt-0.5 flex-wrap">
-            <span id="header-seat-summary" class="text-[11px] font-bold text-emeraldDeep-900 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-lg">Kursi: 0 • High Chair: 38 • Sewaan: 30</span>
+            <span id="header-seat-summary" class="text-[11px] font-bold text-emeraldDeep-900 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-lg">Kursi: 112 • High Chair: 38/38 • Sewaan: 30/30</span>
             <button type="button" onclick="copyGuestLink()" class="staff-only text-[10px] font-bold px-1.5 py-0.5 rounded bg-cream-100 hover:bg-cream-200 text-slate-700">Salin Link Tamu</button>
           </div>
         </div>
@@ -169,7 +169,7 @@
     </div>
   </header>
 
-  <!-- KPI SUMMARY CARDS (RESTORED + HIGH CHAIR 38 & KURSI SEWAAN 30) -->
+  <!-- KPI SUMMARY CARDS -->
   <div class="max-w-7xl w-full mx-auto px-3 sm:px-6 pt-3">
     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
       <div class="bg-white rounded-2xl border border-cream-200 px-3.5 py-2.5 shadow-2xs">
@@ -185,10 +185,10 @@
         <p id="kpi-busy-units" class="text-xl font-extrabold text-amber-600 mt-0.5">0</p>
       </div>
       <div class="bg-white rounded-2xl border border-cream-200 px-3.5 py-2.5 shadow-2xs">
-        <p class="text-[11px] font-medium text-slate-500">Booking Hari Ini</p>
-        <div class="flex items-baseline gap-1.5 mt-0.5">
-          <p id="kpi-bookings-today" class="text-xl font-extrabold text-slate-900">0</p>
-          <span id="kpi-pax-today" class="text-[11px] text-slate-400 font-semibold">(0 tamu)</span>
+        <p class="text-[11px] font-medium text-slate-500">Jumlah Kursi</p>
+        <div class="flex items-baseline gap-1 mt-0.5">
+          <p id="kpi-total-seats" class="text-xl font-extrabold text-slate-900">112</p>
+          <span class="text-[11px] text-slate-400 font-semibold">kursi</span>
         </div>
       </div>
       <div class="bg-white rounded-2xl border border-emerald-200/80 px-3.5 py-2.5 shadow-2xs">
@@ -304,16 +304,20 @@
             <button type="button" onclick="addNewSceneElement('text')" class="col-span-2 py-2 px-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold">+ Teks Flow Acara / Label</button>
           </div>
 
-          <!-- STOK KURSI TAMBAHAN (STAF/ADMIN) -->
+          <!-- STOK KURSI (STAF/ADMIN) -->
           <div class="border-t border-cream-200 pt-3 space-y-2">
-            <p class="text-[11px] font-extrabold text-slate-800">Stok Kursi Tambahan (Sinkron Firebase)</p>
-            <div class="grid grid-cols-2 gap-2">
+            <p class="text-[11px] font-extrabold text-slate-800">Stok Kursi (Sinkron Firebase)</p>
+            <div class="grid grid-cols-3 gap-2">
               <div>
-                <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Total High Chair</label>
+                <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Total Kursi</label>
+                <input type="number" id="cfg-total-seats" min="0" max="1000" onchange="updateSeatInventoryConfig()" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-bold" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 mb-0.5">High Chair</label>
                 <input type="number" id="cfg-hc-total" min="0" max="500" onchange="updateSeatInventoryConfig()" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-bold" />
               </div>
               <div>
-                <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Total Kursi Sewaan</label>
+                <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Kursi Sewaan</label>
                 <input type="number" id="cfg-rental-total" min="0" max="500" onchange="updateSeatInventoryConfig()" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-bold" />
               </div>
             </div>
@@ -370,17 +374,6 @@
                 <label class="block text-[11px] font-bold text-slate-700 mb-1">Staff</label>
                 <input type="number" id="res-pax-staff" min="0" value="0" oninput="syncPricingAndPax(true)" class="w-full px-2 py-2 rounded-xl border border-slate-300 text-xs font-bold" />
                 <p class="text-[9.5px] text-slate-500 mt-0.5">@ Rp 119.700</p>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-2">
-              <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">Butuh High Chair</label>
-                <input type="number" id="res-hc-qty" min="0" value="0" oninput="updateSeatAvailabilityPreview()" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold" />
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">Butuh Kursi Sewaan</label>
-                <input type="number" id="res-rental-qty" min="0" value="0" oninput="updateSeatAvailabilityPreview()" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold" />
               </div>
             </div>
 
@@ -625,10 +618,10 @@
     };
 
     const PRICES = { adult: 199500, child: 99750, staff: 119700 };
-    const DEFAULT_SEAT_INVENTORY = { highChairTotal: 38, rentalChairTotal: 30 };
+    const DEFAULT_SEAT_INVENTORY = { totalSeats: 112, highChairTotal: 38, rentalChairTotal: 30 };
 
     const FB_ROOT = "deboekit_reservasi";
-    const STORAGE_KEY = "deboekit_riverside_app_v5";
+    const STORAGE_KEY = "deboekit_riverside_app_v6";
     const VENUE_PHOTO_STORAGE_KEY = "deboekit_venue_photos_v1";
     const SESSION_ROLE_KEY = "deboekit_auth_role_session_v2";
     const DEFAULT_PINS = { front_office: "1234", admin: "9999" };
@@ -754,13 +747,14 @@
 
     function loadAppState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("deboekit_riverside_app_v4");
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("deboekit_riverside_app_v5");
         if (raw) {
           const parsed = JSON.parse(raw);
           appState = { ...createInitialState(), ...parsed };
           appState.layouts = mergeLayoutsWithDefaults(parsed.layouts);
           appState.scenes = mergeScenesWithDefaults(parsed.scenes);
           appState.seatInventory = { ...DEFAULT_SEAT_INVENTORY, ...(parsed.seatInventory || {}) };
+          if (appState.seatInventory.totalSeats == null) appState.seatInventory.totalSeats = 112;
           if (!appState.pins?.front_office || !appState.pins?.admin) appState.pins = { ...DEFAULT_PINS };
         } else {
           appState = createInitialState();
@@ -789,9 +783,10 @@
       copyText(`${base}/?mode=guest`, "Link reservasi tamu disalin!");
     }
 
-    // SEAT INVENTORY (HIGH CHAIR 38 & KURSI SEWAAN 30)
+    // SEAT INVENTORY (TOTAL KURSI 112, HIGH CHAIR 38, KURSI SEWAAN 30)
     function getSeatAvailability(dateStr, timeStr, excludeBookingId = "") {
       const inv = appState.seatInventory || DEFAULT_SEAT_INVENTORY;
+      const totalSeats = Math.max(0, Number(inv.totalSeats ?? DEFAULT_SEAT_INVENTORY.totalSeats));
       const hcTotal = Math.max(0, Number(inv.highChairTotal ?? DEFAULT_SEAT_INVENTORY.highChairTotal));
       const rentalTotal = Math.max(0, Number(inv.rentalChairTotal ?? DEFAULT_SEAT_INVENTORY.rentalChairTotal));
       let hcUsed = 0, rentalUsed = 0;
@@ -804,6 +799,7 @@
         }
       }
       return {
+        totalSeats,
         hcTotal,
         hcUsed,
         hcAvail: Math.max(0, hcTotal - hcUsed),
@@ -814,13 +810,14 @@
     }
 
     function updateSeatInventoryConfig() {
+      const totalSeats = Math.max(0, Number(document.getElementById("cfg-total-seats").value || 0));
       const hc = Math.max(0, Number(document.getElementById("cfg-hc-total").value || 0));
       const rental = Math.max(0, Number(document.getElementById("cfg-rental-total").value || 0));
-      appState.seatInventory = { highChairTotal: hc, rentalChairTotal: rental };
+      appState.seatInventory = { totalSeats, highChairTotal: hc, rentalChairTotal: rental };
       saveAppState();
       syncSeatInventoryToFirebase();
       renderKPIAndSeatSummary();
-      showToast("Stok kursi tambahan diperbarui", "success");
+      showToast("Stok kursi diperbarui", "success");
     }
 
     function updateSeatAvailabilityPreview() {
@@ -1005,6 +1002,7 @@
           const val = snap.val();
           if (!val) { set(seatInvRef, appState.seatInventory).catch(() => {}); return; }
           appState.seatInventory = { ...DEFAULT_SEAT_INVENTORY, ...val };
+          if (val.totalSeats == null) appState.seatInventory.totalSeats = 112;
           syncSeatInventoryInputs();
           saveAppState();
           renderKPIAndSeatSummary();
@@ -1063,8 +1061,10 @@
     function syncSeatInventoryToFirebase() { if (fbDb) set(ref(fbDb, `${FB_ROOT}/config/seatInventory`), appState.seatInventory).catch(() => {}); }
 
     function syncSeatInventoryInputs() {
+      const tsEl = document.getElementById("cfg-total-seats");
       const hcEl = document.getElementById("cfg-hc-total");
       const rEl = document.getElementById("cfg-rental-total");
+      if (tsEl) tsEl.value = appState.seatInventory?.totalSeats ?? DEFAULT_SEAT_INVENTORY.totalSeats;
       if (hcEl) hcEl.value = appState.seatInventory?.highChairTotal ?? DEFAULT_SEAT_INVENTORY.highChairTotal;
       if (rEl) rEl.value = appState.seatInventory?.rentalChairTotal ?? DEFAULT_SEAT_INVENTORY.rentalChairTotal;
     }
@@ -1344,33 +1344,28 @@
       const dateVal = document.getElementById("live-check-date").value;
       const timeVal = document.getElementById("live-check-time").value;
 
-      let totalUnits = 0, availUnits = 0, busyUnits = 0, totalSeats = 0;
+      let totalUnits = 0, availUnits = 0, busyUnits = 0;
       tables.forEach(t => {
         if (t.status === "inactive") return;
         totalUnits++;
-        totalSeats += Number(t.capacity || 0);
         const st = getTableStatus(t.id, dateVal, timeVal);
         if (st.code === "available") availUnits++;
         else busyUnits++;
       });
-
-      const bookingsToday = Object.values(appState.reservations || {}).filter(r => r.date === dateVal && r.status !== "Dibatalkan");
-      const paxToday = bookingsToday.reduce((s, r) => s + Number(r.pax || 0), 0);
 
       const seatAvail = getSeatAvailability(dateVal, timeVal, document.getElementById("edit-booking-id")?.value || "");
 
       document.getElementById("kpi-total-units").textContent = totalUnits;
       document.getElementById("kpi-available-units").textContent = availUnits;
       document.getElementById("kpi-busy-units").textContent = busyUnits;
-      document.getElementById("kpi-bookings-today").textContent = bookingsToday.length;
-      document.getElementById("kpi-pax-today").textContent = `(${paxToday} tamu)`;
+      document.getElementById("kpi-total-seats").textContent = seatAvail.totalSeats;
       document.getElementById("kpi-hc-avail").textContent = seatAvail.hcAvail;
       document.getElementById("kpi-hc-total").textContent = `/ ${seatAvail.hcTotal} kursi`;
       document.getElementById("kpi-rental-avail").textContent = seatAvail.rentalAvail;
       document.getElementById("kpi-rental-total").textContent = `/ ${seatAvail.rentalTotal} kursi`;
 
       document.getElementById("header-seat-summary").textContent =
-        `Kursi: ${totalSeats} • High Chair: ${seatAvail.hcAvail}/${seatAvail.hcTotal} • Sewaan: ${seatAvail.rentalAvail}/${seatAvail.rentalTotal}`;
+        `Kursi: ${seatAvail.totalSeats} • High Chair: ${seatAvail.hcAvail}/${seatAvail.hcTotal} • Sewaan: ${seatAvail.rentalAvail}/${seatAvail.rentalTotal}`;
     }
 
     // DRAG & EDIT
@@ -1577,8 +1572,6 @@
       document.getElementById("reservation-form").reset();
       document.getElementById("res-date").value = document.getElementById("live-check-date").value;
       document.getElementById("res-time").value = document.getElementById("live-check-time").value;
-      document.getElementById("res-hc-qty").value = 0;
-      document.getElementById("res-rental-qty").value = 0;
       document.getElementById("booking-conflict-alert").classList.add("hidden");
       formSelectedTableIds.clear();
       syncPricingAndPax(true); toggleSubmitByTnc(); renderSelectedTablesPills(); renderAll();
@@ -1605,18 +1598,6 @@
         }
       }
 
-      const highChairQty = Math.max(0, Number(document.getElementById("res-hc-qty").value || 0));
-      const rentalChairQty = Math.max(0, Number(document.getElementById("res-rental-qty").value || 0));
-      const seatAvail = getSeatAvailability(date, time, editId);
-      if (highChairQty > seatAvail.hcAvail) {
-        alertBox.textContent = `Stok High Chair tidak cukup (tersedia ${seatAvail.hcAvail} dari ${seatAvail.hcTotal} kursi).`;
-        alertBox.classList.remove("hidden"); return;
-      }
-      if (rentalChairQty > seatAvail.rentalAvail) {
-        alertBox.textContent = `Stok Kursi Sewaan tidak cukup (tersedia ${seatAvail.rentalAvail} dari ${seatAvail.rentalTotal} kursi).`;
-        alertBox.classList.remove("hidden"); return;
-      }
-
       const paxAdult = Math.max(0, Number(document.getElementById("res-pax-adult").value || 0));
       const paxChild = Math.max(0, Number(document.getElementById("res-pax-child").value || 0));
       const paxStaff = Math.max(0, Number(document.getElementById("res-pax-staff").value || 0));
@@ -1630,7 +1611,6 @@
         guestPhone: document.getElementById("res-guest-phone").value.trim(),
         date, time, duration,
         paxAdult, paxChild, paxStaff, pax: paxAdult + paxChild + paxStaff,
-        highChairQty, rentalChairQty,
         totalBill,
         event: document.getElementById("res-event").value,
         tableIds: selectedIds,
@@ -1662,7 +1642,6 @@
           <p>${r.date} • ${r.time} WITA (${r.duration} jam) • ${r.event}</p>
           <p>Unit/Meja: <strong>${(r.tableIds || []).join(", ")}</strong></p>
           <p>Rincian Tamu: <strong>${r.paxAdult || 0} Dewasa</strong>, ${r.paxChild || 0} Anak, ${r.paxStaff || 0} Staff (Total ${r.pax})</p>
-          <p>Kursi Tambahan: High Chair <strong>${r.highChairQty || 0}</strong> • Sewaan <strong>${r.rentalChairQty || 0}</strong></p>
           <p>Total Tagihan: <strong>${formatRupiah(bill)}</strong></p>
           <p>Pembayaran: <strong>${r.paymentMethod}</strong> — ${r.paymentStatus} (${formatRupiah(r.paymentAmount)}) • Sisa: <strong>${formatRupiah(rem)}</strong></p>
         </div>
@@ -1698,7 +1677,6 @@
       row("Jenis Event", r.event);
       row("Meja / Kursi", (r.tableIds || []).join(", "));
       row("Rincian Tamu", `${r.paxAdult || 0} Dewasa, ${r.paxChild || 0} Anak Kecil, ${r.paxStaff || 0} Staff (Total ${r.pax} orang)`);
-      row("Kursi Tambahan", `High Chair: ${r.highChairQty || 0} | Kursi Sewaan: ${r.rentalChairQty || 0}`);
       row("Rincian Harga", `Dws ${formatRupiah(br.adultTotal)} | Anak ${formatRupiah(br.childTotal)} | Staff ${formatRupiah(br.staffTotal)}`);
       row("Total Tagihan", formatRupiah(totalBill));
       row("Pembayaran", `${r.paymentMethod} — ${r.paymentStatus} (${formatRupiah(r.paymentAmount)}) | Sisa: ${formatRupiah(rem)}`);
@@ -1750,8 +1728,6 @@
       document.getElementById("res-pax-adult").value = r.paxAdult ?? r.pax ?? 2;
       document.getElementById("res-pax-child").value = r.paxChild ?? 0;
       document.getElementById("res-pax-staff").value = r.paxStaff ?? 0;
-      document.getElementById("res-hc-qty").value = r.highChairQty ?? 0;
-      document.getElementById("res-rental-qty").value = r.rentalChairQty ?? 0;
       syncPricingAndPax(false);
       document.getElementById("res-event").value = r.event || "Reservasi Harian";
       document.getElementById("res-payment-method").value = r.paymentMethod || "Transfer BRI";
@@ -1787,7 +1763,6 @@
         `• Tanggal & Jam: ${r.date} pukul ${r.time} WITA (${r.duration} jam)`,
         `• Unit/Meja: *${(r.tableIds || []).join(", ")}*`,
         `• Rincian Tamu: ${r.paxAdult || 0} Dewasa, ${r.paxChild || 0} Anak, ${r.paxStaff || 0} Staff (Total ${r.pax})`,
-        `• Kursi Tambahan: High Chair ${r.highChairQty || 0} • Sewaan ${r.rentalChairQty || 0}`,
         `• Total Tagihan: *${formatRupiah(bill)}*`,
         `• Pembayaran: *${r.paymentMethod}* — ${r.paymentStatus} (${formatRupiah(r.paymentAmount)}) | Sisa: *${formatRupiah(rem)}*`,
         `• Rekening BRI: 211201211201561 (PT. Deboekit Indah Riverside)`,
@@ -1819,11 +1794,11 @@
       const totalBill = activeRows.reduce((s, r) => s + Number(r.totalBill ?? computePricingBreakdown(r.paxAdult, r.paxChild, r.paxStaff).total), 0);
       const totalPaid = activeRows.reduce((s, r) => s + Number(r.paymentAmount || 0), 0);
       const seatAvail = getSeatAvailability(dateF, document.getElementById("live-check-time").value);
-      const lines = activeRows.map((r, i) => `${i + 1}. *${r.time}* | *${r.guestName}* (${r.paxAdult || 0}D/${r.paxChild || 0}A/${r.paxStaff || 0}S) → *${(r.tableIds || []).join(", ")}* [HC:${r.highChairQty || 0}/Sewa:${r.rentalChairQty || 0}] [${r.paymentStatus} ${formatRupiah(r.paymentAmount)}]`);
+      const lines = activeRows.map((r, i) => `${i + 1}. *${r.time}* | *${r.guestName}* (${r.paxAdult || 0}D/${r.paxChild || 0}A/${r.paxStaff || 0}S) → *${(r.tableIds || []).join(", ")}* [${r.paymentStatus} ${formatRupiah(r.paymentAmount)}]`);
       const report = [
         `*REPORT RESERVASI — de BOEKIT*`,
         `Tanggal: *${dateF}*`,
-        `Kursi Tambahan Tersedia: High Chair *${seatAvail.hcAvail}/${seatAvail.hcTotal}* • Sewaan *${seatAvail.rentalAvail}/${seatAvail.rentalTotal}*`,
+        `Total Kursi: *${seatAvail.totalSeats}* • High Chair: *${seatAvail.hcAvail}/${seatAvail.hcTotal}* • Sewaan: *${seatAvail.rentalAvail}/${seatAvail.rentalTotal}*`,
         `Total: *${activeRows.length} booking (${totalPax} tamu)* | Tagihan: *${formatRupiah(totalBill)}* | DP: *${formatRupiah(totalPaid)}*`,
         `---`,
         ...lines
@@ -1878,7 +1853,7 @@
               <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badge}">${r.status}</span>
               <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${payBadge}">${r.paymentMethod}: ${r.paymentStatus}</span>
             </div>
-            <p class="text-xs text-slate-600">Meja: <strong>${(r.tableIds || []).join(", ")}</strong> • ${r.paxAdult || 0} Dewasa, ${r.paxChild || 0} Anak, ${r.paxStaff || 0} Staff (Total ${r.pax}) • HC: <strong>${r.highChairQty || 0}</strong> • Sewaan: <strong>${r.rentalChairQty || 0}</strong> • Tagihan: <strong>${formatRupiah(bill)}</strong></p>
+            <p class="text-xs text-slate-600">Meja: <strong>${(r.tableIds || []).join(", ")}</strong> • ${r.paxAdult || 0} Dewasa, ${r.paxChild || 0} Anak, ${r.paxStaff || 0} Staff (Total ${r.pax}) • Tagihan: <strong>${formatRupiah(bill)}</strong></p>
           </div>
           <div class="flex items-center gap-1.5 flex-wrap shrink-0">
             <button type="button" onclick="generateInvoicePDF('${r.id}')" class="px-2.5 py-1.5 rounded-lg bg-emeraldDeep-900 text-white text-xs font-bold">PDF</button>
