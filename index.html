@@ -501,7 +501,7 @@
     <!-- SECTION 2: DAFTAR & REPORT WA (STAF ONLY) -->
     <section id="section-list" class="hidden staff-only">
       <div class="bg-white rounded-2xl border border-cream-200 shadow-xs p-4 sm:p-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
           <div>
             <h2 class="font-serif text-lg font-bold text-emeraldDeep-950">Daftar &amp; Report Reservasi</h2>
             <p class="text-xs text-slate-500">Unduh Invoice PDF, bagikan laporan WA, dan kelola kehadiran tamu</p>
@@ -512,8 +512,14 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-4">
+        <!-- QUICK-JUMP TANGGAL OTOMATIS -->
+        <div id="date-quick-chips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-3 border-b border-cream-100"></div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-6 gap-2 mb-4">
           <input type="text" id="search-booking-input" oninput="renderBookingList()" placeholder="Cari nama / HP / meja..." class="col-span-2 px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+          <select id="list-filter-date" onchange="handleListDateFilterChange()" class="px-2.5 py-2 rounded-xl border border-slate-300 text-xs bg-white font-semibold">
+            <option value="ALL">Semua Tanggal</option>
+          </select>
           <select id="list-filter-area" onchange="renderBookingList()" class="px-2.5 py-2 rounded-xl border border-slate-300 text-xs bg-white">
             <option value="ALL">Semua Area</option>
             <option value="VIP">VIP</option>
@@ -640,6 +646,7 @@
     let isQuickLayoutEditMode = false, highlightedTableIdsForSS = [];
     let pendingVenueUploadKey = null;
     let venuePhotos = { vip: "", indoor: "", outdoor: "", rooftop: "" };
+    let listDateFilter = "ALL";
 
     function createDefaultSceneElements() {
       const items = [
@@ -783,6 +790,14 @@
       copyText(`${base}/?mode=guest`, "Link reservasi tamu disalin!");
     }
 
+    function writeFirebase(path, value, label = "Firebase") {
+      if (!fbDb || isApplyingRemoteSnapshot) return;
+      set(ref(fbDb, `${FB_ROOT}/${path}`), value).catch((err) => {
+        console.error(`Firebase write error (${path}):`, err);
+        showToast(`Gagal sinkron ${label}: ${err?.code || "cek rules/koneksi"}`, "error");
+      });
+    }
+
     // SEAT INVENTORY (TOTAL KURSI 112, HIGH CHAIR 38, KURSI TAMBAHAN 30)
     function getSeatAvailability(dateStr, timeStr, excludeBookingId = "") {
       const inv = appState.seatInventory || DEFAULT_SEAT_INVENTORY;
@@ -912,7 +927,7 @@
         const dataUrl = await compressImageToDataUrl(file, 900, 0.72);
         venuePhotos[key] = dataUrl;
         localStorage.setItem(VENUE_PHOTO_STORAGE_KEY, JSON.stringify(venuePhotos));
-        if (fbDb) await set(ref(fbDb, `${FB_ROOT}/venuePhotos/${key}`), dataUrl).catch(() => {});
+        writeFirebase(`venuePhotos/${key}`, dataUrl, "Foto Venue");
         renderVenueGallery();
         showToast(`Foto ${key.toUpperCase()} tersimpan`, "success");
       } catch (_) {
@@ -924,7 +939,7 @@
       if (!confirm(`Hapus foto kustom ${key.toUpperCase()} dan kembali ke bawaan?`)) return;
       venuePhotos[key] = "";
       localStorage.setItem(VENUE_PHOTO_STORAGE_KEY, JSON.stringify(venuePhotos));
-      if (fbDb) set(ref(fbDb, `${FB_ROOT}/venuePhotos/${key}`), "").catch(() => {});
+      writeFirebase(`venuePhotos/${key}`, "", "Foto Venue");
       renderVenueGallery();
       showToast(`Foto ${key.toUpperCase()} direset`, "info");
     }
@@ -992,7 +1007,7 @@
         const pinsRef = ref(fbDb, `${FB_ROOT}/config/pins`);
         onValue(pinsRef, (snap) => {
           const val = snap.val();
-          if (!val?.front_office || !val?.admin) { set(pinsRef, appState.pins).catch(() => {}); return; }
+          if (!val?.front_office || !val?.admin) { writeFirebase("config/pins", appState.pins, "PIN"); return; }
           appState.pins = { front_office: String(val.front_office), admin: String(val.admin) };
           saveAppState();
         });
@@ -1000,7 +1015,7 @@
         const seatInvRef = ref(fbDb, `${FB_ROOT}/config/seatInventory`);
         onValue(seatInvRef, (snap) => {
           const val = snap.val();
-          if (!val) { set(seatInvRef, appState.seatInventory).catch(() => {}); return; }
+          if (!val) { writeFirebase("config/seatInventory", appState.seatInventory, "Stok Kursi"); return; }
           appState.seatInventory = { ...DEFAULT_SEAT_INVENTORY, ...val };
           if (val.totalSeats == null) appState.seatInventory.totalSeats = 112;
           syncSeatInventoryInputs();
@@ -1011,7 +1026,7 @@
         const layoutsRef = ref(fbDb, `${FB_ROOT}/layouts`);
         onValue(layoutsRef, (snap) => {
           const val = snap.val();
-          if (!val) { set(layoutsRef, appState.layouts).catch(() => {}); return; }
+          if (!val) { writeFirebase("layouts", appState.layouts, "Layout"); return; }
           isApplyingRemoteSnapshot = true;
           appState.layouts = mergeLayoutsWithDefaults(val);
           saveAppState();
@@ -1022,7 +1037,7 @@
         const scenesRef = ref(fbDb, `${FB_ROOT}/scenes`);
         onValue(scenesRef, (snap) => {
           const val = snap.val();
-          if (!val) { set(scenesRef, appState.scenes).catch(() => {}); return; }
+          if (!val) { writeFirebase("scenes", appState.scenes, "Scene"); return; }
           isApplyingRemoteSnapshot = true;
           appState.scenes = mergeScenesWithDefaults(val);
           saveAppState();
@@ -1054,11 +1069,11 @@
       }
     }
 
-    function syncLayoutsToFirebase() { if (fbDb && !isApplyingRemoteSnapshot) set(ref(fbDb, `${FB_ROOT}/layouts`), appState.layouts).catch(() => {}); }
-    function syncScenesToFirebase() { if (fbDb && !isApplyingRemoteSnapshot) set(ref(fbDb, `${FB_ROOT}/scenes`), appState.scenes).catch(() => {}); }
-    function syncReservationsToFirebase() { if (fbDb && !isApplyingRemoteSnapshot) set(ref(fbDb, `${FB_ROOT}/reservations`), appState.reservations).catch(() => {}); }
-    function syncPinsToFirebase() { if (fbDb) set(ref(fbDb, `${FB_ROOT}/config/pins`), appState.pins).catch(() => {}); }
-    function syncSeatInventoryToFirebase() { if (fbDb) set(ref(fbDb, `${FB_ROOT}/config/seatInventory`), appState.seatInventory).catch(() => {}); }
+    function syncLayoutsToFirebase() { writeFirebase("layouts", appState.layouts, "Layout"); }
+    function syncScenesToFirebase() { writeFirebase("scenes", appState.scenes, "Scene"); }
+    function syncReservationsToFirebase() { writeFirebase("reservations", appState.reservations, "Reservasi"); }
+    function syncPinsToFirebase() { writeFirebase("config/pins", appState.pins, "PIN"); }
+    function syncSeatInventoryToFirebase() { writeFirebase("config/seatInventory", appState.seatInventory, "Stok Kursi"); }
 
     function syncSeatInventoryInputs() {
       const tsEl = document.getElementById("cfg-total-seats");
@@ -1773,31 +1788,87 @@
       const r = appState.reservations[id]; if (!r) return;
       window.open(`https://wa.me/?text=${encodeURIComponent(formatSingleReservationMessage(r))}`, "_blank", "noopener");
     }
+
+    function syncListDateControls() {
+      const sel = document.getElementById("list-filter-date");
+      const chips = document.getElementById("date-quick-chips");
+      if (!sel || !chips) return;
+
+      const allRes = Object.values(appState.reservations || {}).filter(r => r.status !== "Dibatalkan");
+      const counts = {};
+      allRes.forEach(r => { if (r.date) counts[r.date] = (counts[r.date] || 0) + 1; });
+      const dates = Object.keys(counts).sort();
+      const today = new Date().toISOString().split("T")[0];
+
+      if (listDateFilter !== "ALL" && !counts[listDateFilter] && listDateFilter !== today) {
+        listDateFilter = "ALL";
+      }
+
+      sel.innerHTML = `<option value="ALL">Semua Tanggal (${allRes.length})</option>` +
+        dates.map(d => `<option value="${d}">${d} (${counts[d]})</option>`).join("");
+      sel.value = listDateFilter;
+
+      const chipList = [
+        { key: "ALL", label: `Semua (${allRes.length})` },
+        { key: today, label: `Hari Ini${counts[today] ? ` (${counts[today]})` : ""}` },
+        ...dates.filter(d => d !== today).map(d => ({ key: d, label: `${d} (${counts[d]})` }))
+      ];
+
+      chips.innerHTML = chipList.map(c => {
+        const active = listDateFilter === c.key;
+        return `<button type="button" onclick="selectListDateFilter('${c.key}')" class="px-2.5 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition ${active ? "bg-emeraldDeep-900 text-white shadow-2xs" : "bg-cream-100 hover:bg-cream-200 text-slate-700"}">${escapeXml(c.label)}</button>`;
+      }).join("");
+    }
+
+    function selectListDateFilter(dateKey) {
+      listDateFilter = dateKey;
+      const sel = document.getElementById("list-filter-date");
+      if (sel) sel.value = dateKey;
+      if (dateKey !== "ALL") {
+        document.getElementById("live-check-date").value = dateKey;
+        renderKPIAndSeatSummary();
+        renderFloorPlan();
+      }
+      renderBookingList();
+    }
+
+    function handleListDateFilterChange() {
+      const sel = document.getElementById("list-filter-date");
+      listDateFilter = sel ? sel.value : "ALL";
+      if (listDateFilter !== "ALL") {
+        document.getElementById("live-check-date").value = listDateFilter;
+        renderKPIAndSeatSummary();
+        renderFloorPlan();
+      }
+      renderBookingList();
+    }
+
     function getFilteredReservationsForCurrentDate() {
       const q = document.getElementById("search-booking-input")?.value.toLowerCase() || "";
       const areaF = document.getElementById("list-filter-area")?.value || "ALL";
       const eventF = document.getElementById("list-filter-event")?.value || "ALL";
       const statusF = document.getElementById("list-filter-status")?.value || "ALL";
-      const dateF = document.getElementById("live-check-date").value;
       const tables = appState.layouts[appState.activeLayoutProfile] || {};
       return Object.values(appState.reservations || {})
-        .filter(r => r.date === dateF && (statusF === "ALL" || r.status === statusF) && (eventF === "ALL" || r.event === eventF))
+        .filter(r => (listDateFilter === "ALL" || r.date === listDateFilter) && (statusF === "ALL" || r.status === statusF) && (eventF === "ALL" || r.event === eventF))
         .filter(r => areaF === "ALL" || (r.tableIds || []).some(id => tables[id]?.area === areaF))
         .filter(r => !q || r.guestName.toLowerCase().includes(q) || r.guestPhone.toLowerCase().includes(q) || (r.tableIds || []).join(",").toLowerCase().includes(q))
-        .sort((a, b) => a.time.localeCompare(b.time));
+        .sort((a, b) => `${a.date || ""} ${a.time || ""}`.localeCompare(`${b.date || ""} ${b.time || ""}`));
     }
+
     function shareBulkReportTextToWA() {
-      const dateF = document.getElementById("live-check-date").value;
       const activeRows = getFilteredReservationsForCurrentDate().filter(r => r.status !== "Dibatalkan");
       if (!activeRows.length) { showToast("Tidak ada data reservasi aktif", "error"); return; }
+      const dateLabel = listDateFilter === "ALL" ? "Semua Tanggal" : listDateFilter;
+      const refDate = listDateFilter === "ALL" ? (activeRows[0].date || document.getElementById("live-check-date").value) : listDateFilter;
       const totalPax = activeRows.reduce((s, r) => s + Number(r.pax || 0), 0);
       const totalBill = activeRows.reduce((s, r) => s + Number(r.totalBill ?? computePricingBreakdown(r.paxAdult, r.paxChild, r.paxStaff).total), 0);
       const totalPaid = activeRows.reduce((s, r) => s + Number(r.paymentAmount || 0), 0);
-      const seatAvail = getSeatAvailability(dateF, document.getElementById("live-check-time").value);
-      const lines = activeRows.map((r, i) => `${i + 1}. *${r.time}* | *${r.guestName}* (${r.paxAdult || 0}D/${r.paxChild || 0}A/${r.paxStaff || 0}S) → *${(r.tableIds || []).join(", ")}* [${r.paymentStatus} ${formatRupiah(r.paymentAmount)}]`);
+      const seatAvail = getSeatAvailability(refDate, document.getElementById("live-check-time").value);
+      const lines = activeRows.map((r, i) => `${i + 1}. *${r.date}* ${r.time} | *${r.guestName}* (${r.paxAdult || 0}D/${r.paxChild || 0}A/${r.paxStaff || 0}S) → *${(r.tableIds || []).join(", ")}* [${r.paymentStatus} ${formatRupiah(r.paymentAmount)}]`);
       const report = [
         `*REPORT RESERVASI — de BOEKIT*`,
-        `Tanggal: *${dateF}*`,
+        `Filter: *${dateLabel}*`,
         `Total Kursi: *${seatAvail.totalSeats}* • High Chair: *${seatAvail.hcAvail}/${seatAvail.hcTotal}* • Tambahan: *${seatAvail.rentalAvail}/${seatAvail.rentalTotal}*`,
         `Total: *${activeRows.length} booking (${totalPax} tamu)* | Tagihan: *${formatRupiah(totalBill)}* | DP: *${formatRupiah(totalPaid)}*`,
         `---`,
@@ -1837,9 +1908,14 @@
     }
 
     function renderBookingList() {
-      const box = document.getElementById("booking-list-container"), dateF = document.getElementById("live-check-date").value;
+      syncListDateControls();
+      const box = document.getElementById("booking-list-container");
       const rows = getFilteredReservationsForCurrentDate();
-      if (!rows.length) { box.innerHTML = `<p class="text-xs text-slate-400 text-center py-8">Tidak ada reservasi pada ${dateF}.</p>`; return; }
+      if (!rows.length) {
+        const label = listDateFilter === "ALL" ? "semua tanggal" : listDateFilter;
+        box.innerHTML = `<p class="text-xs text-slate-400 text-center py-8">Tidak ada reservasi untuk ${escapeXml(label)}.</p>`;
+        return;
+      }
       const isAdmin = appState.currentRole === "admin";
       box.innerHTML = rows.map(r => {
         const badge = r.status === "Sudah datang" ? "bg-rose-100 text-rose-800" : r.status === "Dibatalkan" ? "bg-slate-200 text-slate-600" : "bg-amber-100 text-amber-800";
@@ -1849,7 +1925,7 @@
           <div class="space-y-1">
             <div class="flex items-center gap-2 flex-wrap">
               <span class="font-mono text-[11px] font-bold text-slate-500">${r.id}</span>
-              <span class="font-bold text-sm text-slate-900">${r.time} • ${escapeXml(r.guestName)}</span>
+              <span class="font-bold text-sm text-slate-900">${escapeXml(r.date || "")} • ${r.time} • ${escapeXml(r.guestName)}</span>
               <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badge}">${r.status}</span>
               <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${payBadge}">${r.paymentMethod}: ${r.paymentStatus}</span>
             </div>
@@ -1898,7 +1974,7 @@
       const c = document.getElementById("toast-container"), div = document.createElement("div");
       const bg = type === "error" ? "bg-rose-700" : type === "success" ? "bg-emeraldDeep-900" : "bg-slate-900";
       div.className = `${bg} text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-lg`; div.textContent = msg;
-      c.appendChild(div); setTimeout(() => div.remove(), 2800);
+      c.appendChild(div); setTimeout(() => div.remove(), 3500);
     }
     function escapeXml(s) { return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m])); }
     function escapeAttr(s) { return escapeXml(s); }
@@ -1914,6 +1990,7 @@
       toggleLockItem, deleteSelectedItem, removeSelectedTable, syncPricingAndPax, syncRemainingBill,
       toggleSubmitByTnc, resetBookingForm, handleBookingSubmit, closeInvoiceModal, generateInvoicePDF,
       editBooking, quickCheckIn, cancelBooking, deleteBookingPermanent, renderBookingList,
+      selectListDateFilter, handleListDateFilterChange,
       shareSingleReservationTextToWA, shareBulkReportTextToWA, shareFullMapScreenshotToWA,
       updateSeatInventoryConfig, updateSeatAvailabilityPreview
     });
