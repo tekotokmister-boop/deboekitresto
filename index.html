@@ -138,8 +138,8 @@
         <span id="active-role-badge" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-emeraldDeep-900 text-white">
           <span id="role-badge-text">Front Office</span>
         </span>
-        <button type="button" id="btn-quick-edit-layout" onclick="toggleQuickLayoutEdit()" class="staff-only px-2.5 py-1.5 rounded-xl text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 transition">Edit Layout: OFF</button>
-        <button type="button" id="btn-admin-pin-modal" onclick="openPinSettingsModal()" class="hidden px-2.5 py-1.5 rounded-xl text-xs font-bold bg-cream-100 hover:bg-cream-200 text-slate-800 transition">PIN</button>
+        <button type="button" id="btn-quick-edit-layout" onclick="toggleQuickLayoutEdit()" class="admin-only hidden px-2.5 py-1.5 rounded-xl text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 transition">Edit Layout: OFF</button>
+        <button type="button" id="btn-admin-pin-modal" onclick="openPinSettingsModal()" class="admin-only hidden px-2.5 py-1.5 rounded-xl text-xs font-bold bg-cream-100 hover:bg-cream-200 text-slate-800 transition">PIN</button>
         <button type="button" onclick="logoutAndLockApp()" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition">Ganti Mode</button>
       </div>
     </div>
@@ -148,7 +148,7 @@
       <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2 flex-wrap w-full sm:w-auto">
           <input type="date" id="live-check-date" onchange="handleLiveFilterChange()" class="px-2.5 py-1.5 rounded-xl border border-cream-200 bg-white text-xs font-semibold text-slate-800" />
-          <input type="time" id="live-check-time" value="19:00" onchange="handleLiveFilterChange()" class="px-2.5 py-1.5 rounded-xl border border-cream-200 bg-white text-xs font-semibold text-slate-800" />
+          <input type="time" id="live-check-time" value="20:00" onchange="handleLiveFilterChange()" class="px-2.5 py-1.5 rounded-xl border border-cream-200 bg-white text-xs font-semibold text-slate-800" />
           <div class="flex items-center gap-1 bg-white border border-cream-200 rounded-xl px-2.5 py-1">
             <span class="text-[11px] text-slate-400 font-medium">Layout:</span>
             <select id="layout-profile-select" onchange="handleLayoutProfileChange(this.value)" class="text-xs font-bold text-emeraldDeep-900 bg-transparent focus:outline-none">
@@ -158,7 +158,7 @@
               <option value="private_event">Private Event</option>
             </select>
           </div>
-          <button type="button" id="btn-clone-layout" onclick="cloneCurrentLayoutToEvent()" class="hidden px-2.5 py-1.5 rounded-xl bg-emeraldDeep-900 text-white text-xs font-bold">Salin ke Event</button>
+          <button type="button" id="btn-clone-layout" onclick="cloneCurrentLayoutToEvent()" class="admin-only hidden px-2.5 py-1.5 rounded-xl bg-emeraldDeep-900 text-white text-xs font-bold">Salin ke Event</button>
         </div>
 
         <nav class="hidden md:flex items-center gap-1 bg-cream-200/70 p-1 rounded-xl">
@@ -177,12 +177,13 @@
         <p id="kpi-total-units" class="text-xl font-extrabold text-slate-900 mt-0.5">0</p>
       </div>
       <div class="bg-white rounded-2xl border border-cream-200 px-3.5 py-2.5 shadow-2xs">
-        <p class="text-[11px] font-medium text-emerald-700">Tersedia (Jam Ini)</p>
+        <p id="kpi-avail-label" class="text-[11px] font-medium text-emerald-700">Tersedia (20:00)</p>
         <p id="kpi-available-units" class="text-xl font-extrabold text-emerald-700 mt-0.5">0</p>
       </div>
       <div class="bg-white rounded-2xl border border-cream-200 px-3.5 py-2.5 shadow-2xs">
-        <p class="text-[11px] font-medium text-amber-700">Reserved / Terisi</p>
+        <p id="kpi-busy-label" class="text-[11px] font-medium text-amber-700">Reserved / Terisi (20:00)</p>
         <p id="kpi-busy-units" class="text-xl font-extrabold text-amber-600 mt-0.5">0</p>
+        <p id="kpi-other-slots-hint" class="text-[10px] text-slate-500 mt-0.5 hidden"></p>
       </div>
       <div class="bg-white rounded-2xl border border-cream-200 px-3.5 py-2.5 shadow-2xs">
         <p class="text-[11px] font-medium text-slate-500">Jumlah Kursi</p>
@@ -214,7 +215,6 @@
     <!-- SECTION 1: DENAH + GALERI VENUE + FORM RESERVASI -->
     <section id="section-denah" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
       <div class="lg:col-span-8 flex flex-col gap-4">
-        <!-- CARD DENAH -->
         <div class="bg-white rounded-2xl border border-cream-200 shadow-xs overflow-hidden flex flex-col">
           <div class="px-3 py-2.5 border-b border-cream-200 flex flex-wrap items-center justify-between gap-2 bg-cream-50/70">
             <div class="flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5">
@@ -264,12 +264,12 @@
           </div>
         </div>
 
-        <!-- GALERI FOTO VENUE (REAL VIEW + UPLOAD) -->
+        <!-- GALERI FOTO VENUE -->
         <div class="bg-white rounded-2xl border border-cream-200 shadow-xs p-4">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div>
               <h2 class="font-serif font-bold text-base text-emeraldDeep-950">Galeri Foto Venue (Real View)</h2>
-              <p class="text-[11px] text-slate-500">Klik foto untuk memperbesar. Admin / Edit Layout bisa upload foto sendiri (sinkron Firebase).</p>
+              <p class="text-[11px] text-slate-500">Klik foto untuk memperbesar. Admin dapat upload/reset foto sendiri (sinkron Firebase).</p>
             </div>
             <input type="file" id="venue-file-input" accept="image/*" class="hidden" onchange="onVenueFileInputChange(event)" />
           </div>
@@ -277,14 +277,13 @@
         </div>
       </div>
 
-      <!-- SIDEBAR KANAN: EDITOR (JIKA ON) + FORM RESERVASI + ATURAN + REKENING -->
+      <!-- SIDEBAR KANAN -->
       <div class="lg:col-span-4 flex flex-col gap-4">
-        <!-- LAYOUT & SCENE EDITOR PANEL -->
-        <div id="editor-tool-panel" class="hidden bg-white rounded-2xl border-2 border-amber-400 shadow-xs p-4 space-y-3">
+        <div id="editor-tool-panel" class="admin-only hidden bg-white rounded-2xl border-2 border-amber-400 shadow-xs p-4 space-y-3">
           <div class="flex items-center justify-between border-b border-cream-200 pb-2 gap-1">
             <div>
               <h2 class="font-bold text-sm text-slate-900">Edit Layout &amp; Flow</h2>
-              <p class="text-[11px] text-slate-500">Meja, kursi, pintu, tangga, ruangan, &amp; teks</p>
+              <p class="text-[11px] text-slate-500">Khusus Admin • Meja, kursi, pintu, tangga, ruangan, &amp; teks</p>
             </div>
             <div class="flex items-center gap-1 flex-wrap justify-end">
               <button type="button" onclick="undoLayout()" class="px-2 py-1 rounded-lg bg-cream-100 hover:bg-cream-200 text-xs font-semibold text-slate-700">Undo</button>
@@ -304,7 +303,6 @@
             <button type="button" onclick="addNewSceneElement('text')" class="col-span-2 py-2 px-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold">+ Teks Flow Acara / Label</button>
           </div>
 
-          <!-- STOK KURSI (STAF/ADMIN) -->
           <div class="border-t border-cream-200 pt-3 space-y-2">
             <p class="text-[11px] font-extrabold text-slate-800">Stok Kursi (Sinkron Firebase)</p>
             <div class="grid grid-cols-3 gap-2">
@@ -333,7 +331,7 @@
           <div class="flex items-center justify-between border-b border-cream-100 pb-2">
             <div>
               <h2 id="booking-form-title" class="font-serif font-bold text-base text-emeraldDeep-950">Form Reservasi</h2>
-              <p class="text-[11px] text-slate-500">Ketuk meja atau kursi pada denah untuk memilih</p>
+              <p class="text-[11px] text-slate-500">Ketuk meja atau kursi pada denah untuk membuka pop-up</p>
             </div>
             <button type="button" onclick="resetBookingForm()" class="text-[11px] font-bold text-slate-500 hover:text-slate-900 underline">Reset</button>
           </div>
@@ -393,7 +391,7 @@
               </div>
               <div>
                 <label class="block text-[11px] font-bold text-slate-700 mb-1">Jam *</label>
-                <input type="time" id="res-time" required value="19:00" onchange="updateSeatAvailabilityPreview()" class="w-full px-2 py-2 rounded-xl border border-slate-300 text-xs font-semibold" />
+                <input type="time" id="res-time" required value="20:00" onchange="updateSeatAvailabilityPreview()" class="w-full px-2 py-2 rounded-xl border border-slate-300 text-xs font-semibold" />
               </div>
             </div>
 
@@ -458,7 +456,6 @@
               <input type="text" id="res-notes" placeholder="Contoh: Dekat railing sungai" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs" />
             </div>
 
-            <!-- INFO REKENING PEMBAYARAN -->
             <div class="p-3 rounded-xl bg-sky-50 border border-sky-200 space-y-1.5 text-[11px]">
               <p class="font-extrabold text-sky-950">Rekening Pembayaran Resmi</p>
               <div class="flex items-center justify-between gap-2 bg-white px-2.5 py-1.5 rounded-lg border border-sky-100">
@@ -471,7 +468,6 @@
               </div>
             </div>
 
-            <!-- SYARAT & KETENTUAN RESERVASI -->
             <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200 space-y-1.5 text-[10.5px] text-amber-950">
               <p class="font-extrabold text-xs">Syarat &amp; Ketentuan Reservasi</p>
               <ol class="list-decimal pl-4 space-y-1 max-h-36 overflow-y-auto pr-1 leading-relaxed">
@@ -512,7 +508,6 @@
           </div>
         </div>
 
-        <!-- QUICK-JUMP TANGGAL OTOMATIS -->
         <div id="date-quick-chips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-3 border-b border-cream-100"></div>
 
         <div class="grid grid-cols-2 sm:grid-cols-6 gap-2 mb-4">
@@ -547,6 +542,21 @@
     </section>
   </main>
 
+  <!-- MODAL POP-UP DETAIL MEJA -->
+  <div id="table-detail-modal" onclick="closeTablePopup()" class="fixed inset-0 z-[82] hidden bg-slate-900/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-cream-200 overflow-hidden">
+      <div class="bg-emeraldDeep-950 px-5 py-4 text-white flex items-center justify-between gap-2">
+        <div>
+          <h3 id="table-popup-title" class="font-serif font-bold text-base">Unit / Meja</h3>
+          <p id="table-popup-subtitle" class="text-[11px] text-emerald-200"></p>
+        </div>
+        <button type="button" onclick="closeTablePopup()" class="text-white text-xl font-bold leading-none px-1">&times;</button>
+      </div>
+      <div id="table-popup-body" class="p-5 space-y-3 text-xs text-slate-700"></div>
+      <div id="table-popup-actions" class="px-5 pb-5 flex flex-wrap gap-2"></div>
+    </div>
+  </div>
+
   <!-- MODAL LIGHTBOX FOTO VENUE -->
   <div id="venue-lightbox-modal" onclick="closeVenueLightbox()" class="fixed inset-0 z-[90] hidden bg-black/80 backdrop-blur-xs flex items-center justify-center p-4">
     <div onclick="event.stopPropagation()" class="w-full max-w-2xl bg-white rounded-2xl overflow-hidden shadow-2xl">
@@ -560,7 +570,7 @@
     </div>
   </div>
 
-  <!-- MODAL INVOICE BERHASIL (TAMU & STAF) -->
+  <!-- MODAL INVOICE BERHASIL -->
   <div id="invoice-success-modal" class="fixed inset-0 z-[85] hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-cream-200 overflow-hidden">
       <div class="bg-emeraldDeep-900 px-5 py-4 text-white flex items-center justify-between">
@@ -582,7 +592,7 @@
   <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-cream-200 px-2 py-1.5 flex items-center justify-around shadow-lg">
     <button type="button" id="mob-nav-denah" onclick="navigateSection('denah')" class="flex flex-col items-center gap-0.5 py-1 px-3 rounded-xl text-emeraldDeep-900 font-bold text-[11px]"><span>Denah &amp; Form</span></button>
     <button type="button" id="mob-nav-list" onclick="navigateSection('list')" class="staff-only flex flex-col items-center gap-0.5 py-1 px-3 rounded-xl text-slate-500 font-semibold text-[11px]"><span>Daftar &amp; WA</span></button>
-    <button type="button" onclick="toggleQuickLayoutEdit()" class="staff-only flex flex-col items-center gap-0.5 py-1 px-3 rounded-xl text-amber-800 font-semibold text-[11px]"><span>Edit Layout</span></button>
+    <button type="button" onclick="toggleQuickLayoutEdit()" class="admin-only hidden flex-col items-center gap-0.5 py-1 px-3 rounded-xl text-amber-800 font-semibold text-[11px]"><span>Edit Layout</span></button>
   </nav>
 
   <!-- PIN SETTINGS MODAL -->
@@ -648,6 +658,17 @@
     let venuePhotos = { vip: "", indoor: "", outdoor: "", rooftop: "" };
     let listDateFilter = "ALL";
 
+    function isAdminRole() { return appState.currentRole === "admin"; }
+    function isStaffRole() { return appState.currentRole === "admin" || appState.currentRole === "front_office"; }
+
+    function normId(val) { return String(val || "").trim().toUpperCase(); }
+    function extractBookingTableIds(r) {
+      if (Array.isArray(r?.tableIds)) return r.tableIds.map(normId).filter(Boolean);
+      if (r?.tableIds && typeof r.tableIds === "object") return Object.values(r.tableIds).map(normId).filter(Boolean);
+      if (r?.tableId) return [normId(r.tableId)].filter(Boolean);
+      return [];
+    }
+
     function createDefaultSceneElements() {
       const items = [
         { id: "SCN-SHELL", kind: "room", label: "", x: 45, y: 92, w: 400, h: 603, rot: 0, fill: "#ffffff", stroke: "#1c1917", textColor: "#9ca3af", fontSize: 12, shape: "rect", locked: true },
@@ -666,7 +687,7 @@
         { id: "SCN-DOOR-OUT", kind: "door", label: "PINTU", x: 422, y: 426, w: 46, h: 56, rot: 90, fill: "#fffbeb", stroke: "#334155", textColor: "#334155", fontSize: 8, shape: "door", locked: false },
         { id: "SCN-TXT-INDOOR", kind: "text", label: "AREA INDOOR", x: 225, y: 625, w: 145, h: 28, rot: 0, fill: "transparent", stroke: "transparent", textColor: "#78716c", fontSize: 15, shape: "text", locked: false },
         { id: "SCN-TXT-RIVER", kind: "text", label: "AREA VIEW SUNGAI", x: 1086, y: 310, w: 28, h: 170, rot: 0, fill: "transparent", stroke: "transparent", textColor: "#4b5563", fontSize: 12, shape: "vertical_text", locked: false },
-        { id: "SCN-TXT-FLOW", kind: "text", label: "FLOW: 18:30 Open Gate • 19:00 Dinner • 20:30 Live Music", x: 695, y: 12, w: 390, h: 28, rot: 0, fill: "#fef3c7", stroke: "#d97706", textColor: "#78350f", fontSize: 12, shape: "text", locked: false }
+        { id: "SCN-TXT-FLOW", kind: "text", label: "FLOW: 18:30 Open Gate • 20:00 Dinner • 21:00 Live Music", x: 695, y: 12, w: 390, h: 28, rot: 0, fill: "#fef3c7", stroke: "#d97706", textColor: "#78350f", fontSize: 12, shape: "text", locked: false }
       ];
       const obj = {};
       items.forEach(i => { obj[i.id] = i; });
@@ -798,7 +819,6 @@
       });
     }
 
-    // SEAT INVENTORY (TOTAL KURSI 112, HIGH CHAIR 38, KURSI TAMBAHAN 30)
     function getSeatAvailability(dateStr, timeStr, excludeBookingId = "") {
       const inv = appState.seatInventory || DEFAULT_SEAT_INVENTORY;
       const totalSeats = Math.max(0, Number(inv.totalSeats ?? DEFAULT_SEAT_INVENTORY.totalSeats));
@@ -825,6 +845,7 @@
     }
 
     function updateSeatInventoryConfig() {
+      if (!isAdminRole()) { showToast("Hanya Admin yang dapat mengubah stok kursi", "error"); return; }
       const totalSeats = Math.max(0, Number(document.getElementById("cfg-total-seats").value || 0));
       const hc = Math.max(0, Number(document.getElementById("cfg-hc-total").value || 0));
       const rental = Math.max(0, Number(document.getElementById("cfg-rental-total").value || 0));
@@ -835,11 +856,8 @@
       showToast("Stok kursi diperbarui", "success");
     }
 
-    function updateSeatAvailabilityPreview() {
-      renderKPIAndSeatSummary();
-    }
+    function updateSeatAvailabilityPreview() { renderKPIAndSeatSummary(); }
 
-    // PRICING HELPERS
     function computePricingBreakdown(adult, child, staff) {
       const a = Math.max(0, Number(adult || 0));
       const c = Math.max(0, Number(child || 0));
@@ -858,9 +876,7 @@
       document.getElementById("res-total-pax-label").textContent = a + c + s;
       document.getElementById("res-total-bill-label").textContent = formatRupiah(br.total);
       document.getElementById("res-bill-breakdown").textContent = `Dewasa: ${formatRupiah(br.adultTotal)} • Anak: ${formatRupiah(br.childTotal)} • Staff: ${formatRupiah(br.staffTotal)}`;
-      if (autoFillPayment) {
-        document.getElementById("res-payment-amount").value = br.total;
-      }
+      if (autoFillPayment) document.getElementById("res-payment-amount").value = br.total;
       syncRemainingBill();
     }
 
@@ -870,8 +886,7 @@
       const s = Math.max(0, Number(document.getElementById("res-pax-staff").value || 0));
       const total = computePricingBreakdown(a, c, s).total;
       const paid = Math.max(0, Number(document.getElementById("res-payment-amount").value || 0));
-      const rem = Math.max(0, total - paid);
-      document.getElementById("res-remaining-bill-label").textContent = `Sisa Pelunasan: ${formatRupiah(rem)}`;
+      document.getElementById("res-remaining-bill-label").textContent = `Sisa Pelunasan: ${formatRupiah(Math.max(0, total - paid))}`;
     }
 
     function toggleSubmitByTnc() {
@@ -880,10 +895,7 @@
       if (btn) btn.disabled = !ok;
     }
 
-    // VENUE PHOTO GALLERY & UPLOAD
-    function canManageVenuePhotos() {
-      return appState.currentRole === "admin" || isQuickLayoutEditMode;
-    }
+    function canManageVenuePhotos() { return isAdminRole(); }
 
     function renderVenueGallery() {
       const grid = document.getElementById("venue-gallery-grid");
@@ -912,13 +924,14 @@
     }
 
     function triggerVenuePhotoUpload(key) {
+      if (!canManageVenuePhotos()) { showToast("Hanya Admin yang dapat mengunggah foto venue", "error"); return; }
       pendingVenueUploadKey = key;
       const inp = document.getElementById("venue-file-input");
-      inp.value = "";
-      inp.click();
+      inp.value = ""; inp.click();
     }
 
     async function onVenueFileInputChange(e) {
+      if (!canManageVenuePhotos()) { showToast("Hanya Admin yang dapat mengunggah foto venue", "error"); return; }
       const file = e.target.files?.[0];
       const key = pendingVenueUploadKey;
       pendingVenueUploadKey = null;
@@ -930,12 +943,11 @@
         writeFirebase(`venuePhotos/${key}`, dataUrl, "Foto Venue");
         renderVenueGallery();
         showToast(`Foto ${key.toUpperCase()} tersimpan`, "success");
-      } catch (_) {
-        showToast("Gagal memproses foto", "error");
-      }
+      } catch (_) { showToast("Gagal memproses foto", "error"); }
     }
 
     function resetVenuePhoto(key) {
+      if (!canManageVenuePhotos()) { showToast("Hanya Admin yang dapat mereset foto venue", "error"); return; }
       if (!confirm(`Hapus foto kustom ${key.toUpperCase()} dan kembali ke bawaan?`)) return;
       venuePhotos[key] = "";
       localStorage.setItem(VENUE_PHOTO_STORAGE_KEY, JSON.stringify(venuePhotos));
@@ -954,15 +966,12 @@
             const canvas = document.createElement("canvas");
             canvas.width = Math.round(img.width * scale);
             canvas.height = Math.round(img.height * scale);
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
             resolve(canvas.toDataURL("image/jpeg", quality));
           };
-          img.onerror = reject;
-          img.src = reader.result;
+          img.onerror = reject; img.src = reader.result;
         };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
+        reader.onerror = reject; reader.readAsDataURL(file);
       });
     }
 
@@ -976,7 +985,6 @@
     }
     function closeVenueLightbox() { document.getElementById("venue-lightbox-modal").classList.add("hidden"); }
 
-    // FIREBASE
     function initFirebaseRealtimeSync() {
       try {
         fbApp = initializeApp(firebaseConfig);
@@ -1004,27 +1012,22 @@
           }
         });
 
-        const pinsRef = ref(fbDb, `${FB_ROOT}/config/pins`);
-        onValue(pinsRef, (snap) => {
+        onValue(ref(fbDb, `${FB_ROOT}/config/pins`), (snap) => {
           const val = snap.val();
           if (!val?.front_office || !val?.admin) { writeFirebase("config/pins", appState.pins, "PIN"); return; }
           appState.pins = { front_office: String(val.front_office), admin: String(val.admin) };
           saveAppState();
         });
 
-        const seatInvRef = ref(fbDb, `${FB_ROOT}/config/seatInventory`);
-        onValue(seatInvRef, (snap) => {
+        onValue(ref(fbDb, `${FB_ROOT}/config/seatInventory`), (snap) => {
           const val = snap.val();
           if (!val) { writeFirebase("config/seatInventory", appState.seatInventory, "Stok Kursi"); return; }
           appState.seatInventory = { ...DEFAULT_SEAT_INVENTORY, ...val };
           if (val.totalSeats == null) appState.seatInventory.totalSeats = 112;
-          syncSeatInventoryInputs();
-          saveAppState();
-          renderKPIAndSeatSummary();
+          syncSeatInventoryInputs(); saveAppState(); renderKPIAndSeatSummary();
         });
 
-        const layoutsRef = ref(fbDb, `${FB_ROOT}/layouts`);
-        onValue(layoutsRef, (snap) => {
+        onValue(ref(fbDb, `${FB_ROOT}/layouts`), (snap) => {
           const val = snap.val();
           if (!val) { writeFirebase("layouts", appState.layouts, "Layout"); return; }
           isApplyingRemoteSnapshot = true;
@@ -1034,8 +1037,7 @@
           isApplyingRemoteSnapshot = false;
         });
 
-        const scenesRef = ref(fbDb, `${FB_ROOT}/scenes`);
-        onValue(scenesRef, (snap) => {
+        onValue(ref(fbDb, `${FB_ROOT}/scenes`), (snap) => {
           const val = snap.val();
           if (!val) { writeFirebase("scenes", appState.scenes, "Scene"); return; }
           isApplyingRemoteSnapshot = true;
@@ -1045,8 +1047,7 @@
           isApplyingRemoteSnapshot = false;
         });
 
-        const resRef = ref(fbDb, `${FB_ROOT}/reservations`);
-        onValue(resRef, (snap) => {
+        onValue(ref(fbDb, `${FB_ROOT}/reservations`), (snap) => {
           const val = snap.val();
           isApplyingRemoteSnapshot = true;
           appState.reservations = val || {};
@@ -1055,8 +1056,7 @@
           isApplyingRemoteSnapshot = false;
         });
 
-        const photosRef = ref(fbDb, `${FB_ROOT}/venuePhotos`);
-        onValue(photosRef, (snap) => {
+        onValue(ref(fbDb, `${FB_ROOT}/venuePhotos`), (snap) => {
           const val = snap.val();
           if (val && typeof val === "object") {
             venuePhotos = { ...venuePhotos, ...val };
@@ -1064,9 +1064,7 @@
             renderVenueGallery();
           }
         });
-      } catch (err) {
-        console.warn("Firebase fallback:", err);
-      }
+      } catch (err) { console.warn("Firebase fallback:", err); }
     }
 
     function syncLayoutsToFirebase() { writeFirebase("layouts", appState.layouts, "Layout"); }
@@ -1084,14 +1082,12 @@
       if (rEl) rEl.value = appState.seatInventory?.rentalChairTotal ?? DEFAULT_SEAT_INVENTORY.rentalChairTotal;
     }
 
-    // AUTH & GUEST MODE
     function enterGuestMode() {
-      appState.currentRole = "guest";
-      sessionStorage.setItem(SESSION_ROLE_KEY, "guest");
+      appState.currentRole = "guest"; sessionStorage.setItem(SESSION_ROLE_KEY, "guest");
       document.getElementById("pin-lock-screen").classList.add("hidden");
       isQuickLayoutEditMode = false;
-      applyRoleUI();
-      navigateSection("denah");
+      resetBookingForm();
+      applyRoleUI(); navigateSection("denah");
       showToast("Mode Tamu aktif — silakan pilih meja/kursi", "success");
     }
 
@@ -1110,9 +1106,7 @@
     }
     function pressPinDigit(d) {
       if (enteredPinBuffer.length >= 6) return;
-      enteredPinBuffer += String(d);
-      document.getElementById("pin-error-msg").textContent = "";
-      renderPinDots();
+      enteredPinBuffer += String(d); document.getElementById("pin-error-msg").textContent = ""; renderPinDots();
       const target = String((appState.pins || DEFAULT_PINS)[selectedLoginRole]);
       if (enteredPinBuffer.length === target.length && enteredPinBuffer === target) submitPinLogin();
     }
@@ -1126,12 +1120,10 @@
         wrap.classList.remove("animate-shake"); void wrap.offsetWidth; wrap.classList.add("animate-shake");
         enteredPinBuffer = ""; renderPinDots(); return;
       }
-      appState.currentRole = selectedLoginRole;
-      sessionStorage.setItem(SESSION_ROLE_KEY, selectedLoginRole);
-      enteredPinBuffer = ""; renderPinDots();
-      document.getElementById("pin-lock-screen").classList.add("hidden");
-      applyRoleUI();
-      showToast(`Masuk sebagai ${selectedLoginRole === "admin" ? "Admin" : "Front Office"}`, "success");
+      appState.currentRole = selectedLoginRole; sessionStorage.setItem(SESSION_ROLE_KEY, selectedLoginRole);
+      enteredPinBuffer = ""; renderPinDots(); document.getElementById("pin-lock-screen").classList.add("hidden");
+      if (!isAdminRole()) isQuickLayoutEditMode = false;
+      applyRoleUI(); renderAll(); showToast(`Masuk sebagai ${selectedLoginRole === "admin" ? "Admin" : "Front Office"}`, "success");
     }
     function logoutAndLockApp() { sessionStorage.removeItem(SESSION_ROLE_KEY); selectLoginRole("front_office"); document.getElementById("pin-lock-screen").classList.remove("hidden"); }
     function checkSessionAuthentication() {
@@ -1139,18 +1131,15 @@
       if (params.get("mode") === "guest") { enterGuestMode(); return; }
       const saved = sessionStorage.getItem(SESSION_ROLE_KEY);
       if (saved === "admin" || saved === "front_office" || saved === "guest") {
-        appState.currentRole = saved;
-        document.getElementById("pin-lock-screen").classList.add("hidden");
+        appState.currentRole = saved; document.getElementById("pin-lock-screen").classList.add("hidden");
       } else {
-        selectLoginRole("front_office");
-        document.getElementById("pin-lock-screen").classList.remove("hidden");
+        selectLoginRole("front_office"); document.getElementById("pin-lock-screen").classList.remove("hidden");
       }
     }
     function applyRoleUI() {
-      const role = appState.currentRole;
-      const isGuest = role === "guest";
-      const isAdmin = role === "admin";
+      const role = appState.currentRole, isGuest = role === "guest", isAdmin = role === "admin";
       document.querySelectorAll(".staff-only").forEach(el => el.classList.toggle("hidden", isGuest));
+      document.querySelectorAll(".admin-only").forEach(el => el.classList.toggle("hidden", !isAdmin));
       const badge = document.getElementById("active-role-badge");
       badge.className = isGuest
         ? "inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-600 text-white"
@@ -1158,12 +1147,17 @@
           ? "inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-terracotta-600 text-white"
           : "inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-emeraldDeep-900 text-white";
       document.getElementById("role-badge-text").textContent = isGuest ? "Mode Tamu" : isAdmin ? "Admin" : "Front Office";
-      document.getElementById("btn-clone-layout").classList.toggle("hidden", !isAdmin);
-      document.getElementById("btn-admin-pin-modal").classList.toggle("hidden", !isAdmin);
+      const btnEdit = document.getElementById("btn-quick-edit-layout");
+      if (btnEdit) {
+        btnEdit.textContent = isQuickLayoutEditMode ? "Edit Layout: ON" : "Edit Layout: OFF";
+        btnEdit.className = isQuickLayoutEditMode
+          ? "admin-only px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-amber-500 text-white shadow-xs"
+          : "admin-only px-2.5 py-1.5 rounded-xl text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300";
+      }
       renderVenueGallery();
     }
     function openPinSettingsModal() {
-      if (appState.currentRole !== "admin") return;
+      if (!isAdminRole()) { showToast("Hanya Admin yang dapat mengatur PIN", "error"); return; }
       document.getElementById("setting-pin-fo").value = appState.pins.front_office || "1234";
       document.getElementById("setting-pin-admin").value = appState.pins.admin || "9999";
       document.getElementById("pin-settings-modal").classList.remove("hidden");
@@ -1171,42 +1165,36 @@
     function closePinSettingsModal() { document.getElementById("pin-settings-modal").classList.add("hidden"); }
     function saveUpdatedPins(e) {
       e.preventDefault();
+      if (!isAdminRole()) { showToast("Hanya Admin yang dapat mengubah PIN", "error"); return; }
       const fo = document.getElementById("setting-pin-fo").value.trim(), ad = document.getElementById("setting-pin-admin").value.trim();
       if (!/^\d{4,6}$/.test(fo) || !/^\d{4,6}$/.test(ad)) { showToast("PIN harus 4–6 digit", "error"); return; }
       appState.pins = { front_office: fo, admin: ad };
-      saveAppState(); syncPinsToFirebase(); closePinSettingsModal();
-      showToast("PIN diperbarui!", "success");
+      saveAppState(); syncPinsToFirebase(); closePinSettingsModal(); showToast("PIN diperbarui!", "success");
     }
 
-    // LAYOUT EDIT TOGGLE
     function toggleQuickLayoutEdit(forceState) {
-      if (appState.currentRole === "guest") return;
+      if (!isAdminRole()) { showToast("Edit Layout khusus Admin", "error"); return; }
       isQuickLayoutEditMode = typeof forceState === "boolean" ? forceState : !isQuickLayoutEditMode;
-      const btn = document.getElementById("btn-quick-edit-layout");
-      btn.textContent = isQuickLayoutEditMode ? "Edit Layout: ON" : "Edit Layout: OFF";
-      btn.className = isQuickLayoutEditMode
-        ? "staff-only px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-amber-500 text-white shadow-xs"
-        : "staff-only px-2.5 py-1.5 rounded-xl text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300";
+      applyRoleUI();
       if (isQuickLayoutEditMode && appState.activeSection !== "denah") navigateSection("denah");
-      syncSeatInventoryInputs();
-      renderFloorPlan();
-      renderVenueGallery();
+      syncSeatInventoryInputs(); renderFloorPlan(); renderVenueGallery();
       if (isQuickLayoutEditMode) renderEditorForm();
     }
 
-    // SCHEDULE & RENDERING
-    function toMinutes(t) { const [h, m] = String(t || "00:00").split(":").map(Number); return h * 60 + m; }
+    function toMinutes(t) { const [h, m] = String(t || "00:00").split(":").map(Number); return (h || 0) * 60 + (m || 0); }
     function overlaps(sA, dA, sB, dB) {
       const a0 = toMinutes(sA), a1 = a0 + Number(dA || 2) * 60, b0 = toMinutes(sB), b1 = b0 + Number(dB || 2) * 60;
       return a0 < b1 && b0 < a1;
     }
+
     function getTableStatus(tableId, dateStr, timeStr) {
       const tbl = (appState.layouts[appState.activeLayoutProfile] || {})[tableId];
       if (!tbl || tbl.status === "inactive") return { code: "inactive", booking: null };
+      const targetId = normId(tableId);
       for (const r of Object.values(appState.reservations || {})) {
         if (r.status === "Dibatalkan" || r.date !== dateStr) continue;
-        const ids = Array.isArray(r.tableIds) ? r.tableIds : [r.tableId];
-        if (ids.includes(tableId) && overlaps(timeStr, 1, r.time, r.duration || 2)) {
+        const ids = extractBookingTableIds(r);
+        if (ids.includes(targetId) && overlaps(timeStr, 1, r.time, r.duration || 2)) {
           return { code: r.status === "Sudah datang" ? "occupied" : "reserved", booking: r };
         }
       }
@@ -1215,12 +1203,9 @@
 
     function renderDoorSymbol(s, stroke, sw) {
       const jambW = Math.max(5, Math.min(8, s.w * 0.12));
-      const leafX = s.x + jambW;
-      const leafW = Math.max(18, s.w - jambW * 2);
-      const swingR = Math.min(leafW, Math.max(16, s.h - 10));
-      const baseY = s.y + s.h - 6;
-      const hingeX = leafX;
-      const tipX = hingeX + swingR;
+      const leafX = s.x + jambW, leafW = Math.max(18, s.w - jambW * 2);
+      const swingR = Math.min(leafW, Math.max(16, s.h - 10)), baseY = s.y + s.h - 6;
+      const hingeX = leafX, tipX = hingeX + swingR;
       const arcD = `M ${hingeX} ${baseY - swingR} A ${swingR} ${swingR} 0 0 1 ${tipX} ${baseY}`;
       return `
         <rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="4" fill="${s.fill || "#fffbeb"}" fill-opacity="0.72" stroke="${stroke}" stroke-width="${Math.max(1.2, sw * 0.55)}" stroke-dasharray="${s.locked ? "0" : "3,2"}" />
@@ -1236,43 +1221,31 @@
     function renderSceneLayer() {
       const layer = document.getElementById("scene-layer");
       const scenes = Object.values(appState.scenes[appState.activeLayoutProfile] || {});
+      const canEdit = isAdminRole() && isQuickLayoutEditMode;
       layer.innerHTML = scenes.map(s => {
         const cx = s.x + s.w / 2, cy = s.y + s.h / 2;
-        const sel = isQuickLayoutEditMode && appState.selectedSceneId === s.id;
-        const fill = s.fill || "#f5f5f4";
-        const stroke = sel ? "#2563eb" : (s.stroke || "#57534e");
+        const sel = canEdit && appState.selectedSceneId === s.id;
+        const fill = s.fill || "#f5f5f4", stroke = sel ? "#2563eb" : (s.stroke || "#57534e");
         const sw = sel ? 3.5 : (s.kind === "text" ? 1 : 2.2);
         let body = "";
         if (s.shape === "terrace_curve") {
           const curveX = s.x + s.w;
           const d = `M ${s.x} ${s.y} L ${curveX - 45} ${s.y} Q ${curveX + 25} ${s.y + s.h * 0.5} ${curveX - 45} ${s.y + s.h} L ${s.x} ${s.y + s.h} Z`;
-          body = `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" />
-                  <text x="${curveX - 18}" y="${cy}" font-family="sans-serif" font-size="${s.fontSize || 13}" font-weight="700" fill="${s.textColor || "#57534e"}" text-anchor="middle" dominant-baseline="middle" transform="rotate(90, ${curveX - 18}, ${cy})">${escapeXml(s.label)}</text>`;
-        } else if (s.shape === "door" || s.kind === "door") {
-          body = renderDoorSymbol(s, stroke, sw);
-        } else if (s.shape === "vertical_text") {
-          body = `<rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="4" fill="${fill === "transparent" ? "rgba(255,255,255,0.01)" : fill}" stroke="${sel ? "#2563eb" : "transparent"}" stroke-width="${sw}" />
-                  <text x="${cx}" y="${cy}" font-family="sans-serif" font-size="${s.fontSize || 12}" font-weight="700" fill="${s.textColor || "#4b5563"}" text-anchor="middle" dominant-baseline="middle" transform="rotate(90, ${cx}, ${cy})">${escapeXml(s.label)}</text>`;
-        } else if (s.kind === "text") {
-          body = `<rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="6" fill="${fill === "transparent" ? "rgba(255,255,255,0.01)" : fill}" stroke="${sel ? "#2563eb" : stroke}" stroke-width="${sw}" stroke-dasharray="${sel ? "4,2" : "0"}" />
-                  <text x="${s.x + 10}" y="${cy}" font-family="sans-serif" font-size="${s.fontSize || 12}" font-weight="700" fill="${s.textColor || "#1f2937"}" dominant-baseline="middle">${escapeXml(s.label)}</text>`;
-        } else if (s.shape === "circle") {
-          const r = Math.min(s.w, s.h) / 2;
-          body = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" />
-                  <text x="${cx}" y="${cy}" font-family="sans-serif" font-size="${s.fontSize || 12}" font-weight="700" fill="${s.textColor || "#1f2937"}" text-anchor="middle" dominant-baseline="middle">${escapeXml(s.label)}</text>`;
-        } else if (s.kind === "stairs" || s.shape === "stairs") {
+          body = `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" /><text x="${curveX - 18}" y="${cy}" font-family="sans-serif" font-size="${s.fontSize || 13}" font-weight="700" fill="${s.textColor || "#57534e"}" text-anchor="middle" dominant-baseline="middle" transform="rotate(90, ${curveX - 18}, ${cy})">${escapeXml(s.label)}</text>`;
+        } else if (s.shape === "door" || s.kind === "door") body = renderDoorSymbol(s, stroke, sw);
+        else if (s.shape === "vertical_text") body = `<rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="4" fill="${fill === "transparent" ? "rgba(255,255,255,0.01)" : fill}" stroke="${sel ? "#2563eb" : "transparent"}" stroke-width="${sw}" /><text x="${cx}" y="${cy}" font-family="sans-serif" font-size="${s.fontSize || 12}" font-weight="700" fill="${s.textColor || "#4b5563"}" text-anchor="middle" dominant-baseline="middle" transform="rotate(90, ${cx}, ${cy})">${escapeXml(s.label)}</text>`;
+        else if (s.kind === "text") body = `<rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="6" fill="${fill === "transparent" ? "rgba(255,255,255,0.01)" : fill}" stroke="${sel ? "#2563eb" : stroke}" stroke-width="${sw}" stroke-dasharray="${sel ? "4,2" : "0"}" /><text x="${s.x + 10}" y="${cy}" font-family="sans-serif" font-size="${s.fontSize || 12}" font-weight="700" fill="${s.textColor || "#1f2937"}" dominant-baseline="middle">${escapeXml(s.label)}</text>`;
+        else if (s.shape === "circle") { const r = Math.min(s.w, s.h) / 2; body = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" /><text x="${cx}" y="${cy}" font-family="sans-serif" font-size="${s.fontSize || 12}" font-weight="700" fill="${s.textColor || "#1f2937"}" text-anchor="middle" dominant-baseline="middle">${escapeXml(s.label)}</text>`; }
+        else if (s.kind === "stairs" || s.shape === "stairs") {
           const steps = 5, gap = s.h / steps;
           const lines = Array.from({ length: steps - 1 }, (_, i) => `<line x1="${s.x}" y1="${s.y + gap * (i + 1)}" x2="${s.x + s.w}" y2="${s.y + gap * (i + 1)}" stroke="#78716c" stroke-width="1.2"/>`).join("");
-          body = `<rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="5" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" />${lines}
-                  <rect x="${cx - 34}" y="${cy - 10}" width="68" height="20" rx="4" fill="rgba(255,255,255,0.88)"/>
-                  <text x="${cx}" y="${cy}" font-family="sans-serif" font-size="${s.fontSize || 11}" font-weight="800" fill="${s.textColor || "#1b4332"}" text-anchor="middle" dominant-baseline="middle">${escapeXml(s.label)}</text>`;
+          body = `<rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="5" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" />${lines}<rect x="${cx - 34}" y="${cy - 10}" width="68" height="20" rx="4" fill="rgba(255,255,255,0.88)"/><text x="${cx}" y="${cy}" font-family="sans-serif" font-size="${s.fontSize || 11}" font-weight="800" fill="${s.textColor || "#1b4332"}" text-anchor="middle" dominant-baseline="middle">${escapeXml(s.label)}</text>`;
         } else {
           const rx = s.shape === "round" ? 16 : 4;
-          body = `<rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="${rx}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" />
-                  <text x="${cx}" y="${s.kind === "room" && s.h > 140 ? s.y + 24 : cy}" font-family="sans-serif" font-size="${s.fontSize || 13}" font-weight="700" fill="${s.textColor || "#44403c"}" text-anchor="middle" dominant-baseline="middle">${escapeXml(s.label)}</text>`;
+          body = `<rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="${rx}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" /><text x="${cx}" y="${s.kind === "room" && s.h > 140 ? s.y + 24 : cy}" font-family="sans-serif" font-size="${s.fontSize || 13}" font-weight="700" fill="${s.textColor || "#44403c"}" text-anchor="middle" dominant-baseline="middle">${escapeXml(s.label)}</text>`;
         }
-        const lockIcon = isQuickLayoutEditMode && s.locked ? `<text x="${s.x + s.w - 8}" y="${s.y + 13}" font-size="11" text-anchor="end">🔒</text>` : "";
-        const pointerClass = !isQuickLayoutEditMode && s.kind === "room" ? "pointer-events-none" : "scene-node";
+        const lockIcon = canEdit && s.locked ? `<text x="${s.x + s.w - 8}" y="${s.y + 13}" font-size="11" text-anchor="end">🔒</text>` : "";
+        const pointerClass = !canEdit && s.kind === "room" ? "pointer-events-none" : "scene-node";
         return `<g class="${pointerClass}" transform="rotate(${s.rot || 0}, ${cx}, ${cy})" onmousedown="startDragItem(event,'scene','${s.id}')" ontouchstart="startDragItem(event,'scene','${s.id}')" onclick="selectItem('scene','${s.id}')">${body}${lockIcon}</g>`;
       }).join("");
     }
@@ -1283,6 +1256,7 @@
       const tables = appState.layouts[appState.activeLayoutProfile] || {};
       const dateVal = document.getElementById("live-check-date").value;
       const timeVal = document.getElementById("live-check-time").value;
+      const canEdit = isAdminRole() && isQuickLayoutEditMode;
 
       layer.innerHTML = Object.values(tables).map(t => {
         const st = getTableStatus(t.id, dateVal, timeVal);
@@ -1290,13 +1264,12 @@
         if (st.code === "reserved") { fill = "#f59e0b"; stroke = "#92400e"; }
         else if (st.code === "occupied") { fill = "#ef4444"; stroke = "#991b1b"; }
         else if (st.code === "inactive") { fill = "#9ca3af"; stroke = "#4b5563"; }
-        if (t.fill) fill = t.fill;
-        if (t.stroke) stroke = t.stroke;
+        if (t.fill) fill = t.fill; if (t.stroke) stroke = t.stroke;
 
         const isPicked = formSelectedTableIds.has(t.id);
         const ssHi = highlightedTableIdsForSS.includes(t.id);
         const cx = t.x + t.w / 2, cy = t.y + t.h / 2;
-        if (isPicked && !isQuickLayoutEditMode) { fill = "#2563eb"; stroke = "#1e3a8a"; }
+        if (isPicked && !canEdit) { fill = "#2563eb"; stroke = "#1e3a8a"; }
         const finalStroke = ssHi ? "#1d4ed8" : stroke;
         const finalWidth = (ssHi || isPicked) ? 3.8 : 1.8;
 
@@ -1304,7 +1277,7 @@
           ? `<circle cx="${cx}" cy="${cy}" r="${Math.min(t.w, t.h) / 2}" fill="${fill}" stroke="${finalStroke}" stroke-width="${finalWidth}" />`
           : `<rect x="${t.x}" y="${t.y}" width="${t.w}" height="${t.h}" rx="6" fill="${fill}" stroke="${finalStroke}" stroke-width="${finalWidth}" />`;
 
-        const lockBadge = isQuickLayoutEditMode && t.locked ? `<text x="${t.x + t.w - 3}" y="${t.y + 9}" font-size="8" text-anchor="end">🔒</text>` : "";
+        const lockBadge = canEdit && t.locked ? `<text x="${t.x + t.w - 3}" y="${t.y + 9}" font-size="8" text-anchor="end">🔒</text>` : "";
 
         return `<g class="table-node" transform="rotate(${t.rot || 0}, ${cx}, ${cy})" onmousedown="startDragItem(event,'table','${t.id}')" ontouchstart="startDragItem(event,'table','${t.id}')" onclick="selectItem('table','${t.id}')">
           ${shapeEl}
@@ -1314,31 +1287,99 @@
         </g>`;
       }).join("");
 
-      document.getElementById("editor-mode-banner").classList.toggle("hidden", !isQuickLayoutEditMode);
-      document.getElementById("editor-tool-panel").classList.toggle("hidden", !isQuickLayoutEditMode);
+      const canEditLayout = isAdminRole() && isQuickLayoutEditMode;
+      document.getElementById("editor-mode-banner").classList.toggle("hidden", !canEditLayout);
+      document.getElementById("editor-tool-panel").classList.toggle("hidden", !canEditLayout);
     }
+
+    function openTablePopup(tableId) {
+      const tbl = (appState.layouts[appState.activeLayoutProfile] || {})[tableId];
+      if (!tbl) return;
+      const dateVal = document.getElementById("live-check-date").value;
+      const timeVal = document.getElementById("live-check-time").value;
+      const st = getTableStatus(tableId, dateVal, timeVal);
+      const isPicked = formSelectedTableIds.has(tableId);
+      const staff = isStaffRole();
+
+      document.getElementById("table-popup-title").textContent = `${tbl.label || tbl.id} • ${tbl.area || "Area"}`;
+      document.getElementById("table-popup-subtitle").textContent = `Kapasitas ${tbl.capacity || 0} kursi • ${dateVal} pukul ${timeVal} WITA`;
+
+      const statusBadge = st.code === "available"
+        ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">Tersedia</span>`
+        : st.code === "reserved"
+          ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">Reserved (Dikonfirmasi)</span>`
+          : st.code === "occupied"
+            ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800">Terisi (Sudah Datang)</span>`
+            : `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 text-slate-700">Nonaktif</span>`;
+
+      let bodyHtml = `<div class="flex items-center justify-between">${statusBadge}${isPicked ? `<span class="text-[11px] font-bold text-blue-700">✓ Sedang dipilih di form</span>` : ""}</div>`;
+
+      if (st.booking) {
+        const r = st.booking;
+        const bill = r.totalBill ?? computePricingBreakdown(r.paxAdult, r.paxChild, r.paxStaff).total;
+        bodyHtml += `
+          <div class="p-3 rounded-2xl bg-cream-50 border border-cream-200 space-y-1">
+            <p class="font-extrabold text-slate-900">${escapeXml(r.guestName)} <span class="font-mono text-[11px] text-slate-500">(${r.id})</span></p>
+            <p>Jam: <strong>${r.time} WITA</strong> (${r.duration || 2} jam) • ${escapeXml(r.event || "Reservasi Harian")}</p>
+            <p>Tamu: <strong>${r.pax || 0} org</strong> (${r.paxAdult || 0}D / ${r.paxChild || 0}A / ${r.paxStaff || 0}S)</p>
+            ${staff ? `
+              <p>HP: <strong>${escapeXml(r.guestPhone || "-")}</strong></p>
+              <p>Bayar: <strong>${escapeXml(r.paymentMethod || "-")}</strong> — ${escapeXml(r.paymentStatus || "-")} (${formatRupiah(r.paymentAmount)})</p>
+              <p>Tagihan: <strong>${formatRupiah(bill)}</strong></p>
+              ${r.notes ? `<p class="text-slate-500">Catatan: ${escapeXml(r.notes)}</p>` : ""}
+            ` : ""}
+          </div>`;
+      } else if (st.code === "available") {
+        bodyHtml += `<p class="text-slate-600">Meja/kursi ini kosong pada slot waktu terpilih. Kamu bisa memasukkannya ke daftar pilihan di Form Reservasi.</p>`;
+      }
+
+      document.getElementById("table-popup-body").innerHTML = bodyHtml;
+
+      const actions = [];
+      if (st.code === "available") {
+        actions.push(`<button type="button" onclick="toggleTableFromPopup('${tbl.id}')" class="flex-1 py-2.5 rounded-xl ${isPicked ? "bg-rose-600 hover:bg-rose-700" : "bg-blue-600 hover:bg-blue-700"} text-white text-xs font-bold">${isPicked ? "Lepas Pilihan" : "Pilih Meja Ini"}</button>`);
+        actions.push(`<button type="button" onclick="selectAndScrollToForm('${tbl.id}')" class="flex-1 py-2.5 rounded-xl bg-emeraldDeep-900 hover:bg-emeraldDeep-800 text-white text-xs font-bold">Lanjut ke Form</button>`);
+      } else if (st.booking && staff) {
+        const r = st.booking;
+        if (r.status === "Dikonfirmasi") actions.push(`<button type="button" onclick="popupCheckIn('${r.id}')" class="flex-1 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold">Check-In</button>`);
+        actions.push(`<button type="button" onclick="popupEditBooking('${r.id}')" class="flex-1 py-2.5 rounded-xl bg-emeraldDeep-900 text-white text-xs font-bold">Edit</button>`);
+        actions.push(`<button type="button" onclick="generateInvoicePDF('${r.id}')" class="px-3 py-2.5 rounded-xl bg-cream-200 text-slate-900 text-xs font-bold">PDF</button>`);
+        actions.push(`<button type="button" onclick="shareSingleReservationTextToWA('${r.id}')" class="px-3 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">WA</button>`);
+        if (r.status !== "Dibatalkan") actions.push(`<button type="button" onclick="popupCancelBooking('${r.id}')" class="w-full py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold">Batal Reservasi</button>`);
+      }
+      actions.push(`<button type="button" onclick="closeTablePopup()" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Tutup</button>`);
+
+      document.getElementById("table-popup-actions").innerHTML = actions.join("");
+      document.getElementById("table-detail-modal").classList.remove("hidden");
+    }
+
+    function closeTablePopup() { document.getElementById("table-detail-modal").classList.add("hidden"); }
+    function toggleTableFromPopup(id) {
+      if (formSelectedTableIds.has(id)) formSelectedTableIds.delete(id); else formSelectedTableIds.add(id);
+      renderSelectedTablesPills(); renderFloorPlan(); openTablePopup(id);
+    }
+    function selectAndScrollToForm(id) {
+      formSelectedTableIds.add(id);
+      renderSelectedTablesPills(); renderFloorPlan(); closeTablePopup();
+      document.getElementById("reservation-form")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+    function popupCheckIn(id) { closeTablePopup(); quickCheckIn(id); }
+    function popupEditBooking(id) { closeTablePopup(); editBooking(id); }
+    function popupCancelBooking(id) { closeTablePopup(); cancelBooking(id); }
 
     function selectItem(kind, id) {
       if (suppressNextClick) { suppressNextClick = false; return; }
+      const canEdit = isAdminRole() && isQuickLayoutEditMode;
       if (kind === "table") {
         appState.selectedTableId = id; appState.selectedSceneId = null;
-        if (!isQuickLayoutEditMode) {
-          const dateVal = document.getElementById("live-check-date").value;
-          const timeVal = document.getElementById("live-check-time").value;
-          const st = getTableStatus(id, dateVal, timeVal);
-          if (st.code === "available") {
-            if (formSelectedTableIds.has(id)) formSelectedTableIds.delete(id);
-            else formSelectedTableIds.add(id);
-            renderSelectedTablesPills();
-          } else {
-            showToast(`${id} sedang ${st.code === "inactive" ? "nonaktif" : "terisi/reserved"}`, "info");
-          }
-        }
+        renderFloorPlan();
+        if (canEdit) { renderEditorForm(); return; }
+        openTablePopup(id);
       } else {
         appState.selectedSceneId = id; appState.selectedTableId = null;
+        renderFloorPlan();
+        if (canEdit) renderEditorForm();
       }
-      renderFloorPlan();
-      if (isQuickLayoutEditMode) renderEditorForm();
     }
 
     function renderSelectedTablesPills() {
@@ -1364,64 +1405,73 @@
         if (t.status === "inactive") return;
         totalUnits++;
         const st = getTableStatus(t.id, dateVal, timeVal);
-        if (st.code === "available") availUnits++;
-        else busyUnits++;
+        if (st.code === "available") availUnits++; else busyUnits++;
       });
 
       const seatAvail = getSeatAvailability(dateVal, timeVal, document.getElementById("edit-booking-id")?.value || "");
 
       document.getElementById("kpi-total-units").textContent = totalUnits;
+      document.getElementById("kpi-avail-label").textContent = `Tersedia (${timeVal || "--:--"})`;
+      document.getElementById("kpi-busy-label").textContent = `Reserved / Terisi (${timeVal || "--:--"})`;
       document.getElementById("kpi-available-units").textContent = availUnits;
       document.getElementById("kpi-busy-units").textContent = busyUnits;
+
+      const otherSlots = {};
+      Object.values(appState.reservations || {}).forEach(r => {
+        if (r.status === "Dibatalkan" || r.date !== dateVal) return;
+        if (!overlaps(timeVal, 1, r.time, r.duration || 2)) {
+          const slot = r.time || "--:--";
+          otherSlots[slot] = (otherSlots[slot] || 0) + 1;
+        }
+      });
+      const hintEl = document.getElementById("kpi-other-slots-hint");
+      const slotEntries = Object.entries(otherSlots);
+      if (slotEntries.length) {
+        hintEl.textContent = "Jam lain: " + slotEntries.map(([t, c]) => `${t} (${c})`).join(", ");
+        hintEl.classList.remove("hidden");
+      } else {
+        hintEl.textContent = "";
+        hintEl.classList.add("hidden");
+      }
+
       document.getElementById("kpi-total-seats").textContent = seatAvail.totalSeats;
       document.getElementById("kpi-hc-avail").textContent = seatAvail.hcAvail;
       document.getElementById("kpi-hc-total").textContent = `/ ${seatAvail.hcTotal} kursi`;
       document.getElementById("kpi-rental-avail").textContent = seatAvail.rentalAvail;
       document.getElementById("kpi-rental-total").textContent = `/ ${seatAvail.rentalTotal} kursi`;
-
       document.getElementById("header-seat-summary").textContent =
         `Kursi: ${seatAvail.totalSeats} • High Chair: ${seatAvail.hcAvail}/${seatAvail.hcTotal} • Tambahan: ${seatAvail.rentalAvail}/${seatAvail.rentalTotal}`;
     }
 
-    // DRAG & EDIT
     function getSvgPoint(e) {
-      const svg = document.getElementById("floor-plan-svg");
-      const pt = svg.createSVGPoint();
-      const src = e.touches?.[0] || e;
+      const svg = document.getElementById("floor-plan-svg"), pt = svg.createSVGPoint(), src = e.touches?.[0] || e;
       pt.x = src.clientX; pt.y = src.clientY;
       return pt.matrixTransform(svg.getScreenCTM().inverse());
     }
     function startDragItem(e, kind, id) {
-      if (!isQuickLayoutEditMode) return;
-      const profile = appState.activeLayoutProfile;
-      const item = kind === "table" ? appState.layouts[profile]?.[id] : appState.scenes[profile]?.[id];
+      if (!isAdminRole() || !isQuickLayoutEditMode) return;
+      const p = appState.activeLayoutProfile;
+      const item = kind === "table" ? appState.layouts[p]?.[id] : appState.scenes[p]?.[id];
       if (!item) return;
       selectItem(kind, id);
       if (item.locked) { showToast(`${item.label || item.id} sedang di-lock`, "info"); return; }
       e.preventDefault();
-      const p = getSvgPoint(e);
-      pushUndo();
-      dragInfo = { kind, id, dx: p.x - item.x, dy: p.y - item.y, moved: false };
+      const pt = getSvgPoint(e); pushUndo();
+      dragInfo = { kind, id, dx: pt.x - item.x, dy: pt.y - item.y, moved: false };
     }
     function onDragMove(e) {
-      if (!dragInfo) return;
-      e.preventDefault();
-      const p = getSvgPoint(e);
-      const profile = appState.activeLayoutProfile;
-      const item = dragInfo.kind === "table" ? appState.layouts[profile]?.[dragInfo.id] : appState.scenes[profile]?.[dragInfo.id];
+      if (!dragInfo) return; e.preventDefault();
+      const pt = getSvgPoint(e), p = appState.activeLayoutProfile;
+      const item = dragInfo.kind === "table" ? appState.layouts[p]?.[dragInfo.id] : appState.scenes[p]?.[dragInfo.id];
       if (!item || item.locked) return;
-      item.x = Math.max(10, Math.min(1090, Math.round(p.x - dragInfo.dx)));
-      item.y = Math.max(10, Math.min(730, Math.round(p.y - dragInfo.dy)));
-      dragInfo.moved = true;
-      renderFloorPlan();
+      item.x = Math.max(10, Math.min(1090, Math.round(pt.x - dragInfo.dx)));
+      item.y = Math.max(10, Math.min(730, Math.round(pt.y - dragInfo.dy)));
+      dragInfo.moved = true; renderFloorPlan();
     }
     function onDragEnd() {
       if (!dragInfo) return;
-      suppressNextClick = dragInfo.moved;
-      const kind = dragInfo.kind;
-      dragInfo = null;
-      saveAppState();
-      if (kind === "table") syncLayoutsToFirebase(); else syncScenesToFirebase();
+      suppressNextClick = dragInfo.moved; const kind = dragInfo.kind; dragInfo = null;
+      saveAppState(); if (kind === "table") syncLayoutsToFirebase(); else syncScenesToFirebase();
       renderEditorForm();
     }
     window.addEventListener("mousemove", onDragMove, { passive: false });
@@ -1436,7 +1486,7 @@
       appState.redoStack = [];
     }
     function undoLayout() {
-      if (!appState.undoStack.length) return;
+      if (!isAdminRole() || !appState.undoStack.length) return;
       const p = appState.activeLayoutProfile;
       appState.redoStack.push(JSON.stringify({ tables: appState.layouts[p], scenes: appState.scenes[p] }));
       const snap = JSON.parse(appState.undoStack.pop());
@@ -1444,7 +1494,7 @@
       saveAppState(); syncLayoutsToFirebase(); syncScenesToFirebase(); renderAll(); renderEditorForm();
     }
     function redoLayout() {
-      if (!appState.redoStack.length) return;
+      if (!isAdminRole() || !appState.redoStack.length) return;
       const p = appState.activeLayoutProfile;
       appState.undoStack.push(JSON.stringify({ tables: appState.layouts[p], scenes: appState.scenes[p] }));
       const snap = JSON.parse(appState.redoStack.pop());
@@ -1452,53 +1502,40 @@
       saveAppState(); syncLayoutsToFirebase(); syncScenesToFirebase(); renderAll(); renderEditorForm();
     }
     function resetCurrentProfileLayout() {
+      if (!isAdminRole()) { showToast("Hanya Admin yang dapat mereset layout", "error"); return; }
       if (!confirm("Kembalikan denah & elemen profil ini ke default?")) return;
-      pushUndo();
-      const p = appState.activeLayoutProfile;
-      const init = createInitialState();
-      appState.layouts[p] = init.layouts[p];
-      appState.scenes[p] = init.scenes[p];
+      pushUndo(); const p = appState.activeLayoutProfile, init = createInitialState();
+      appState.layouts[p] = init.layouts[p]; appState.scenes[p] = init.scenes[p];
       appState.selectedTableId = null; appState.selectedSceneId = null;
       saveAppState(); syncLayoutsToFirebase(); syncScenesToFirebase(); renderAll(); renderEditorForm();
       showToast("Profil layout direset ke default", "success");
     }
 
     function addNewTable(shape) {
-      pushUndo();
-      const map = appState.layouts[appState.activeLayoutProfile];
-      const n = Object.keys(map).length + 1;
-      const isChair = shape === "stool";
+      if (!isAdminRole()) { showToast("Hanya Admin yang dapat menambah unit", "error"); return; }
+      pushUndo(); const map = appState.layouts[appState.activeLayoutProfile], n = Object.keys(map).length + 1, isChair = shape === "stool";
       const id = `${isChair ? "HC" : "UNIT"}-${n}-${Date.now().toString().slice(-3)}`;
-      map[id] = {
-        id, label: isChair ? `HC-${n}` : `M-${n}`, area: isChair ? "Rooftop" : "Indoor",
-        shape, isHighChair: isChair, x: isChair ? 1045 : 280, y: isChair ? 135 : 410,
-        w: isChair ? 30 : 48, h: isChair ? 30 : 40, rot: 0, capacity: isChair ? 1 : 4,
-        status: "active", locked: false, fill: "", stroke: ""
-      };
-      selectItem("table", id);
-      saveAppState(); syncLayoutsToFirebase(); renderAll();
+      map[id] = { id, label: isChair ? `HC-${n}` : `M-${n}`, area: isChair ? "Rooftop" : "Indoor", shape, isHighChair: isChair, x: isChair ? 1045 : 280, y: isChair ? 135 : 410, w: isChair ? 30 : 48, h: isChair ? 30 : 40, rot: 0, capacity: isChair ? 1 : 4, status: "active", locked: false, fill: "", stroke: "" };
+      selectItem("table", id); saveAppState(); syncLayoutsToFirebase(); renderAll();
     }
 
     function addNewSceneElement(kind) {
-      pushUndo();
-      const map = appState.scenes[appState.activeLayoutProfile];
-      const n = Object.keys(map).length + 1;
+      if (!isAdminRole()) { showToast("Hanya Admin yang dapat menambah elemen denah", "error"); return; }
+      pushUndo(); const map = appState.scenes[appState.activeLayoutProfile], n = Object.keys(map).length + 1;
       const id = `SCN-${kind.toUpperCase()}-${Date.now().toString().slice(-3)}`;
       const presets = {
         room: { label: `RUANGAN ${n}`, x: 260, y: 390, w: 120, h: 80, fill: "#e0f2fe", stroke: "#0369a1", textColor: "#0c4a6e", fontSize: 12, shape: "rect" },
         stairs: { label: `TANGGA ${n}`, x: 310, y: 440, w: 84, h: 70, fill: "#f5f5f4", stroke: "#57534e", textColor: "#1b4332", fontSize: 11, shape: "stairs" },
         door: { label: "PINTU", x: 300, y: 480, w: 56, h: 40, fill: "#fffbeb", stroke: "#334155", textColor: "#334155", fontSize: 8.5, shape: "door" },
-        text: { label: "Flow: Sambutan Tamu 19:00", x: 695, y: 12, w: 320, h: 26, fill: "#fef3c7", stroke: "#d97706", textColor: "#78350f", fontSize: 12, shape: "text" }
+        text: { label: "Flow: Sambutan Tamu 20:00", x: 695, y: 12, w: 320, h: 26, fill: "#fef3c7", stroke: "#d97706", textColor: "#78350f", fontSize: 12, shape: "text" }
       };
       map[id] = { id, kind, rot: 0, locked: false, ...presets[kind] };
-      selectItem("scene", id);
-      saveAppState(); syncScenesToFirebase(); renderAll();
+      selectItem("scene", id); saveAppState(); syncScenesToFirebase(); renderAll();
     }
 
     function renderEditorForm() {
-      const wrap = document.getElementById("selected-editor-form");
-      const p = appState.activeLayoutProfile;
-      const isTable = Boolean(appState.selectedTableId);
+      if (!isAdminRole()) return;
+      const wrap = document.getElementById("selected-editor-form"), p = appState.activeLayoutProfile, isTable = Boolean(appState.selectedTableId);
       const item = isTable ? appState.layouts[p]?.[appState.selectedTableId] : appState.scenes[p]?.[appState.selectedSceneId];
       if (!item) { wrap.innerHTML = `<p class="text-xs text-slate-500">Klik meja, kursi, pintu, ruangan, tangga, atau teks di denah untuk mengedit.</p>`; return; }
       const kind = isTable ? "table" : "scene";
@@ -1525,13 +1562,13 @@
               <option value="vertical_text" ${item.shape === "vertical_text" ? "selected" : ""}>Teks Vertikal</option>
             </select>
             ${isTable
-              ? `<input type="number" min="1" max="50" value="${item.capacity}" onchange="updateItemProp('table','${item.id}','capacity',Number(this.value))" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-bold" title="Kapasitas kursi" />`
-              : `<input type="number" min="8" max="36" value="${item.fontSize || 12}" onchange="updateItemProp('scene','${item.id}','fontSize',Number(this.value))" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-bold" title="Ukuran font" />`}
+              ? `<input type="number" min="1" max="50" value="${item.capacity}" onchange="updateItemProp('table','${item.id}','capacity',Number(this.value))" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-bold" />`
+              : `<input type="number" min="8" max="36" value="${item.fontSize || 12}" onchange="updateItemProp('scene','${item.id}','fontSize',Number(this.value))" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-bold" />`}
           </div>
           <div class="grid grid-cols-3 gap-2">
-            <input type="number" min="16" max="600" value="${item.w}" onchange="updateItemProp('${kind}','${item.id}','w',Number(this.value))" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs" title="Lebar" />
-            <input type="number" min="16" max="650" value="${item.h}" onchange="updateItemProp('${kind}','${item.id}','h',Number(this.value))" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs" title="Tinggi" />
-            <input type="number" step="15" value="${item.rot || 0}" onchange="updateItemProp('${kind}','${item.id}','rot',Number(this.value))" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs" title="Putar" />
+            <input type="number" min="16" max="600" value="${item.w}" onchange="updateItemProp('${kind}','${item.id}','w',Number(this.value))" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs" />
+            <input type="number" min="16" max="650" value="${item.h}" onchange="updateItemProp('${kind}','${item.id}','h',Number(this.value))" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs" />
+            <input type="number" step="15" value="${item.rot || 0}" onchange="updateItemProp('${kind}','${item.id}','rot',Number(this.value))" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs" />
           </div>
           <div class="grid grid-cols-2 gap-2">
             <input type="color" value="${toHexColor(item.fill, isTable ? "#10b981" : "#f5f5f4")}" onchange="updateItemProp('${kind}','${item.id}','fill',this.value)" class="w-full h-8 rounded-lg border border-slate-300 cursor-pointer" />
@@ -1542,25 +1579,22 @@
 
     function toHexColor(val, fallback) { return /^#[0-9a-fA-F]{6}$/.test(val || "") ? val : fallback; }
     function updateItemProp(kind, id, k, v) {
-      pushUndo();
-      const p = appState.activeLayoutProfile;
+      if (!isAdminRole()) return;
+      pushUndo(); const p = appState.activeLayoutProfile;
       if (kind === "table") { appState.layouts[p][id][k] = v; saveAppState(); syncLayoutsToFirebase(); }
       else { appState.scenes[p][id][k] = v; saveAppState(); syncScenesToFirebase(); }
       renderAll(); renderEditorForm();
     }
     function toggleLockItem(kind, id) {
-      const p = appState.activeLayoutProfile;
-      const item = kind === "table" ? appState.layouts[p][id] : appState.scenes[p][id];
-      if (!item) return;
-      item.locked = !item.locked;
-      saveAppState();
+      if (!isAdminRole()) return;
+      const p = appState.activeLayoutProfile, item = kind === "table" ? appState.layouts[p]?.[id] : appState.scenes[p]?.[id];
+      if (!item) return; item.locked = !item.locked; saveAppState();
       if (kind === "table") syncLayoutsToFirebase(); else syncScenesToFirebase();
       renderFloorPlan(); renderEditorForm();
     }
     function deleteSelectedItem(kind, id) {
-      if (!confirm("Hapus elemen ini?")) return;
-      pushUndo();
-      const p = appState.activeLayoutProfile;
+      if (!isAdminRole()) return;
+      if (!confirm("Hapus elemen ini?")) return; pushUndo(); const p = appState.activeLayoutProfile;
       if (kind === "table") { delete appState.layouts[p][id]; appState.selectedTableId = null; saveAppState(); syncLayoutsToFirebase(); }
       else { delete appState.scenes[p][id]; appState.selectedSceneId = null; saveAppState(); syncScenesToFirebase(); }
       renderAll(); renderEditorForm();
@@ -1568,28 +1602,25 @@
 
     function handleLayoutProfileChange(val) { appState.activeLayoutProfile = val; appState.selectedTableId = null; appState.selectedSceneId = null; saveAppState(); renderAll(); }
     function cloneCurrentLayoutToEvent() {
+      if (!isAdminRole()) { showToast("Hanya Admin yang dapat menyalin layout", "error"); return; }
       const raw = prompt("Salin ke profil mana? (christmas_dinner / new_years_eve / private_event)", "christmas_dinner");
       const target = String(raw || "").trim().toLowerCase().replace(/\s+/g, "_");
       if (!appState.layouts[target]) { showToast("Profil tidak valid", "error"); return; }
       const src = appState.activeLayoutProfile;
       appState.layouts[target] = JSON.parse(JSON.stringify(appState.layouts[src]));
       appState.scenes[target] = JSON.parse(JSON.stringify(appState.scenes[src]));
-      appState.activeLayoutProfile = target;
-      document.getElementById("layout-profile-select").value = target;
-      saveAppState(); syncLayoutsToFirebase(); syncScenesToFirebase(); renderAll();
-      showToast(`Layout & flow disalin ke ${target}`, "success");
+      appState.activeLayoutProfile = target; document.getElementById("layout-profile-select").value = target;
+      saveAppState(); syncLayoutsToFirebase(); syncScenesToFirebase(); renderAll(); showToast(`Layout & flow disalin ke ${target}`, "success");
     }
 
-    // BOOKINGS
     function resetBookingForm() {
       document.getElementById("edit-booking-id").value = "";
       document.getElementById("booking-form-title").textContent = "Form Reservasi";
       document.getElementById("reservation-form").reset();
       document.getElementById("res-date").value = document.getElementById("live-check-date").value;
-      document.getElementById("res-time").value = document.getElementById("live-check-time").value;
+      document.getElementById("res-time").value = document.getElementById("live-check-time").value || "20:00";
       document.getElementById("booking-conflict-alert").classList.add("hidden");
-      formSelectedTableIds.clear();
-      syncPricingAndPax(true); toggleSubmitByTnc(); renderSelectedTablesPills(); renderAll();
+      formSelectedTableIds.clear(); syncPricingAndPax(true); toggleSubmitByTnc(); renderSelectedTablesPills(); renderAll();
     }
 
     function handleBookingSubmit(e) {
@@ -1598,15 +1629,15 @@
       if (!document.getElementById("res-tnc-agree").checked) { alertBox.textContent = "Harap centang persetujuan Syarat & Ketentuan."; alertBox.classList.remove("hidden"); return; }
       if (!formSelectedTableIds.size) { alertBox.textContent = "Pilih minimal 1 meja/kursi pada denah."; alertBox.classList.remove("hidden"); return; }
 
-      const editId = document.getElementById("edit-booking-id").value;
-      const date = document.getElementById("res-date").value;
-      const time = document.getElementById("res-time").value;
+      const isGuest = appState.currentRole === "guest";
+      const editId = isGuest ? "" : document.getElementById("edit-booking-id").value;
+      const date = document.getElementById("res-date").value, time = document.getElementById("res-time").value;
       const duration = Number(document.getElementById("res-duration").value || 2);
-      const selectedIds = Array.from(formSelectedTableIds);
+      const selectedIds = Array.from(formSelectedTableIds).map(normId);
 
       for (const r of Object.values(appState.reservations || {})) {
         if (r.id === editId || r.status === "Dibatalkan" || r.date !== date) continue;
-        const hit = (r.tableIds || []).filter(id => selectedIds.includes(id));
+        const hit = extractBookingTableIds(r).filter(id => selectedIds.includes(id));
         if (hit.length && overlaps(time, duration, r.time, r.duration || 2)) {
           alertBox.textContent = `Bentrok pada ${hit.join(", ")} (${r.guestName} pukul ${r.time}).`;
           alertBox.classList.remove("hidden"); return;
@@ -1621,30 +1652,17 @@
 
       const id = editId || `DBK-${Date.now().toString().slice(-6)}`;
       const rec = {
-        id,
-        guestName: document.getElementById("res-guest-name").value.trim(),
-        guestPhone: document.getElementById("res-guest-phone").value.trim(),
-        date, time, duration,
-        paxAdult, paxChild, paxStaff, pax: paxAdult + paxChild + paxStaff,
-        totalBill,
-        event: document.getElementById("res-event").value,
-        tableIds: selectedIds,
+        id, guestName: document.getElementById("res-guest-name").value.trim(), guestPhone: document.getElementById("res-guest-phone").value.trim(),
+        date, time, duration, paxAdult, paxChild, paxStaff, pax: paxAdult + paxChild + paxStaff, totalBill,
+        event: document.getElementById("res-event").value, tableIds: selectedIds,
         paymentMethod: document.getElementById("res-payment-method").value,
-        paymentStatus: appState.currentRole === "guest"
-          ? (paidAmount >= totalBill && totalBill > 0 ? "Lunas" : paidAmount > 0 ? "DP / Sebagian" : "Belum Bayar")
-          : document.getElementById("res-payment-status").value,
-        paymentAmount: paidAmount,
-        status: appState.currentRole === "guest" ? "Dikonfirmasi" : document.getElementById("res-status").value,
-        notes: document.getElementById("res-notes").value.trim(),
-        tncAgreed: true
+        paymentStatus: isGuest ? (paidAmount >= totalBill && totalBill > 0 ? "Lunas" : paidAmount > 0 ? "DP / Sebagian" : "Belum Bayar") : document.getElementById("res-payment-status").value,
+        paymentAmount: paidAmount, status: isGuest ? "Dikonfirmasi" : document.getElementById("res-status").value,
+        notes: document.getElementById("res-notes").value.trim(), tncAgreed: true
       };
-      appState.reservations[id] = rec;
-      saveAppState(); syncReservationsToFirebase();
-      document.getElementById("live-check-date").value = date;
-      document.getElementById("live-check-time").value = time;
-      resetBookingForm();
-      renderAll();
-      openInvoiceModal(rec);
+      appState.reservations[id] = rec; saveAppState(); syncReservationsToFirebase();
+      document.getElementById("live-check-date").value = date; document.getElementById("live-check-time").value = time;
+      resetBookingForm(); renderAll(); openInvoiceModal(rec);
     }
 
     function openInvoiceModal(r) {
@@ -1655,7 +1673,7 @@
           <p class="font-extrabold text-emeraldDeep-950">Kode Booking: ${r.id}</p>
           <p><strong>${escapeXml(r.guestName)}</strong> (${r.guestPhone})</p>
           <p>${r.date} • ${r.time} WITA (${r.duration} jam) • ${r.event}</p>
-          <p>Unit/Meja: <strong>${(r.tableIds || []).join(", ")}</strong></p>
+          <p>Unit/Meja: <strong>${extractBookingTableIds(r).join(", ")}</strong></p>
           <p>Rincian Tamu: <strong>${r.paxAdult || 0} Dewasa</strong>, ${r.paxChild || 0} Anak, ${r.paxStaff || 0} Staff (Total ${r.pax})</p>
           <p>Total Tagihan: <strong>${formatRupiah(bill)}</strong></p>
           <p>Pembayaran: <strong>${r.paymentMethod}</strong> — ${r.paymentStatus} (${formatRupiah(r.paymentAmount)}) • Sisa: <strong>${formatRupiah(rem)}</strong></p>
@@ -1672,116 +1690,68 @@
       const { jsPDF } = window.jspdf || {};
       if (!jsPDF) { showToast("Library PDF belum siap, coba muat ulang", "error"); return; }
       const br = computePricingBreakdown(r.paxAdult, r.paxChild, r.paxStaff);
-      const totalBill = r.totalBill ?? br.total;
-      const rem = Math.max(0, totalBill - Number(r.paymentAmount || 0));
-
+      const totalBill = r.totalBill ?? br.total, rem = Math.max(0, totalBill - Number(r.paymentAmount || 0));
       const doc = new jsPDF({ unit: "pt", format: "a4" });
       doc.setFillColor(13, 18, 15); doc.rect(0, 0, 595, 84, "F");
-      doc.setTextColor(245, 176, 39); doc.setFontSize(12); doc.setFont("helvetica", "bold");
-      doc.text("de BOEKIT Riverside Resort", 40, 34);
-      doc.setTextColor(255, 255, 255); doc.setFontSize(16);
-      doc.text("INVOICE & BUKTI RESERVASI", 40, 58);
+      doc.setTextColor(245, 176, 39); doc.setFontSize(12); doc.setFont("helvetica", "bold"); doc.text("de BOEKIT Riverside Resort", 40, 34);
+      doc.setTextColor(255, 255, 255); doc.setFontSize(16); doc.text("INVOICE & BUKTI RESERVASI", 40, 58);
       doc.setFontSize(10); doc.text(`KODE: ${r.id}`, 440, 54);
 
       doc.setTextColor(31, 41, 55); doc.setFontSize(10); doc.setFont("helvetica", "normal");
       let y = 114;
       const row = (k, v) => { doc.setFont("helvetica", "bold"); doc.text(k, 40, y); doc.setFont("helvetica", "normal"); doc.text(String(v), 185, y); y += 19; };
-      row("Nama Tamu", r.guestName);
-      row("No. WhatsApp", r.guestPhone);
-      row("Tanggal & Jam", `${r.date} | ${r.time} WITA (${r.duration} jam)`);
-      row("Jenis Event", r.event);
-      row("Meja / Kursi", (r.tableIds || []).join(", "));
+      row("Nama Tamu", r.guestName); row("No. WhatsApp", r.guestPhone);
+      row("Tanggal & Jam", `${r.date} | ${r.time} WITA (${r.duration} jam)`); row("Jenis Event", r.event);
+      row("Meja / Kursi", extractBookingTableIds(r).join(", "));
       row("Rincian Tamu", `${r.paxAdult || 0} Dewasa, ${r.paxChild || 0} Anak Kecil, ${r.paxStaff || 0} Staff (Total ${r.pax} orang)`);
       row("Rincian Harga", `Dws ${formatRupiah(br.adultTotal)} | Anak ${formatRupiah(br.childTotal)} | Staff ${formatRupiah(br.staffTotal)}`);
       row("Total Tagihan", formatRupiah(totalBill));
       row("Pembayaran", `${r.paymentMethod} — ${r.paymentStatus} (${formatRupiah(r.paymentAmount)}) | Sisa: ${formatRupiah(rem)}`);
       if (r.notes) row("Catatan", r.notes);
-
-      y += 6;
-      doc.setFillColor(236, 253, 245); doc.roundedRect(40, y, 515, 42, 6, 6, "F");
-      doc.setTextColor(6, 95, 70); doc.setFont("helvetica", "bold"); doc.setFontSize(10);
-      doc.text("BUKTI PENUKARAN GELANG & KUPON UNDIAN", 54, y + 18);
-      doc.setFont("helvetica", "normal"); doc.setFontSize(9);
-      doc.text("Tunjukkan dokumen PDF ini di meja registrasi de BOEKIT Riverside Resort pada hari acara.", 54, y + 32);
-
-      y += 60;
-      doc.setTextColor(30, 41, 59); doc.setFont("helvetica", "bold"); doc.setFontSize(10);
-      doc.text("Rekening Pembayaran Resmi (PT. Deboekit Indah Riverside):", 40, y); y += 16;
-      doc.setFont("helvetica", "normal"); doc.setFontSize(9.5);
-      doc.text("• BRI: 211201211201561   |   • Mandiri: 1490593939392", 40, y);
-
-      y += 26;
-      doc.setFont("helvetica", "bold"); doc.setFontSize(10);
-      doc.text("SYARAT & KETENTUAN RESERVASI", 40, y); y += 15;
-      doc.setFont("helvetica", "normal"); doc.setFontSize(8.5);
-      const tnc = [
-        "1. Kebijakan Pembayaran: Pelunasan wajib dilakukan paling lambat tanggal 26 Desember 2026 (H-5) untuk mengamankan reservasi.",
-        "2. Konfirmasi Reservasi: Tamu wajib menginformasikan kepada pihak restoran apabila mengalami keterlambatan atau membatalkan reservasi.",
-        "3. Pengurangan Jumlah Tamu: Pengurangan jumlah tamu tidak dapat diuangkan kembali (non-refundable). Biaya tetap mengikuti jumlah awal.",
-        "4. Penambahan Jumlah Tamu: Diperbolehkan hingga hari pelaksanaan dengan konfirmasi ketersediaan tempat. Biaya tambahan dikenakan sesuai tambahan.",
-        "5. Batas Waktu Kedatangan: Reservasi ditahan hingga pukul 21.00 WITA. Tanpa konfirmasi, restoran berhak mengalokasikan kembali tempat duduk.",
-        "6. Tamu Tambahan Tanpa Konfirmasi: Restoran berhak menolak tamu tambahan apabila kapasitas tempat tidak memungkinkan."
-      ];
-      tnc.forEach(line => {
-        const split = doc.splitTextToSize(line, 515);
-        doc.text(split, 40, y); y += split.length * 12 + 3;
-      });
-
       doc.save(`Invoice-deBOEKIT-${r.id}.pdf`);
       showToast("Invoice PDF berhasil diunduh!", "success");
     }
 
     function editBooking(id) {
+      if (!isStaffRole()) return;
       const r = appState.reservations[id]; if (!r) return;
       document.getElementById("edit-booking-id").value = r.id;
       document.getElementById("booking-form-title").textContent = `Edit Reservasi — ${r.guestName}`;
-      document.getElementById("res-guest-name").value = r.guestName;
-      document.getElementById("res-guest-phone").value = r.guestPhone;
-      document.getElementById("res-date").value = r.date;
-      document.getElementById("res-time").value = r.time;
+      document.getElementById("res-guest-name").value = r.guestName; document.getElementById("res-guest-phone").value = r.guestPhone;
+      document.getElementById("res-date").value = r.date; document.getElementById("res-time").value = r.time;
       document.getElementById("res-duration").value = r.duration || 2;
       document.getElementById("res-pax-adult").value = r.paxAdult ?? r.pax ?? 2;
-      document.getElementById("res-pax-child").value = r.paxChild ?? 0;
-      document.getElementById("res-pax-staff").value = r.paxStaff ?? 0;
+      document.getElementById("res-pax-child").value = r.paxChild ?? 0; document.getElementById("res-pax-staff").value = r.paxStaff ?? 0;
       syncPricingAndPax(false);
       document.getElementById("res-event").value = r.event || "Reservasi Harian";
       document.getElementById("res-payment-method").value = r.paymentMethod || "Transfer BRI";
       document.getElementById("res-payment-status").value = r.paymentStatus || "Belum Bayar";
       document.getElementById("res-payment-amount").value = r.paymentAmount ?? 0;
-      syncRemainingBill();
-      document.getElementById("res-status").value = r.status;
-      document.getElementById("res-notes").value = r.notes || "";
-      document.getElementById("res-tnc-agree").checked = true;
-      toggleSubmitByTnc();
-      formSelectedTableIds = new Set(r.tableIds || []);
-      renderSelectedTablesPills();
-      renderKPIAndSeatSummary();
-      navigateSection("denah");
+      syncRemainingBill(); document.getElementById("res-status").value = r.status; document.getElementById("res-notes").value = r.notes || "";
+      document.getElementById("res-tnc-agree").checked = true; toggleSubmitByTnc();
+      formSelectedTableIds = new Set(extractBookingTableIds(r));
+      renderSelectedTablesPills(); renderKPIAndSeatSummary(); navigateSection("denah");
     }
-    function quickCheckIn(id) { if (!appState.reservations[id]) return; appState.reservations[id].status = "Sudah datang"; saveAppState(); syncReservationsToFirebase(); showToast("Check-In berhasil", "success"); }
-    function cancelBooking(id) { if (!confirm("Batalkan reservasi ini?")) return; appState.reservations[id].status = "Dibatalkan"; saveAppState(); syncReservationsToFirebase(); showToast("Reservasi dibatalkan", "info"); }
+    function quickCheckIn(id) { if (!isStaffRole() || !appState.reservations[id]) return; appState.reservations[id].status = "Sudah datang"; saveAppState(); syncReservationsToFirebase(); showToast("Check-In berhasil", "success"); }
+    function cancelBooking(id) { if (!isStaffRole() || !confirm("Batalkan reservasi ini?")) return; appState.reservations[id].status = "Dibatalkan"; saveAppState(); syncReservationsToFirebase(); showToast("Reservasi dibatalkan", "info"); }
     function deleteBookingPermanent(id) {
-      if (appState.currentRole !== "admin") { showToast("Hanya Admin yang bisa menghapus permanen", "error"); return; }
+      if (!isAdminRole()) { showToast("Hanya Admin yang bisa menghapus permanen", "error"); return; }
       if (!confirm("Hapus permanen reservasi ini?")) return;
       delete appState.reservations[id]; saveAppState(); syncReservationsToFirebase(); showToast("Reservasi dihapus", "info");
     }
 
-    // WHATSAPP & LIST
     function formatRupiah(n) { return "Rp " + Number(n || 0).toLocaleString("id-ID"); }
     function formatSingleReservationMessage(r) {
       const bill = r.totalBill ?? computePricingBreakdown(r.paxAdult, r.paxChild, r.paxStaff).total;
       const rem = Math.max(0, bill - Number(r.paymentAmount || 0));
       return [
         `*BUKTI RESERVASI — de BOEKIT Riverside Resort*`,
-        `• Kode: *${r.id}*`,
-        `• Nama: *${r.guestName}* (${r.guestPhone})`,
+        `• Kode: *${r.id}*`, `• Nama: *${r.guestName}* (${r.guestPhone})`,
         `• Tanggal & Jam: ${r.date} pukul ${r.time} WITA (${r.duration} jam)`,
-        `• Unit/Meja: *${(r.tableIds || []).join(", ")}*`,
+        `• Unit/Meja: *${extractBookingTableIds(r).join(", ")}*`,
         `• Rincian Tamu: ${r.paxAdult || 0} Dewasa, ${r.paxChild || 0} Anak, ${r.paxStaff || 0} Staff (Total ${r.pax})`,
         `• Total Tagihan: *${formatRupiah(bill)}*`,
-        `• Pembayaran: *${r.paymentMethod}* — ${r.paymentStatus} (${formatRupiah(r.paymentAmount)}) | Sisa: *${formatRupiah(rem)}*`,
-        `• Rekening BRI: 211201211201561 (PT. Deboekit Indah Riverside)`,
-        `• Rekening Mandiri: 1490593939392 (PT. Deboekit Indah Riverside)`
+        `• Pembayaran: *${r.paymentMethod}* — ${r.paymentStatus} (${formatRupiah(r.paymentAmount)}) | Sisa: *${formatRupiah(rem)}*`
       ].join("\n");
     }
     function shareSingleReservationTextToWA(id) {
@@ -1790,56 +1760,27 @@
     }
 
     function syncListDateControls() {
-      const sel = document.getElementById("list-filter-date");
-      const chips = document.getElementById("date-quick-chips");
+      const sel = document.getElementById("list-filter-date"), chips = document.getElementById("date-quick-chips");
       if (!sel || !chips) return;
-
       const allRes = Object.values(appState.reservations || {}).filter(r => r.status !== "Dibatalkan");
-      const counts = {};
-      allRes.forEach(r => { if (r.date) counts[r.date] = (counts[r.date] || 0) + 1; });
-      const dates = Object.keys(counts).sort();
-      const today = new Date().toISOString().split("T")[0];
-
-      if (listDateFilter !== "ALL" && !counts[listDateFilter] && listDateFilter !== today) {
-        listDateFilter = "ALL";
-      }
-
-      sel.innerHTML = `<option value="ALL">Semua Tanggal (${allRes.length})</option>` +
-        dates.map(d => `<option value="${d}">${d} (${counts[d]})</option>`).join("");
+      const counts = {}; allRes.forEach(r => { if (r.date) counts[r.date] = (counts[r.date] || 0) + 1; });
+      const dates = Object.keys(counts).sort(), today = new Date().toISOString().split("T")[0];
+      if (listDateFilter !== "ALL" && !counts[listDateFilter] && listDateFilter !== today) listDateFilter = "ALL";
+      sel.innerHTML = `<option value="ALL">Semua Tanggal (${allRes.length})</option>` + dates.map(d => `<option value="${d}">${d} (${counts[d]})</option>`).join("");
       sel.value = listDateFilter;
-
-      const chipList = [
-        { key: "ALL", label: `Semua (${allRes.length})` },
-        { key: today, label: `Hari Ini${counts[today] ? ` (${counts[today]})` : ""}` },
-        ...dates.filter(d => d !== today).map(d => ({ key: d, label: `${d} (${counts[d]})` }))
-      ];
-
-      chips.innerHTML = chipList.map(c => {
-        const active = listDateFilter === c.key;
-        return `<button type="button" onclick="selectListDateFilter('${c.key}')" class="px-2.5 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition ${active ? "bg-emeraldDeep-900 text-white shadow-2xs" : "bg-cream-100 hover:bg-cream-200 text-slate-700"}">${escapeXml(c.label)}</button>`;
-      }).join("");
+      const chipList = [{ key: "ALL", label: `Semua (${allRes.length})` }, { key: today, label: `Hari Ini${counts[today] ? ` (${counts[today]})` : ""}` }, ...dates.filter(d => d !== today).map(d => ({ key: d, label: `${d} (${counts[d]})` }))];
+      chips.innerHTML = chipList.map(c => `<button type="button" onclick="selectListDateFilter('${c.key}')" class="px-2.5 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition ${listDateFilter === c.key ? "bg-emeraldDeep-900 text-white shadow-2xs" : "bg-cream-100 hover:bg-cream-200 text-slate-700"}">${escapeXml(c.label)}</button>`).join("");
     }
 
     function selectListDateFilter(dateKey) {
       listDateFilter = dateKey;
-      const sel = document.getElementById("list-filter-date");
-      if (sel) sel.value = dateKey;
-      if (dateKey !== "ALL") {
-        document.getElementById("live-check-date").value = dateKey;
-        renderKPIAndSeatSummary();
-        renderFloorPlan();
-      }
+      const sel = document.getElementById("list-filter-date"); if (sel) sel.value = dateKey;
+      if (dateKey !== "ALL") { document.getElementById("live-check-date").value = dateKey; renderKPIAndSeatSummary(); renderFloorPlan(); }
       renderBookingList();
     }
-
     function handleListDateFilterChange() {
-      const sel = document.getElementById("list-filter-date");
-      listDateFilter = sel ? sel.value : "ALL";
-      if (listDateFilter !== "ALL") {
-        document.getElementById("live-check-date").value = listDateFilter;
-        renderKPIAndSeatSummary();
-        renderFloorPlan();
-      }
+      const sel = document.getElementById("list-filter-date"); listDateFilter = sel ? sel.value : "ALL";
+      if (listDateFilter !== "ALL") { document.getElementById("live-check-date").value = listDateFilter; renderKPIAndSeatSummary(); renderFloorPlan(); }
       renderBookingList();
     }
 
@@ -1851,8 +1792,8 @@
       const tables = appState.layouts[appState.activeLayoutProfile] || {};
       return Object.values(appState.reservations || {})
         .filter(r => (listDateFilter === "ALL" || r.date === listDateFilter) && (statusF === "ALL" || r.status === statusF) && (eventF === "ALL" || r.event === eventF))
-        .filter(r => areaF === "ALL" || (r.tableIds || []).some(id => tables[id]?.area === areaF))
-        .filter(r => !q || r.guestName.toLowerCase().includes(q) || r.guestPhone.toLowerCase().includes(q) || (r.tableIds || []).join(",").toLowerCase().includes(q))
+        .filter(r => areaF === "ALL" || extractBookingTableIds(r).some(id => tables[id]?.area === areaF))
+        .filter(r => !q || r.guestName.toLowerCase().includes(q) || r.guestPhone.toLowerCase().includes(q) || extractBookingTableIds(r).join(",").toLowerCase().includes(q))
         .sort((a, b) => `${a.date || ""} ${a.time || ""}`.localeCompare(`${b.date || ""} ${b.time || ""}`));
     }
 
@@ -1865,30 +1806,19 @@
       const totalBill = activeRows.reduce((s, r) => s + Number(r.totalBill ?? computePricingBreakdown(r.paxAdult, r.paxChild, r.paxStaff).total), 0);
       const totalPaid = activeRows.reduce((s, r) => s + Number(r.paymentAmount || 0), 0);
       const seatAvail = getSeatAvailability(refDate, document.getElementById("live-check-time").value);
-      const lines = activeRows.map((r, i) => `${i + 1}. *${r.date}* ${r.time} | *${r.guestName}* (${r.paxAdult || 0}D/${r.paxChild || 0}A/${r.paxStaff || 0}S) → *${(r.tableIds || []).join(", ")}* [${r.paymentStatus} ${formatRupiah(r.paymentAmount)}]`);
-      const report = [
-        `*REPORT RESERVASI — de BOEKIT*`,
-        `Filter: *${dateLabel}*`,
-        `Total Kursi: *${seatAvail.totalSeats}* • High Chair: *${seatAvail.hcAvail}/${seatAvail.hcTotal}* • Tambahan: *${seatAvail.rentalAvail}/${seatAvail.rentalTotal}*`,
-        `Total: *${activeRows.length} booking (${totalPax} tamu)* | Tagihan: *${formatRupiah(totalBill)}* | DP: *${formatRupiah(totalPaid)}*`,
-        `---`,
-        ...lines
-      ].join("\n");
+      const lines = activeRows.map((r, i) => `${i + 1}. *${r.date}* ${r.time} | *${r.guestName}* (${r.paxAdult || 0}D/${r.paxChild || 0}A/${r.paxStaff || 0}S) → *${extractBookingTableIds(r).join(", ")}* [${r.paymentStatus} ${formatRupiah(r.paymentAmount)}]`);
+      const report = [`*REPORT RESERVASI — de BOEKIT*`, `Filter: *${dateLabel}*`, `Total Kursi: *${seatAvail.totalSeats}* • High Chair: *${seatAvail.hcAvail}/${seatAvail.hcTotal}* • Tambahan: *${seatAvail.rentalAvail}/${seatAvail.rentalTotal}*`, `Total: *${activeRows.length} booking (${totalPax} tamu)* | Tagihan: *${formatRupiah(totalBill)}* | DP: *${formatRupiah(totalPaid)}*`, `---`, ...lines].join("\n");
       window.open(`https://wa.me/?text=${encodeURIComponent(report)}`, "_blank", "noopener");
     }
 
     async function shareFullMapScreenshotToWA() {
-      const svgEl = document.getElementById("floor-plan-svg");
-      const prevVb = svgEl.getAttribute("viewBox");
+      const svgEl = document.getElementById("floor-plan-svg"), prevVb = svgEl.getAttribute("viewBox");
       svgEl.setAttribute("viewBox", "0 0 1120 760");
       const svgString = new XMLSerializer().serializeToString(svgEl);
       svgEl.setAttribute("viewBox", prevVb);
-      const canvas = document.createElement("canvas");
-      canvas.width = 1200; canvas.height = 880;
-      const ctx = canvas.getContext("2d");
-      ctx.fillStyle = "#faf8f5"; ctx.fillRect(0, 0, canvas.width, canvas.height);
-      const svgBlob = new Blob([svgString], { type: "image/svg+xml;charset=utf-8" });
-      const svgUrl = URL.createObjectURL(svgBlob);
+      const canvas = document.createElement("canvas"); canvas.width = 1200; canvas.height = 880;
+      const ctx = canvas.getContext("2d"); ctx.fillStyle = "#faf8f5"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      const svgBlob = new Blob([svgString], { type: "image/svg+xml;charset=utf-8" }), svgUrl = URL.createObjectURL(svgBlob);
       await new Promise((resolve) => {
         const img = new Image();
         img.onload = () => { ctx.drawImage(img, 40, 40, 1120, 760); URL.revokeObjectURL(svgUrl); resolve(); };
@@ -1898,25 +1828,20 @@
       canvas.toBlob(async (blob) => {
         if (!blob) return;
         const file = new File([blob], `Denah-deBOEKIT.png`, { type: "image/png" });
-        if (navigator.canShare?.({ files: [file] })) {
-          try { await navigator.share({ files: [file], title: "Denah de BOEKIT" }); return; } catch (_) {}
-        }
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a"); a.href = url; a.download = "Denah-deBOEKIT.png"; a.click();
-        URL.revokeObjectURL(url);
+        if (navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file], title: "Denah de BOEKIT" }); return; } catch (_) {} }
+        const url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = "Denah-deBOEKIT.png"; a.click(); URL.revokeObjectURL(url);
       }, "image/png");
     }
 
     function renderBookingList() {
       syncListDateControls();
-      const box = document.getElementById("booking-list-container");
-      const rows = getFilteredReservationsForCurrentDate();
+      const box = document.getElementById("booking-list-container"), rows = getFilteredReservationsForCurrentDate();
       if (!rows.length) {
         const label = listDateFilter === "ALL" ? "semua tanggal" : listDateFilter;
         box.innerHTML = `<p class="text-xs text-slate-400 text-center py-8">Tidak ada reservasi untuk ${escapeXml(label)}.</p>`;
         return;
       }
-      const isAdmin = appState.currentRole === "admin";
+      const isAdmin = isAdminRole();
       box.innerHTML = rows.map(r => {
         const badge = r.status === "Sudah datang" ? "bg-rose-100 text-rose-800" : r.status === "Dibatalkan" ? "bg-slate-200 text-slate-600" : "bg-amber-100 text-amber-800";
         const payBadge = r.paymentStatus === "Lunas" ? "bg-emerald-100 text-emerald-800" : r.paymentStatus === "DP / Sebagian" ? "bg-sky-100 text-sky-800" : "bg-slate-100 text-slate-600";
@@ -1929,7 +1854,7 @@
               <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badge}">${r.status}</span>
               <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${payBadge}">${r.paymentMethod}: ${r.paymentStatus}</span>
             </div>
-            <p class="text-xs text-slate-600">Meja: <strong>${(r.tableIds || []).join(", ")}</strong> • ${r.paxAdult || 0} Dewasa, ${r.paxChild || 0} Anak, ${r.paxStaff || 0} Staff (Total ${r.pax}) • Tagihan: <strong>${formatRupiah(bill)}</strong></p>
+            <p class="text-xs text-slate-600">Meja: <strong>${extractBookingTableIds(r).join(", ")}</strong> • ${r.paxAdult || 0} Dewasa, ${r.paxChild || 0} Anak, ${r.paxStaff || 0} Staff (Total ${r.pax}) • Tagihan: <strong>${formatRupiah(bill)}</strong></p>
           </div>
           <div class="flex items-center gap-1.5 flex-wrap shrink-0">
             <button type="button" onclick="generateInvoicePDF('${r.id}')" class="px-2.5 py-1.5 rounded-lg bg-emeraldDeep-900 text-white text-xs font-bold">PDF</button>
@@ -1943,9 +1868,8 @@
       }).join("");
     }
 
-    // NAV & UTILS
     function navigateSection(sec) {
-      if (sec === "list" && appState.currentRole === "guest") sec = "denah";
+      if (sec === "list" && !isStaffRole()) sec = "denah";
       appState.activeSection = sec; saveAppState();
       ["denah", "list"].forEach(k => {
         document.getElementById(`section-${k}`).classList.toggle("hidden", sec !== k);
@@ -1986,6 +1910,8 @@
       copyText, copyGuestLink, triggerVenuePhotoUpload, onVenueFileInputChange, resetVenuePhoto,
       openVenueLightbox, closeVenueLightbox, navigateSection, setAreaViewBox, adjustZoom, resetZoom,
       handleLiveFilterChange, handleLayoutProfileChange, cloneCurrentLayoutToEvent, selectItem, startDragItem,
+      openTablePopup, closeTablePopup, toggleTableFromPopup, selectAndScrollToForm,
+      popupCheckIn, popupEditBooking, popupCancelBooking,
       undoLayout, redoLayout, resetCurrentProfileLayout, addNewTable, addNewSceneElement, updateItemProp,
       toggleLockItem, deleteSelectedItem, removeSelectedTable, syncPricingAndPax, syncRemainingBill,
       toggleSubmitByTnc, resetBookingForm, handleBookingSubmit, closeInvoiceModal, generateInvoicePDF,
@@ -1996,6 +1922,7 @@
     });
 
     window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeTablePopup();
       const lock = document.getElementById("pin-lock-screen");
       if (!lock || lock.classList.contains("hidden")) return;
       if (e.key >= "0" && e.key <= "9") pressPinDigit(e.key);
@@ -2006,17 +1933,14 @@
     window.addEventListener("DOMContentLoaded", () => {
       loadAppState();
       const today = new Date().toISOString().split("T")[0];
-      document.getElementById("live-check-date").value = today;
-      document.getElementById("res-date").value = today;
+      document.getElementById("live-check-date").value = today; document.getElementById("res-date").value = today;
+      document.getElementById("live-check-time").value = "20:00"; document.getElementById("res-time").value = "20:00";
       document.getElementById("layout-profile-select").value = appState.activeLayoutProfile || "harian";
-      syncSeatInventoryInputs();
-      checkSessionAuthentication();
+      syncSeatInventoryInputs(); checkSessionAuthentication();
+      if (!isAdminRole()) isQuickLayoutEditMode = false;
       applyRoleUI();
-      syncPricingAndPax(true);
-      toggleSubmitByTnc();
-      renderAll();
-      navigateSection(appState.activeSection || "denah");
-      initFirebaseRealtimeSync();
+      syncPricingAndPax(true); toggleSubmitByTnc(); renderAll();
+      navigateSection(appState.activeSection || "denah"); initFirebaseRealtimeSync();
     });
   </script>
 </body>
